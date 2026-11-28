@@ -95,8 +95,8 @@ const ENC=[
 ["avísame","avisa + me","let me know"],
 ["jálame","jala + me","give me a ride"],
 ["espérame","espera + me","wait for me"],
-["dígame","diga + me (usted)","tell me / how can I help? (phone: hello?)"],
-["ayúdeme","ayude + me (usted)","help me (formal)"],
+["tengo que irme","ir + me","I have to go"],
+["tómame una foto","toma + me","take a photo of me"],
 ["cuídate","cuida + te","take care"],
 ["cálmate","calma + te","calm down"],
 ["siéntate","sienta + te","sit down"],
@@ -112,7 +112,7 @@ const ENC=[
 ["escríbele","escribe + le","text him/her / write to him/her"],
 ["avísale","avisa + le","let him/her know"],
 ["llámalo","llama + lo","call him"],
-["dígale","diga + le (usted)","tell him/her (formal)"],
+["pásale la sal","pasa + le","pass him/her the salt"],
 ["hazlo","haz + lo","do it"],
 ["olvídalo","olvida + lo","forget it"],
 ["déjalo","deja + lo","leave it / let it go"],
@@ -126,18 +126,18 @@ const ENC=[
 ["espéranos","espera + nos","wait for us"],
 ["llámanos","llama + nos","call us"],
 ["vámonos","vamos + nos (s drops)","let's go"],
-["sentémonos","sentemos + nos (s drops)","let's sit down"],
+["déjanos","deja + nos","let us / leave us alone"],
 ["diles","di + les","tell them"],
 ["avísales","avisa + les","let them know"],
 ["pregúntales","pregunta + les","ask them"],
-["dígales","diga + les (usted)","tell them (formal)"],
+["despiértalos","despierta + los","wake them up"],
 ["dáselos","da + se (= les) + los","give them to them"],
 ["llévalos","lleva + los","take them"],
 ["ayúdalos","ayuda + los","help them"],
 ["cómpralas","compra + las","buy them (fem.)"],
-["siéntense","sienten + se (ustedes)","sit down, all of you"],
-["cálmense","calmen + se (ustedes)","calm down, all of you"],
-["váyanse","vayan + se (ustedes)","go away / off you go, all of you"],
+["levántate","levanta + te","get up"],
+["vístete","viste + te","get dressed"],
+["báñate","baña + te","have a bath / shower"],
 ["llámame","llama + me","call me"],
 ["escríbeme","escribe + me","text me / write to me"],
 ["cuéntame","cuenta + me","tell me (what happened)"],
@@ -175,7 +175,7 @@ const ENC=[
 ["cuéntanos","cuenta + nos","tell us (what happened)"],
 ["escríbenos","escribe + nos","text us / write to us"],
 ["llévanos","lleva + nos","take us"],
-["quedémonos","quedemos + nos (s drops)","let's stay"],
+["tómanos una foto","toma + nos","take a photo of us"],
 ["¿puedes llevarnos?","llevar + nos","can you take us?"],
 ["cuéntales","cuenta + les","tell them (what happened)"],
 ["escríbeles","escribe + les","text them / write to them"],
@@ -183,11 +183,11 @@ const ENC=[
 ["espéralos","espera + los","wait for them"],
 ["tráelas","trae + las","bring them (fem.)"],
 ["mándaselos","manda + se (= le/les) + los","send them to him/her/them"],
-["apúrense","apuren + se (ustedes)","hurry up, all of you"],
-["cállense","callen + se (ustedes)","be quiet, all of you"],
-["lávense las manos","laven + se (ustedes)","wash your hands, all of you"],
-["siéntese","siente + se (usted)","sit down (formal)"],
-["cuídese","cuide + se (usted)","take care (formal)"]
+["tengo que decirte","decir + te","I have to tell you"],
+["tíralo","tira + lo","throw it away"],
+["cuélgalo","cuelga + lo","hang it up"],
+["lávalo","lava + lo","wash it"],
+["déjalos","deja + los","leave them / let them be"]
 ];
 const PRO=[
 ["te dije","te + dije (decir)","I told you"],
@@ -237,7 +237,7 @@ const PRO=[
 ["me contaron","me + contaron (contar)","they told me (I heard)"],
 ["¿qué te pasó?","te + pasó (pasar)","what happened to you?"],
 ["¿qué te pasa?","te + pasa (pasar)","what's wrong with you?"],
-["no te preocupes","te + preocupes (preocuparse)","don't worry"],
+["te ayudo","te + ayudo (ayudar)","I'll help you"],
 ["te toca","te + toca (tocar)","it's your turn"],
 ["te manda saludos","te + manda (mandar) + saludos","he/she sends you greetings"]
 ];
@@ -248,7 +248,7 @@ const O={mode:"front",audio:"text",sort:"shuf",timed:"off"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 let ST={};
-const KEY=()=>SET==="enc"?"enc2-stats":SET+"-stats";
+const KEY=()=>SET==="enc"?"enc3-stats":SET+"-stats";
 const load=()=>{try{ST=JSON.parse(localStorage.getItem(KEY())||"{}")}catch(e){ST={}}};
 const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(ST))}catch(e){}};
 load();

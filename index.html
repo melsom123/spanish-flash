@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dímelo">
+<meta name="theme-color" content="#d91023">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Spanish Flashcards</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#14110f);--ink:light-dark(#1b1714,#f3ede4);--line:light-dark(#e2d9cc,#3a322b);--card:light-dark(#fff,#221d19);--mute:light-dark(#7a6f64,#a89c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;min-height:100dvh;display:flex;flex-direction:column;padding:calc(56px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px;margin-top:8px}
+.seg:first-child{margin-top:0}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:600 15px system-ui;padding:10px 4px;border-radius:9px;min-height:44px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px #0002}
+.chev{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:3;width:44px;height:44px;border:0;background:none;color:var(--ink);opacity:.45;display:grid;place-items:center;transition:transform .25s,opacity .25s}
+.chev[aria-expanded=true]{transform:rotate(180deg);opacity:.8}
+.panel{position:fixed;top:calc(56px + env(safe-area-inset-top));left:14px;right:14px;z-index:2;background:var(--bg);padding:8px;border-radius:16px;box-shadow:0 10px 30px #0003;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.panel.open{opacity:1;transform:none;pointer-events:auto}
+.lim{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:0 6px;font-weight:600;font-size:15px}
+.lim select{font:600 16px system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:44px}
+.reset{display:block;margin:6px auto 0;border:0;background:none;color:var(--mute);font:500 14px system-ui;min-height:40px;text-decoration:underline}
+.fin{position:fixed;top:env(safe-area-inset-top);right:0;z-index:3;width:96px;height:56px;border:0;background:none;color:var(--ink);opacity:.35;font:600 14px system-ui;text-align:right;padding-right:16px}
+.stage{flex:1;display:flex;align-items:center;perspective:1200px;padding:16px 0}
+.card{position:relative;width:100%;height:min(70dvh,520px);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;box-shadow:0 14px 34px #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;color:#fff;background:var(--c);overflow:hidden}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--c),var(--d))}
+.es{font-size:clamp(32px,10vw,50px);font-weight:800;line-height:1.1;text-wrap:balance}
+.parts{margin-top:14px;font-size:17px;opacity:.85}
+.en{font-size:clamp(24px,7.5vw,34px);font-weight:650;line-height:1.2;text-wrap:balance}
+.n{position:absolute;bottom:16px;left:0;right:0;font-size:13px;opacity:.7}
+.clock{position:absolute;top:18px;left:20px;font:600 15px ui-monospace,monospace;opacity:.75;font-variant-numeric:tabular-nums}
+.spk{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
+.spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
+.spk:active{background:#ffffff4d}
+.zone{position:absolute;bottom:0;top:0;width:50%;display:flex;align-items:flex-end;padding:0 22px 14px;font-size:26px;font-weight:700;opacity:.35;pointer-events:none}
+.zone.l{left:0}.zone.r{right:0;justify-content:flex-end}
+.flash{position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .25s}
+.sum{display:none;flex:1;flex-direction:column;justify-content:center;gap:14px}
+.sum.on{display:flex}
+.score{font-size:clamp(48px,15vw,72px);font-weight:800;line-height:1}
+.stat{color:var(--mute);font-size:16px}
+.list{background:var(--card);border-radius:16px;padding:6px 14px;max-height:38dvh;overflow:auto}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li:last-child{border:0}.li b{font-weight:650}.li span{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.li .x{color:#d91023}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button{border:0;border-radius:12px;min-height:52px;font:600 16px system-ui;background:var(--line);color:var(--ink)}
+.btns .go{background:#d91023;color:#fff}
+.btns button:disabled{opacity:.4}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<button class="chev" id="chev" aria-label="Options" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="panel" id="panel">
+  <div class="seg" data-k="mode"><button data-v="front">Spanish front</button><button data-v="back">Spanish back</button><button data-v="mix">Mixed</button></div>
+  <div class="seg" data-k="audio"><button data-v="text">Show Spanish</button><button data-v="audio">Audio only</button></div>
+  <div class="seg" data-k="sort"><button data-v="shuf">Scrambled</button><button data-v="ord">In order</button></div>
+  <div class="seg" data-k="timed"><button data-v="off">Untimed</button><button data-v="on">Timed</button></div>
+  <label class="lim">Set
+    <select id="set"><option value="enc">Dímelo (attached)</option><option value="pro">Te dijeron (everyday combos)</option></select>
+  </label>
+  <label class="lim">Cards
+    <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option></select>
+  </label>
+  <button class="reset" id="reset">Reset answer history</button>
+</div>
+
+<button class="fin" id="fin" aria-label="Finish session">Finish</button>
+<div class="stage" id="stage">
+  <div class="card" id="card"><div class="face" id="f"></div><div class="face back" id="b"></div></div>
+</div>
+
+<div class="sum" id="sum">
+  <div><div class="score" id="score"></div><div class="stat" id="stat"></div></div>
+  <div class="list" id="list"></div>
+  <div class="btns"><button id="redo">Redo missed</button><button class="go" id="again">New round</button></div>
+</div>
+
+<script>
+{
+const ENC=[
+["dime","di + me","tell me"],
+["dímelo","di + me + lo","tell me (it)"],
+["pásamelo","pasa + me + lo","pass it to me"],
+["explícamelo","explica + me + lo","explain it to me"],
+["avísame","avisa + me","let me know"],
+["jálame","jala + me","give me a ride"],
+["espérame","espera + me","wait for me"],
+["dígame","diga + me (usted)","tell me / how can I help? (phone: hello?)"],
+["ayúdeme","ayude + me (usted)","help me (formal)"],
+["cuídate","cuida + te","take care"],
+["cálmate","calma + te","calm down"],
+["siéntate","sienta + te","sit down"],
+["quédatelo","queda + te + lo","keep it"],
+["quiero verte","ver + te","I want to see you"],
+["voy a llamarte","llamar + te","I'm going to call you"],
+["voy a decírtelo","decir + te + lo","I'm going to tell you (it)"],
+["estoy esperándote","esperando + te","I'm waiting for you"],
+["dile","di + le","tell him/her"],
+["díselo","di + se (= le) + lo","tell him/her (it)"],
+["dáselo","da + se (= le) + lo","give it to him/her"],
+["pregúntale","pregunta + le","ask him/her"],
+["escríbele","escribe + le","text him/her / write to him/her"],
+["avísale","avisa + le","let him/her know"],
+["llámalo","llama + lo","call him"],
+["dígale","diga + le (usted)","tell him/her (formal)"],
+["hazlo","haz + lo","do it"],
+["olvídalo","olvida + lo","forget it"],
+["déjalo","deja + lo","leave it / let it go"],
+["cómpralo","compra + lo","buy it"],
+["tráela","trae + la","bring her / bring it (fem.)"],
+["mírala","mira + la","look at her / look at it (fem.)"],
+["voy a hacerlo","hacer + lo","I'm going to do it"],
+["estoy haciéndolo","haciendo + lo","I'm doing it"],
+["dinos","di + nos","tell us"],
+["avísanos","avisa + nos","let us know"],
+["espéranos","espera + nos","wait for us"],
+["llámanos","llama + nos","call us"],
+["vámonos","vamos + nos (s drops)","let's go"],
+["sentémonos","sentemos + nos (s drops)","let's sit down"],
+["diles","di + les","tell them"],
+["avísales","avisa + les","let them know"],
+["pregúntales","pregunta + les","ask them"],
+["dígales","diga + les (usted)","tell them (formal)"],
+["dáselos","da + se (= les) + los","give them to them"],
+["llévalos","lleva + los","take them"],
+["ayúdalos","ayuda + los","help them"],
+["cómpralas","compra + las","buy them (fem.)"],
+["siéntense","sienten + se (ustedes)","sit down, all of you"],
+["cálmense","calmen + se (ustedes)","calm down, all of you"],
+["váyanse","vayan + se (ustedes)","go away / off you go, all of you"],
+["llámame","llama + me","call me"],
+["escríbeme","escribe + me","text me / write to me"],
+["cuéntame","cuenta + me","tell me (what happened)"],
+["ayúdame","ayuda + me","help me"],
+["déjame","deja + me","let me / leave me alone"],
+["enséñame","enseña + me","show me / teach me"],
+["préstamelo","presta + me + lo","lend it to me"],
+["dámelo","da + me + lo","give it to me"],
+["pásame la voz","pasa + me … la voz","give me a heads-up / let me know"],
+["fíjate","fija + te","look / check / notice"],
+["apúrate","apura + te","hurry up"],
+["cállate","calla + te","be quiet / shut up"],
+["acuérdate","acuerda + te","remember"],
+["duérmete","duerme + te","go to sleep"],
+["lávate las manos","lava + te","wash your hands"],
+["ponte la casaca","pon + te","put your jacket on"],
+["voy a extrañarte","extrañar + te","I'm going to miss you"],
+["¿puedo ayudarte?","ayudar + te","can I help you?"],
+["dale","da + le","go for it / OK, sure (lit. give it to him)"],
+["cuéntale","cuenta + le","tell him/her (what happened)"],
+["llámala","llama + la","call her"],
+["ayúdala","ayuda + la","help her"],
+["mándaselo","manda + se (= le) + lo","send it to him/her"],
+["préstaselo","presta + se (= le) + lo","lend it to him/her"],
+["voy a decírselo","decir + se (= le) + lo","I'm going to tell him/her (it)"],
+["cómelo","come + lo","eat it"],
+["ábrelo","abre + lo","open it"],
+["ciérrala","cierra + la","close it (la puerta)"],
+["guárdalo","guarda + lo","put it away / keep it"],
+["apágalo","apaga + lo","turn it off"],
+["préndelo","prende + lo","turn it on"],
+["quiero verlo","ver + lo","I want to see it / see him"],
+["estoy buscándolo","buscando + lo","I'm looking for it / him"],
+["ayúdanos","ayuda + nos","help us"],
+["cuéntanos","cuenta + nos","tell us (what happened)"],
+["escríbenos","escribe + nos","text us / write to us"],
+["llévanos","lleva + nos","take us"],
+["quedémonos","quedemos + nos (s drops)","let's stay"],
+["¿puedes llevarnos?","llevar + nos","can you take us?"],
+["cuéntales","cuenta + les","tell them (what happened)"],
+["escríbeles","escribe + les","text them / write to them"],
+["llámalos","llama + los","call them"],
+["espéralos","espera + los","wait for them"],
+["tráelas","trae + las","bring them (fem.)"],
+["mándaselos","manda + se (= le/les) + los","send them to him/her/them"],
+["apúrense","apuren + se (ustedes)","hurry up, all of you"],
+["cállense","callen + se (ustedes)","be quiet, all of you"],
+["lávense las manos","laven + se (ustedes)","wash your hands, all of you"],
+["siéntese","siente + se (usted)","sit down (formal)"],
+["cuídese","cuide + se (usted)","take care (formal)"]
+];
+const PRO=[
+["te dije","te + dije (decir)","I told you"],
+["ya te dije","ya + te + dije (decir)","I already told you"],
+["te dijeron","te + dijeron (decir)","they told you"],
+["me dijo","me + dijo (decir)","he/she told me"],
+["me dijeron","me + dijeron (decir)","they told me"],
+["le dije","le + dije (decir)","I told him/her"],
+["te lo dije","te + lo + dije (decir)","I told you so"],
+["se lo dije","se (= le) + lo + dije (decir)","I told him/her (it)"],
+["me lo dijo","me + lo + dijo (decir)","he/she told me (it)"],
+["¿quién te dijo?","te + dijo (decir)","who told you?"],
+["te llamo","te + llamo (llamar)","I'll call you"],
+["me llamas","me + llamas (llamar)","call me / will you call me?"],
+["te aviso","te + aviso (avisar)","I'll let you know"],
+["me avisas","me + avisas (avisar)","let me know"],
+["te escribo","te + escribo (escribir)","I'll text you"],
+["te espero","te + espero (esperar)","I'll wait for you"],
+["te extraño","te + extraño (extrañar)","I miss you"],
+["te quiero","te + quiero (querer)","I love you"],
+["me gusta","me + gusta (gustar)","I like it"],
+["me encanta","me + encanta (encantar)","I love it"],
+["me cae bien","me + cae (caer) + bien","I like him/her (we get on)"],
+["me duele","me + duele (doler)","it hurts"],
+["¿te duele?","te + duele (doler)","does it hurt?"],
+["se me olvidó","se + me + olvidó (olvidar)","I forgot (it slipped my mind)"],
+["se me cayó","se + me + cayó (caer)","I dropped it"],
+["se le cayó","se + le + cayó (caer)","he/she dropped it"],
+["se me pasó","se + me + pasó (pasar)","I missed it / it slipped my mind"],
+["se me acabó","se + me + acabó (acabar)","I ran out of it"],
+["me da igual","me + da (dar) + igual","I don't mind / it's all the same to me"],
+["¿me ayudas?","me + ayudas (ayudar)","can you help me?"],
+["¿me lo prestas?","me + lo + prestas (prestar)","can you lend it to me?"],
+["¿me pasas la sal?","me + pasas (pasar)","can you pass me the salt?"],
+["te lo traigo","te + lo + traigo (traer)","I'll bring it to you"],
+["te lo mando","te + lo + mando (mandar)","I'll send it to you"],
+["se lo doy","se (= le) + lo + doy (dar)","I'll give it to him/her"],
+["me lo das","me + lo + das (dar)","give it to me / will you give it to me?"],
+["te lo compro","te + lo + compro (comprar)","I'll buy it for you"],
+["¿te acuerdas?","te + acuerdas (acordarse)","do you remember?"],
+["no me acuerdo","me + acuerdo (acordarse)","I don't remember"],
+["me voy","me + voy (irse)","I'm off / I'm leaving"],
+["ya me voy","ya + me + voy (irse)","I'm heading out now"],
+["nos vemos","nos + vemos (verse)","see you"],
+["nos vamos","nos + vamos (irse)","we're off / let's go"],
+["te cuento","te + cuento (contar)","let me tell you / I'll fill you in"],
+["me contaron","me + contaron (contar)","they told me (I heard)"],
+["¿qué te pasó?","te + pasó (pasar)","what happened to you?"],
+["¿qué te pasa?","te + pasa (pasar)","what's wrong with you?"],
+["no te preocupes","te + preocupes (preocuparse)","don't worry"],
+["te toca","te + toca (tocar)","it's your turn"],
+["te manda saludos","te + manda (mandar) + saludos","he/she sends you greetings"]
+];
+const SETS={enc:ENC,pro:PRO};
+let D=ENC,SET="enc";
+const $=id=>document.getElementById(id);
+const O={mode:"front",audio:"text",sort:"shuf",timed:"off"};
+let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
+// ---- answer history (kept on this device if the browser allows)
+let ST={};
+const KEY=()=>SET==="enc"?"enc2-stats":SET+"-stats";
+const load=()=>{try{ST=JSON.parse(localStorage.getItem(KEY())||"{}")}catch(e){ST={}}};
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(ST))}catch(e){}};
+load();
+const box=id=>(ST[id]?ST[id].box:0)+Math.random()*.9;
+
+// ---- audio
+const TTS="speechSynthesis" in window;
+const SPK=`<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+function voice(){const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return v.find(v=>/PE/i.test(v.lang))||v.find(v=>/419|MX|US|CO|AR|CL/i.test(v.lang))||v[0]}
+function say(t){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-419";u.rate=.9;speechSynthesis.speak(u)}
+if(TTS)speechSynthesis.getVoices();
+
+// ---- deck
+let base=null,round=1;
+function build(ids){
+  let o=ids?[...ids]:D.map((_,k)=>k);
+  // scrambled: weakest cards (lowest box) first, random within each box
+  if(O.sort==="shuf")o=o.map(id=>[id,box(id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  if(!ids){const n=+$("lim").value;if(n)o=o.slice(0,n)}
+  return o;
+}
+function deal(ids){
+  round=1;order=build(ids||null);
+  // a limited deck keeps the same cards every round
+  base=ids||(+$("lim").value?[...order]:null);
+  results=[];roll();i=0;
+  $("sum").classList.remove("on");$("stage").style.display="";$("fin").style.display="";
+  show();
+}
+// end of a pass: go round again (re-picked by weakness if scrambled) until Finish is tapped
+function nextRound(){round++;order=build(base);roll();i=0;show()}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}}
+function roll(){side=order.map(()=>O.mode==="mix"?(Math.random()<.5?"front":"back"):O.mode)}
+const fmt=ms=>(ms/1000).toFixed(1)+"s";
+
+function show(){
+  const c=D[order[i]],card=$("card");
+  card.style.transition="none";card.classList.remove("flip");flipped=false;void card.offsetWidth;card.style.transition="";
+  const h=Math.round((order[i]*137.508)%360);
+  card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
+  card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);
+  const spk=TTS?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
+  const es=spk+`<div class="es">${c[0]}</div><div class="parts">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
+  const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
+  const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
+  const zones=`<div class="flash" id="fl"></div>`;
+  const sf=side[i]==="front";
+  let F,B;
+  if(O.audio==="audio"&&sf){
+    F=`<button class="spk big" aria-label="Play Spanish audio">${SPK}</button><div class="parts">Tap speaker to replay</div>`;
+    B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`;
+    if(fromTap)say(c[0]);
+  }else{F=sf?es:en;B=sf?en:es}
+  $("f").innerHTML=clock+F+n;
+  $("b").innerHTML=B+n+zones;
+  clearInterval(tick);t0=performance.now();
+  if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
+}
+
+function mark(ok){
+  const id=order[i],ms=O.timed==="on"?t0d:null;
+  results.push({id,ok,ms});
+  // Leitner-style box: wrong → back to 0, right → up one (a slow right answer, >6s, doesn't move up)
+  const s=ST[id]||(ST[id]={box:0,right:0,wrong:0});
+  if(ok){s.right++;if(ms==null||ms<6000)s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
+  save();
+  if(!ok){const p=Math.min(order.length,i+4);order.splice(p,0,id);side.splice(p,0,side[i])}
+  const fl=$("fl");fl.style.background=ok?"#2ecc7155":"#d9102366";fl.style.opacity=1;
+  setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
+}
+let t0d=0;
+
+function summary(){
+  clearInterval(tick);
+  $("stage").style.display="none";$("fin").style.display="none";$("sum").classList.add("on");
+  const right=results.filter(r=>r.ok).length,tot=results.length;
+  $("score").textContent=tot?`${right} / ${tot}`:"0 answers";
+  let stat=tot?`${Math.round(right/tot*100)}% right`:"";
+  const timed=results.filter(r=>r.ms!=null);
+  if(timed.length){const avg=timed.reduce((s,r)=>s+r.ms,0)/timed.length;stat+=` · avg ${fmt(avg)} to flip`}
+  $("stat").textContent=stat;
+  // one row per card: right/wrong tally and average flip time
+  const agg={};
+  for(const r of results){const g=agg[r.id]||(agg[r.id]={id:r.id,r:0,w:0,t:0,tn:0});r.ok?g.r++:g.w++;if(r.ms!=null){g.t+=r.ms;g.tn++}}
+  const rows=Object.values(agg).sort((a,b)=>(b.w-a.w)||((b.tn?b.t/b.tn:0)-(a.tn?a.t/a.tn:0)));
+  $("list").innerHTML=rows.map(g=>`<div class="li"><b class="${g.w?"x":""}">${D[g.id][0]}</b><span>✓${g.r} ✗${g.w}${g.tn?` · ${fmt(g.t/g.tn)}`:""}</span></div>`).join("");
+  const missed=rows.filter(g=>g.w).map(g=>g.id);
+  $("redo").disabled=!missed.length;
+  $("redo").onclick=()=>deal(missed);
+}
+$("again").onclick=()=>deal();
+
+// ---- input
+const setPanel=o=>{$("panel").classList.toggle("open",o);$("chev").setAttribute("aria-expanded",o)};
+$("chev").addEventListener("click",()=>setPanel(!$("panel").classList.contains("open")));
+// One handler for the whole screen.
+// Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong, bottom-right quarter = right.
+let busy=false;
+document.addEventListener("click",e=>{
+  if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
+  if(e.target.closest("#chev,#panel"))return;
+  if($("panel").classList.contains("open")){setPanel(false);return}
+  if($("sum").classList.contains("on")||busy)return;
+  if(e.target.closest(".spk")){say(D[order[i]][0]);return}
+  if(!flipped){
+    if(!e.target.closest("#card"))return;
+    t0d=performance.now()-t0;clearInterval(tick);
+    flipped=true;$("card").classList.add("flip");return;
+  }
+  if(e.clientY<innerHeight/2)return;
+  busy=true;mark(e.clientX>innerWidth/2);
+});
+document.querySelectorAll(".seg").forEach(seg=>{
+  const k=seg.dataset.k;
+  const paint=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[k]));
+  seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O[k]=b.dataset.v;paint();
+    if(k==="sort"||k==="timed")deal();else{if(k==="mode")roll();fromTap=true;if(!$("sum").classList.contains("on"))show();fromTap=false}});
+  paint();
+});
+$("lim").addEventListener("change",()=>deal());
+const allLabel=()=>{$("lim").options[0].textContent=`All (${D.length})`};
+$("set").addEventListener("change",e=>{SET=e.target.value;D=SETS[SET];load();allLabel();deal()});
+allLabel();
+$("reset").addEventListener("click",e=>{const b=e.currentTarget;
+  if(b.dataset.c){ST={};save();b.textContent="History cleared";delete b.dataset.c;deal()}
+  else{b.dataset.c=1;b.textContent="Tap again to confirm"}});
+deal();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

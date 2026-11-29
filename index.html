@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .panel.open{opacity:1;transform:none;pointer-events:auto}
 .lim{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:0 6px;font-weight:600;font-size:15px}
 .lim select{font:600 16px system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:44px}
-.arc{position:absolute;top:14px;left:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;opacity:.55;display:grid;place-items:center}
+.arc{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;opacity:.55;display:grid;place-items:center}
 .arc:active{opacity:1}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font:600 15px system-ui;min-height:44px;box-shadow:0 8px 24px #0004;display:none;white-space:nowrap}
 .toast.on{display:block}.toast u{margin-left:10px}
@@ -48,7 +48,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .en{font-size:clamp(24px,7.5vw,34px);font-weight:650;line-height:1.2;text-wrap:balance}
 .n{position:absolute;bottom:16px;left:0;right:0;font-size:13px;opacity:.7}
 .clock{position:absolute;top:18px;left:20px;font:600 15px ui-monospace,monospace;opacity:.75;font-variant-numeric:tabular-nums}
-.spk{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
+.skip,.star{position:absolute;top:0;width:76px;height:76px;z-index:2}.skip{left:0}.star{right:0}
+.stari{position:absolute;top:14px;right:18px;font-size:24px;color:#ffd84a;text-shadow:0 1px 3px #0005;display:none;pointer-events:none}
+.card.starred .stari{display:block}
+.spk{width:48px;height:48px;margin-bottom:16px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
 .spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
 .spk:active{background:#ffffff4d}
 .zone{position:absolute;bottom:0;top:0;width:50%;display:flex;align-items:flex-end;padding:0 22px 14px;font-size:26px;font-weight:700;opacity:.35;pointer-events:none}
@@ -75,6 +78,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
   <div class="seg" data-k="mode"><button data-v="front">Spanish front</button><button data-v="back">Spanish back</button><button data-v="mix">Mixed</button></div>
   <div class="seg" data-k="audio"><button data-v="text">Show Spanish</button><button data-v="audio">Audio only</button></div>
   <div class="seg" data-k="sort"><button data-v="shuf">Scrambled</button><button data-v="ord">In order</button></div>
+  <div class="seg" data-k="only"><button data-v="all">All cards</button><button data-v="star">★ Starred only</button></div>
   <div class="seg" data-k="timed"><button data-v="off">Untimed</button><button data-v="on">Timed</button></div>
   <label class="lim">Set
     <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option></select>
@@ -88,7 +92,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 </div>
 
 <button class="fin" id="fin" aria-label="Finish session">Finish</button>
-<button class="toast" id="toast">Card archived <u>Undo</u></button>
+<button class="toast" id="toast"><span id="toastMsg">Card archived</span><u>Undo</u></button>
 <div class="stage" id="stage">
   <div class="card" id="card"><div class="face" id="f"></div><div class="face back" id="b"></div></div>
 </div>
@@ -258,7 +262,7 @@ const PRO=[
 const SETS={enc:ENC,pro:PRO};
 let D=ENC,SET="enc";
 const $=id=>document.getElementById(id);
-const O={mode:"front",audio:"text",sort:"shuf",timed:"off"};
+const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"off"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 let ST={};
@@ -270,7 +274,11 @@ let AR=new Set();
 const loadAR=()=>{try{AR=new Set(JSON.parse(localStorage.getItem(SET+"-archived")||"[]"))}catch(e){AR=new Set()}};
 const saveAR=()=>{try{localStorage.setItem(SET+"-archived",JSON.stringify([...AR]))}catch(e){}};
 const live=id=>!AR.has(D[id][0]);
-load();loadAR();
+// starred cards: stored by Spanish text, per set
+let STR=new Set();
+const loadSTR=()=>{try{STR=new Set(JSON.parse(localStorage.getItem(SET+"-starred")||"[]"))}catch(e){STR=new Set()}};
+const saveSTR=()=>{try{localStorage.setItem(SET+"-starred",JSON.stringify([...STR]))}catch(e){}};
+load();loadAR();loadSTR();
 const box=id=>(ST[id]?ST[id].box:0)+Math.random()*.9;
 
 // ---- audio
@@ -283,7 +291,7 @@ if(TTS)speechSynthesis.getVoices();
 // ---- deck
 let base=null,round=1;
 function build(ids){
-  let o=(ids?[...ids]:D.map((_,k)=>k)).filter(live);
+  let o=(ids?[...ids]:D.map((_,k)=>k)).filter(id=>live(id)&&!SK.has(id)&&(O.only!=="star"||STR.has(D[id][0])));
   if(ids&&O.sort==="ord")o.sort((a,b)=>a-b);
   // scrambled: weakest cards (lowest box) first, random within each box
   if(O.sort==="shuf")o=o.map(id=>[id,box(id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
@@ -293,7 +301,10 @@ function build(ids){
 // the cards in this session: kept when you switch front/back, timing or order
 let sessionIds=[];
 const sameCards=()=>deal(sessionIds.length?sessionIds:null);
+// cards taken out of this session only (hidden top-right corner); cleared when new cards are dealt
+let SK=new Set();
 function deal(ids){
+  if(!ids)SK=new Set();
   round=1;order=build(ids||null);
   // a limited deck keeps the same cards every round
   base=ids||(+$("lim").value?[...order]:null);
@@ -313,7 +324,7 @@ function show(){
   if(!order.length){
     clearInterval(tick);card.classList.remove("flip");flipped=false;
     card.style.setProperty("--c","#6b625a");
-    $("f").innerHTML=`<div class="empty">Every card in this set is archived.<br>Restore some from the menu (top left).</div>`;$("b").innerHTML="";
+    $("f").innerHTML=O.only==="star"&&!D.some((_,k)=>live(k)&&STR.has(D[k][0]))?`<div class="empty">No starred cards in this set yet.<br>Tap a card's top-right corner to star it.</div>`:D.some((_,k)=>live(k))?`<div class="empty">No cards left in this session.<br>Tap Finish, then New cards.</div>`:`<div class="empty">Every card in this set is archived.<br>Restore some from the menu (top left).</div>`;$("b").innerHTML="";
     return;
   }
   const c=D[order[i]];
@@ -333,8 +344,10 @@ function show(){
     B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`;
     if(fromTap)say(c[0]);
   }else{F=sf?es:en;B=sf?en:es}
-  $("f").innerHTML=clock+F+n;
-  $("b").innerHTML=B+n+zones+`<button class="arc" aria-label="Archive this card">${ARC}</button>`;
+  const skip=`<div class="skip" aria-label="Remove from this session"></div><div class="star" aria-label="Star this card"></div><span class="stari">★</span>`;
+  card.classList.toggle("starred",STR.has(c[0]));
+  $("f").innerHTML=clock+F+n+skip;
+  $("b").innerHTML=B+n+zones+skip+`<button class="arc" aria-label="Archive this card">${ARC}</button>`;
   clearInterval(tick);t0=performance.now();
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
@@ -355,14 +368,39 @@ const ARC=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="c
 
 // ---- archiving
 let lastArc=null,toastT=null;
+function drop(id){
+  // remove every queued copy of this card from the current round and the fixed set
+  const keep=order.map(x=>x!==id);order=order.filter((_,k)=>keep[k]);side=side.filter((_,k)=>keep[k]);
+  if(base)base=base.filter(x=>x!==id);
+  sessionIds=sessionIds.filter(x=>x!==id);
+}
+function toast(msg){$("toastMsg").textContent=msg;const t=$("toast");t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),4000)}
+function starCard(){
+  const key=D[order[i]][0];
+  if(STR.has(key))STR.delete(key);else STR.add(key);
+  saveSTR();$("card").classList.toggle("starred",STR.has(key));
+  toast(STR.has(key)?"Starred ★":"Star removed");
+}
+function skipCard(){
+  const id=order[i];SK.add(id);
+  lastArc={skip:id,set:SET,at:i,side:side[i],base:base&&[...base],sess:[...sessionIds]};
+  drop(id);toast("Removed for this session");
+  if(i>=order.length)nextRound();else show();
+}
+function undo(){
+  if(!lastArc||lastArc.set!==SET)return;
+  if(lastArc.skip!=null){
+    const u=lastArc;SK.delete(u.skip);base=u.base;sessionIds=u.sess;
+    if(!order.length)i=0;
+    order.splice(Math.min(i,order.length),0,u.skip);side.splice(Math.min(i,side.length),0,u.side);show();
+  }else unarchive(lastArc.key);
+  lastArc=null;
+}
 function archive(){
   const id=order[i],key=D[id][0];
   lastArc={key,set:SET};
   AR.add(key);saveAR();renderArc();
-  // drop every queued copy of this card from the current round and the fixed set
-  const keep=order.map((x,k)=>x!==id);order=order.filter((_,k)=>keep[k]);side=side.filter((_,k)=>keep[k]);
-  if(base)base=base.filter(x=>x!==id);
-  const t=$("toast");t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),4000);
+  drop(id);toast("Card archived");
   if(i>=order.length)nextRound();else show();
 }
 function unarchive(key){AR.delete(key);saveAR();renderArc()}
@@ -401,13 +439,15 @@ $("chev").addEventListener("click",()=>setPanel(!$("panel").classList.contains("
 // Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong, bottom-right quarter = right.
 let busy=false;
 document.addEventListener("click",e=>{
-  if(e.target.closest("#toast")){$("toast").classList.remove("on");if(lastArc&&lastArc.set===SET){unarchive(lastArc.key);lastArc=null}return}
+  if(e.target.closest("#toast")){$("toast").classList.remove("on");undo();return}
   if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
   if(e.target.closest("#chev,#panel"))return;
   if($("panel").classList.contains("open")){setPanel(false);return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length)return;
   if(flipped&&e.target.closest(".arc")){archive();return}
+  if(e.target.closest(".skip")){skipCard();return}
+  if(e.target.closest(".star")){starCard();return}
   if(e.target.closest(".spk")){say(D[order[i]][0]);return}
   if(!flipped){
     if(!e.target.closest("#card"))return;
@@ -422,13 +462,14 @@ document.querySelectorAll(".seg").forEach(seg=>{
   const paint=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[k]));
   seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O[k]=b.dataset.v;paint();
     // switching front/back mid-round carries on with the same cards; from the summary it starts them again
-    if(k==="sort"||k==="timed"||$("sum").classList.contains("on"))sameCards();
+    if(k==="only")deal();
+    else if(k==="sort"||k==="timed"||$("sum").classList.contains("on"))sameCards();
     else{if(k==="mode")roll();fromTap=true;show();fromTap=false}});
   paint();
 });
 $("lim").addEventListener("change",()=>deal());
 const allLabel=()=>{$("lim").options[0].textContent=`All (${D.filter((_,k)=>live(k)).length})`};
-$("set").addEventListener("change",e=>{SET=e.target.value;D=SETS[SET];load();loadAR();renderArc();deal()});
+$("set").addEventListener("change",e=>{SET=e.target.value;D=SETS[SET];load();loadAR();loadSTR();renderArc();deal()});
 renderArc();
 $("arcBtn").addEventListener("click",()=>{$("alist").hidden=!$("alist").hidden});
 $("alist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;

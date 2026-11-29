@@ -63,6 +63,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .start p{margin:0;color:var(--mute);font-size:16px}
 .start .go{margin-top:22px;width:min(100%,320px);min-height:64px;border:0;border-radius:18px;background:#d91023;color:#fff;font:700 22px system-ui;box-shadow:0 10px 24px #d9102340}
 .start .go:active{transform:scale(.98)}
+body.hide-notes .note{display:none}
 .sum{display:none;flex:1;flex-direction:column;justify-content:center;gap:14px}
 .sum.on{display:flex}
 .score{font-size:clamp(48px,15vw,72px);font-weight:800;line-height:1}
@@ -78,13 +79,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
-<body>
+<body class="hide-notes">
 <button class="chev" id="chev" aria-label="Options" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="panel" id="panel">
   <div class="seg" data-k="mode"><button data-v="front">Spanish front</button><button data-v="back">Spanish back</button><button data-v="mix">Mixed</button></div>
   <div class="seg" data-k="audio"><button data-v="text">Show Spanish</button><button data-v="audio">Audio only</button></div>
   <div class="seg" data-k="sort"><button data-v="shuf">Scrambled</button><button data-v="ord">In order</button></div>
   <div class="seg" data-k="only"><button data-v="all">All cards</button><button data-v="star">★ Starred only</button></div>
+  <div class="seg" data-k="notes"><button data-v="off">Hide notes</button><button data-v="on">Show notes</button></div>
   <div class="seg" data-k="auto"><button data-v="off">Audio on tap</button><button data-v="on">Auto audio</button></div>
   <label class="lim">Set
     <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option><option value="tan">También, tampoco, tan &amp; tanto</option></select>
@@ -322,7 +324,7 @@ const TAN=[
 const SETS={enc:ENC,pro:PRO,tan:TAN};
 let D=ENC,SET="enc";
 const $=id=>document.getElementById(id);
-const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off"};
+const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"off"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 let ST={};
@@ -409,7 +411,7 @@ function show(){
   card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);
   const spk=TTS?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
-  const es=spk+`<div class="es">${c[0]}</div><div class="parts">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
+  const es=spk+`<div class="es">${c[0]}</div><div class="parts note">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
   const zones=`<div class="flash" id="fl"></div>`;
@@ -540,6 +542,7 @@ document.querySelectorAll(".seg").forEach(seg=>{
   const paint=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[k]));
   seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O[k]=b.dataset.v;paint();
     // switching front/back mid-round carries on with the same cards; from the summary it starts them again
+    if(k==="notes"){document.body.classList.toggle("hide-notes",O.notes==="off");return}
     if(k==="only")deal();
     else if(k==="sort"||k==="timed"||$("sum").classList.contains("on"))sameCards();
     else{if(k==="mode")roll();fromTap=!$("start").classList.contains("on");show();fromTap=false}

@@ -423,23 +423,27 @@ function show(){
     B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`+note;
     if(fromTap)say(c[0]);
   }else{F=sf?es:en;B=(sf?en:es)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
-  const skip=`<div class="skip" aria-label="Remove from this session"></div><div class="star" aria-label="Star this card"></div><span class="stari">★</span>`;
+  const skip=`<div class="skip" aria-label="Remove from this session"></div><span class="stari">★</span>`,star=`<div class="star" aria-label="Star this card"></div>`;
   card.classList.toggle("starred",STR.has(c[0]));
-  $("f").innerHTML=clock+F+n+skip;
-  $("b").innerHTML=B+n+zones+skip+`<button class="arc" aria-label="Archive this card">${ARC}</button>`;
+  $("f").innerHTML=clock+F+n+skip+star;
+  $("b").innerHTML=B+n+zones+skip+`<button class="arc" aria-label="Remove from this session">${ARC}</button>`;
   clearInterval(tick);t0=performance.now();
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
 
-function mark(ok){
+// res: false = no (bottom-left), "shaky" = yes but shaky (top-right), true = yes (bottom-right)
+function mark(res){
+  const ok=res!==false,shaky=res==="shaky";
   const id=order[i],ms=O.timed==="on"?t0d:null;
-  results.push({id,ok,ms});
+  results.push({id,ok,shaky,ms});
   // Leitner-style box: wrong → back to 0, right → up one (a slow right answer, >6s, doesn't move up)
   const s=ST[id]||(ST[id]={box:0,right:0,wrong:0});
-  if(ok){s.right++;if(ms==null||ms<6000)s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
+  // a shaky yes counts as right but doesn't move the card up
+  if(ok){s.right++;if(!shaky&&(ms==null||ms<6000))s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
   save();
-  if(!ok){const p=Math.min(order.length,i+4);order.splice(p,0,id);side.splice(p,0,side[i])}
-  const fl=$("fl");fl.style.background=ok?"#2ecc7155":"#d9102366";fl.style.opacity=1;
+  // a miss comes back 3 cards later; a shaky yes comes back once more, a bit later (6 cards)
+  if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
+  const fl=$("fl");fl.style.background=!ok?"#d9102366":shaky?"#f5b70066":"#2ecc7155";fl.style.opacity=1;
   setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
 }
 let t0d=0;
@@ -492,17 +496,17 @@ function renderArc(){
 function summary(){
   clearInterval(tick);
   $("stage").style.display="none";$("fin").style.display="none";$("sum").classList.add("on");
-  const right=results.filter(r=>r.ok).length,tot=results.length;
+  const right=results.filter(r=>r.ok).length,tot=results.length,shk=results.filter(r=>r.shaky).length;
   $("score").textContent=tot?`${right} / ${tot}`:"0 answers";
-  let stat=tot?`${Math.round(right/tot*100)}% right`:"";
+  let stat=tot?`${Math.round(right/tot*100)}% right${shk?` (${shk} shaky)`:""}`:"";
   const timed=results.filter(r=>r.ms!=null);
   if(timed.length){const avg=timed.reduce((s,r)=>s+cap(r.ms),0)/timed.length;stat+=` · avg ${fmt(avg)} to flip`}
   $("stat").textContent=stat;
   // one row per card: right/wrong tally and average flip time
   const agg={};
-  for(const r of results){const g=agg[r.id]||(agg[r.id]={id:r.id,r:0,w:0,t:0,tn:0});r.ok?g.r++:g.w++;if(r.ms!=null){g.t+=cap(r.ms);g.tn++}}
-  const rows=Object.values(agg).sort((a,b)=>(b.w-a.w)||((b.tn?b.t/b.tn:0)-(a.tn?a.t/a.tn:0)));
-  $("list").innerHTML=rows.map(g=>`<div class="li"><b class="${g.w?"x":""}">${D[g.id][0]}</b><span>✓${g.r} ✗${g.w}${g.tn?` · ${fmt(g.t/g.tn)}`:""}</span></div>`).join("");
+  for(const r of results){const g=agg[r.id]||(agg[r.id]={id:r.id,r:0,w:0,t:0,tn:0});r.ok?g.r++:g.w++;if(r.shaky)g.s=(g.s||0)+1;if(r.ms!=null){g.t+=cap(r.ms);g.tn++}}
+  const rows=Object.values(agg).sort((a,b)=>(b.w-a.w)||((b.s||0)-(a.s||0))||((b.tn?b.t/b.tn:0)-(a.tn?a.t/a.tn:0)));
+  $("list").innerHTML=rows.map(g=>`<div class="li"><b class="${g.w?"x":""}">${D[g.id][0]}</b><span>✓${g.r-(g.s||0)}${g.s?` ~${g.s}`:""} ✗${g.w}${g.tn?` · ${fmt(g.t/g.tn)}`:""}</span></div>`).join("");
   const missed=rows.filter(g=>g.w).map(g=>g.id);
   $("redo").disabled=!missed.length;
   $("redo").onclick=()=>deal(missed);
@@ -524,7 +528,7 @@ document.addEventListener("click",e=>{
   if($("panel").classList.contains("open")){setPanel(false);return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
-  if(flipped&&e.target.closest(".arc")){archive();return}
+  if(flipped&&e.target.closest(".arc")){skipCard();return}
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}
   if(e.target.closest(".spk")){say(D[order[i]][0]);return}
@@ -535,8 +539,9 @@ document.addEventListener("click",e=>{
     if(O.auto==="on"&&side[i]==="back")say(D[order[i]][0]);
     return;
   }
-  if(e.clientY<innerHeight/2)return;
-  busy=true;mark(e.clientX>innerWidth/2);
+  const right=e.clientX>innerWidth/2;
+  if(e.clientY<innerHeight/2){if(right){busy=true;mark("shaky")}return}
+  busy=true;mark(right);
 });
 document.querySelectorAll(".seg").forEach(seg=>{
   const k=seg.dataset.k;

@@ -319,6 +319,8 @@ function nextRound(){round++;order=build(base);roll();i=0;show()}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}}
 function roll(){side=order.map(()=>O.mode==="mix"?(Math.random()<.5?"front":"back"):O.mode)}
 const fmt=ms=>(ms/1000).toFixed(1)+"s";
+// any flip slower than 10s counts as 10s in averages (probably distracted, not thinking)
+const CAP=10000,cap=ms=>Math.min(ms,CAP);
 
 function show(){
   const card=$("card");
@@ -418,11 +420,11 @@ function summary(){
   $("score").textContent=tot?`${right} / ${tot}`:"0 answers";
   let stat=tot?`${Math.round(right/tot*100)}% right`:"";
   const timed=results.filter(r=>r.ms!=null);
-  if(timed.length){const avg=timed.reduce((s,r)=>s+r.ms,0)/timed.length;stat+=` · avg ${fmt(avg)} to flip`}
+  if(timed.length){const avg=timed.reduce((s,r)=>s+cap(r.ms),0)/timed.length;stat+=` · avg ${fmt(avg)} to flip`}
   $("stat").textContent=stat;
   // one row per card: right/wrong tally and average flip time
   const agg={};
-  for(const r of results){const g=agg[r.id]||(agg[r.id]={id:r.id,r:0,w:0,t:0,tn:0});r.ok?g.r++:g.w++;if(r.ms!=null){g.t+=r.ms;g.tn++}}
+  for(const r of results){const g=agg[r.id]||(agg[r.id]={id:r.id,r:0,w:0,t:0,tn:0});r.ok?g.r++:g.w++;if(r.ms!=null){g.t+=cap(r.ms);g.tn++}}
   const rows=Object.values(agg).sort((a,b)=>(b.w-a.w)||((b.tn?b.t/b.tn:0)-(a.tn?a.t/a.tn:0)));
   $("list").innerHTML=rows.map(g=>`<div class="li"><b class="${g.w?"x":""}">${D[g.id][0]}</b><span>✓${g.r} ✗${g.w}${g.tn?` · ${fmt(g.t/g.tn)}`:""}</span></div>`).join("");
   const missed=rows.filter(g=>g.w).map(g=>g.id);

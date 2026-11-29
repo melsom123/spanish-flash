@@ -79,7 +79,7 @@ body.hide-notes .note{display:none}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
-<body class="hide-notes">
+<body>
 <button class="chev" id="chev" aria-label="Options" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="panel" id="panel">
   <div class="seg" data-k="mode"><button data-v="front">Spanish front</button><button data-v="back">Spanish back</button><button data-v="mix">Mixed</button></div>
@@ -324,7 +324,7 @@ const TAN=[
 const SETS={enc:ENC,pro:PRO,tan:TAN};
 let D=ENC,SET="enc";
 const $=id=>document.getElementById(id);
-const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"off"};
+const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 let ST={};
@@ -411,7 +411,7 @@ function show(){
   card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);
   const spk=TTS?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
-  const es=spk+`<div class="es">${c[0]}</div><div class="parts note">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
+  const es=spk+`<div class="es">${c[0]}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
   const zones=`<div class="flash" id="fl"></div>`;
@@ -419,9 +419,9 @@ function show(){
   let F,B;
   if(O.audio==="audio"&&sf){
     F=`<button class="spk big" aria-label="Play Spanish audio">${SPK}</button><div class="parts">Tap speaker to replay</div>`;
-    B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`;
+    B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`+note;
     if(fromTap)say(c[0]);
-  }else{F=sf?es:en;B=sf?en:es;if(sf&&fromTap&&O.auto==="on")say(c[0])}
+  }else{F=sf?es:en;B=(sf?en:es)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
   const skip=`<div class="skip" aria-label="Remove from this session"></div><div class="star" aria-label="Star this card"></div><span class="stari">★</span>`;
   card.classList.toggle("starred",STR.has(c[0]));
   $("f").innerHTML=clock+F+n+skip;

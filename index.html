@@ -89,7 +89,7 @@ body.hide-notes .note{display:none}
   <div class="seg" data-k="notes"><button data-v="off">Hide notes</button><button data-v="on">Show notes</button></div>
   <div class="seg" data-k="auto"><button data-v="off">Audio on tap</button><button data-v="on">Auto audio</button></div>
   <label class="lim">Set
-    <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option><option value="tan">También, tampoco, tan &amp; tanto</option></select>
+    <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option><option value="tan">También, tampoco, tan &amp; tanto</option><option value="all">All sets</option></select>
   </label>
   <label class="lim">Cards
     <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option></select>
@@ -323,26 +323,37 @@ const TAN=[
 ["a mí tampoco me gusta","full reply: a mí + tampoco + me gusta","I don’t like it either — full reply to: “I don’t like pisco”"]
 ];
 const SETS={enc:ENC,pro:PRO,tan:TAN};
-let D=ENC,SET="enc";
+let D=ENC,SET="enc",SRC=[];
+const SETKEYS=["enc","pro","tan"];
+// "all" strings the three sets together; SRC remembers each card's home set and position
+function useSet(s){
+  SET=s;D=[];SRC=[];
+  for(const k of (s==="all"?SETKEYS:[s]))SETS[k].forEach((c,i)=>{D.push(c);SRC.push([k,i])});
+}
 const $=id=>document.getElementById(id);
 const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
-let ST={};
-const KEY=()=>SET==="enc"?"enc3-stats":SET+"-stats";
-const load=()=>{try{ST=JSON.parse(localStorage.getItem(KEY())||"{}")}catch(e){ST={}}};
-const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(ST))}catch(e){}};
+// answer history, kept per set (by position in that set)
+let STS={};
+const SKEY=s=>s==="enc"?"enc3-stats":s+"-stats";
+const loadS=()=>{for(const s of SETKEYS){try{STS[s]=JSON.parse(localStorage.getItem(SKEY(s))||"{}")}catch(e){STS[s]={}}}};
+const save=()=>{for(const s of SETKEYS){try{localStorage.setItem(SKEY(s),JSON.stringify(STS[s]))}catch(e){}}};
+const stat=id=>{const[s,k]=SRC[id];return STS[s][k]||(STS[s][k]={box:0,right:0,wrong:0})};
+// archived / starred, stored by Spanish text in each card's home set
+const TS={};for(const k of SETKEYS)for(const c of SETS[k])TS[c[0]]=k;
+function textStore(suffix){
+  const m={};for(const k of SETKEYS){try{m[k]=new Set(JSON.parse(localStorage.getItem(k+suffix)||"[]"))}catch(e){m[k]=new Set()}}
+  return{has:t=>m[TS[t]].has(t),add:t=>m[TS[t]].add(t),delete:t=>m[TS[t]].delete(t),
+    save(){for(const k of SETKEYS){try{localStorage.setItem(k+suffix,JSON.stringify([...m[k]]))}catch(e){}}}};
+}
 // archived cards: stored by their Spanish text, per set
-let AR=new Set();
-const loadAR=()=>{try{AR=new Set(JSON.parse(localStorage.getItem(SET+"-archived")||"[]"))}catch(e){AR=new Set()}};
-const saveAR=()=>{try{localStorage.setItem(SET+"-archived",JSON.stringify([...AR]))}catch(e){}};
+const AR=textStore("-archived"),saveAR=()=>AR.save();
 const live=id=>!AR.has(D[id][0]);
 // starred cards: stored by Spanish text, per set
-let STR=new Set();
-const loadSTR=()=>{try{STR=new Set(JSON.parse(localStorage.getItem(SET+"-starred")||"[]"))}catch(e){STR=new Set()}};
-const saveSTR=()=>{try{localStorage.setItem(SET+"-starred",JSON.stringify([...STR]))}catch(e){}};
-load();loadAR();loadSTR();
-const box=id=>(ST[id]?ST[id].box:0)+Math.random()*.9;
+const STR=textStore("-starred"),saveSTR=()=>STR.save();
+loadS();useSet("enc");
+const box=id=>{const[s,k]=SRC[id];return(STS[s][k]?STS[s][k].box:0)+Math.random()*.9};
 
 // ---- audio
 const TTS="speechSynthesis" in window;
@@ -437,7 +448,7 @@ function mark(res){
   const id=order[i],ms=O.timed==="on"?t0d:null;
   results.push({id,ok,shaky,ms});
   // Leitner-style box: wrong → back to 0, right → up one (a slow right answer, >6s, doesn't move up)
-  const s=ST[id]||(ST[id]={box:0,right:0,wrong:0});
+  const s=stat(id);
   // a shaky yes counts as right but doesn't move the card up
   if(ok){s.right++;if(!shaky&&(ms==null||ms<6000))s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
   save();
@@ -557,14 +568,14 @@ document.querySelectorAll(".seg").forEach(seg=>{
 });
 $("lim").addEventListener("change",()=>deal());
 const allLabel=()=>{$("lim").options[0].textContent=`All (${D.filter((_,k)=>live(k)).length})`};
-$("set").addEventListener("change",e=>{SET=e.target.value;D=SETS[SET];load();loadAR();loadSTR();renderArc();openSet()});
+$("set").addEventListener("change",e=>{useSet(e.target.value);renderArc();openSet()});
 renderArc();
 $("arcBtn").addEventListener("click",()=>{$("alist").hidden=!$("alist").hidden});
 $("alist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.r==="all")D.forEach(c=>AR.delete(c[0]));else AR.delete(D[+b.dataset.r][0]);
   saveAR();renderArc();if(!order.length)deal()});
 $("reset").addEventListener("click",e=>{const b=e.currentTarget;
-  if(b.dataset.c){ST={};save();b.textContent="History cleared";delete b.dataset.c;deal()}
+  if(b.dataset.c){for(const s of (SET==="all"?SETKEYS:[SET]))STS[s]={};save();b.textContent="History cleared";delete b.dataset.c;deal()}
   else{b.dataset.c=1;b.textContent="Tap again to confirm"}});
 openSet();
 }

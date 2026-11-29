@@ -1,6 +1,6 @@
 # Spanish flashcards
 
-Offline flashcards for Spanish pronoun combos (*dímelo*, *te dijeron*…), built for iPhone.
+Offline Spanish flashcards for iPhone: enclitics (*dímelo*), proclitics (*te dijeron*), and también / tampoco / tan / tanto.
 
 Open the GitHub Pages link in Safari → Share → **Add to Home Screen**. After the first load it works offline.
 

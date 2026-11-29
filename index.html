@@ -81,7 +81,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
   <div class="seg" data-k="only"><button data-v="all">All cards</button><button data-v="star">★ Starred only</button></div>
   <div class="seg" data-k="auto"><button data-v="off">Audio on tap</button><button data-v="on">Auto audio</button></div>
   <label class="lim">Set
-    <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option></select>
+    <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option><option value="tan">También, tampoco, tan &amp; tanto</option></select>
   </label>
   <label class="lim">Cards
     <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option></select>
@@ -259,7 +259,59 @@ const PRO=[
 ["te toca","te + toca (tocar)","it's your turn"],
 ["te manda saludos","te + manda (mandar) + saludos","he/she sends you greetings"]
 ];
-const SETS={enc:ENC,pro:PRO};
+const TAN=[
+["yo también","agreeing with something positive","me too"],
+["yo tampoco","agreeing with something negative","me neither"],
+["a mí también","gustar-type verbs: A mí + también","me too (I like it too)"],
+["a mí tampoco","gustar-type verbs, negative","me neither (I don't like it either)"],
+["yo sí","disagreeing with a negative","I do"],
+["yo no","disagreeing with a positive","I don't"],
+["a mí sí","gustar-type: disagreeing with a negative","I do (like it)"],
+["a mí no","gustar-type: disagreeing with a positive","I don't (like it)"],
+["nosotros también","agreeing, positive","us too / we do too"],
+["ella tampoco","agreeing, negative","she doesn't either"],
+["tampoco me gusta","tampoco before the verb replaces no","I don't like it either"],
+["no voy tampoco","no + verb + tampoco after","I'm not going either"],
+["yo tampoco sé","tampoco before the verb replaces no","I don't know either"],
+["él también vino","también before or after the verb","he came too"],
+["ni yo","stronger than yo tampoco","not even me / me neither"],
+["tan bonito","tan + adjective","so pretty / so nice"],
+["está tan rico","tan + adjective","it's so tasty"],
+["no es tan difícil","no + tan + adjective","it's not that hard"],
+["tan temprano","tan + adverb","so early"],
+["tan tarde","tan + adverb","so late"],
+["no tan rápido","no + tan + adverb","not so fast"],
+["¿tan pronto?","tan + adverb","so soon?"],
+["tan bien","tan + adverb","so well"],
+["tan grande como","tan + adjective + como","as big as"],
+["tan alto como su papá","tan + adjective + como","as tall as his dad"],
+["no tan caro como","no + tan + adjective + como","not as expensive as"],
+["tan cansado que me dormí","tan + adjective + que","so tired (that) I fell asleep"],
+["tan solo un poco","tan solo = solo","just a little"],
+["te quiero tanto","tanto after a verb doesn't change","I love you so much"],
+["come tanto","tanto after a verb doesn't change","he/she eats so much"],
+["¿por qué tanto?","tanto on its own","why so much?"],
+["no tanto","tanto on its own","not that much"],
+["tanto trabajo","tanto + masc. noun","so much work"],
+["tanta gente","tanta + fem. noun","so many people"],
+["tantos años","tantos + masc. plural","so many years"],
+["tantas cosas","tantas + fem. plural","so many things"],
+["tanto como tú","verb + tanto como","as much as you"],
+["tantos como","tantos/tantas + como","as many as"],
+["tanto tú como yo","tanto … como … = both … and …","both you and I"],
+["por lo tanto","fixed phrase","therefore / so"],
+["mientras tanto","fixed phrase","meanwhile / in the meantime"],
+["ni idea","ni = not even / nor","no idea"],
+["ni siquiera","ni siquiera + verb","not even"],
+["ni siquiera me llamó","ni siquiera replaces no","he didn't even call me"],
+["ni yo ni tú","ni … ni … = neither … nor …","neither me nor you"],
+["no tengo ni uno","no + verb + ni uno","I don't have a single one"],
+["ni modo","fixed phrase","oh well / nothing to be done"],
+["ni hablar","fixed phrase","no way / out of the question"],
+["ni loco","fixed phrase","no way (not even if I were crazy)"],
+["no es para tanto","fixed phrase","it's not a big deal / don't overreact"]
+];
+const SETS={enc:ENC,pro:PRO,tan:TAN};
 let D=ENC,SET="enc";
 const $=id=>document.getElementById(id);
 const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off"};

@@ -79,6 +79,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
   <div class="seg" data-k="audio"><button data-v="text">Show Spanish</button><button data-v="audio">Audio only</button></div>
   <div class="seg" data-k="sort"><button data-v="shuf">Scrambled</button><button data-v="ord">In order</button></div>
   <div class="seg" data-k="only"><button data-v="all">All cards</button><button data-v="star">★ Starred only</button></div>
+  <div class="seg" data-k="auto"><button data-v="off">Audio on tap</button><button data-v="on">Auto audio</button></div>
   <div class="seg" data-k="timed"><button data-v="off">Untimed</button><button data-v="on">Timed</button></div>
   <label class="lim">Set
     <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option></select>
@@ -262,7 +263,7 @@ const PRO=[
 const SETS={enc:ENC,pro:PRO};
 let D=ENC,SET="enc";
 const $=id=>document.getElementById(id);
-const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"off"};
+const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"off",auto:"off"};
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 let ST={};
@@ -343,7 +344,7 @@ function show(){
     F=`<button class="spk big" aria-label="Play Spanish audio">${SPK}</button><div class="parts">Tap speaker to replay</div>`;
     B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`;
     if(fromTap)say(c[0]);
-  }else{F=sf?es:en;B=sf?en:es}
+  }else{F=sf?es:en;B=sf?en:es;if(sf&&fromTap&&O.auto==="on")say(c[0])}
   const skip=`<div class="skip" aria-label="Remove from this session"></div><div class="star" aria-label="Star this card"></div><span class="stari">★</span>`;
   card.classList.toggle("starred",STR.has(c[0]));
   $("f").innerHTML=clock+F+n+skip;
@@ -452,7 +453,9 @@ document.addEventListener("click",e=>{
   if(!flipped){
     if(!e.target.closest("#card"))return;
     t0d=performance.now()-t0;clearInterval(tick);
-    flipped=true;$("card").classList.add("flip");return;
+    flipped=true;$("card").classList.add("flip");
+    if(O.auto==="on"&&side[i]==="back")say(D[order[i]][0]);
+    return;
   }
   if(e.clientY<innerHeight/2)return;
   busy=true;mark(e.clientX>innerWidth/2);

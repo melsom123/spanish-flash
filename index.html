@@ -301,7 +301,7 @@ function build(ids){
 }
 // the cards in this session: kept when you switch front/back, timing or order
 let sessionIds=[];
-const sameCards=()=>deal(sessionIds.length?sessionIds:null);
+const sameCards=()=>{SK=new Set();deal(sessionIds.length?sessionIds:null)};
 // cards taken out of this session only (hidden top-right corner); cleared when new cards are dealt
 let SK=new Set();
 function deal(ids){
@@ -309,7 +309,7 @@ function deal(ids){
   round=1;order=build(ids||null);
   // a limited deck keeps the same cards every round
   base=ids||(+$("lim").value?[...order]:null);
-  sessionIds=[...new Set(order)];
+  if(!ids)sessionIds=[...new Set(order)];
   results=[];roll();i=0;
   $("sum").classList.remove("on");$("stage").style.display="";$("fin").style.display="";
   show();
@@ -325,7 +325,7 @@ function show(){
   if(!order.length){
     clearInterval(tick);card.classList.remove("flip");flipped=false;
     card.style.setProperty("--c","#6b625a");
-    $("f").innerHTML=O.only==="star"&&!D.some((_,k)=>live(k)&&STR.has(D[k][0]))?`<div class="empty">No starred cards in this set yet.<br>Tap a card's top-right corner to star it.</div>`:D.some((_,k)=>live(k))?`<div class="empty">No cards left in this session.<br>Tap Finish, then New cards.</div>`:`<div class="empty">Every card in this set is archived.<br>Restore some from the menu (top left).</div>`;$("b").innerHTML="";
+    $("f").innerHTML=O.only==="star"&&!D.some((_,k)=>live(k)&&STR.has(D[k][0]))?`<div class="empty">No starred cards in this set yet.<br>Tap a card's top-right corner to star it.</div>`:sessionIds.some(live)?`<div class="empty">All done.<br>Tap to run these ${sessionIds.filter(live).length} cards again,<br>or Finish for your summary.</div>`:D.some((_,k)=>live(k))?`<div class="empty">No cards left in this session.<br>Tap Finish, then New cards.</div>`:`<div class="empty">Every card in this set is archived.<br>Restore some from the menu (top left).</div>`;$("b").innerHTML="";
     return;
   }
   const c=D[order[i]];
@@ -373,7 +373,6 @@ function drop(id){
   // remove every queued copy of this card from the current round and the fixed set
   const keep=order.map(x=>x!==id);order=order.filter((_,k)=>keep[k]);side=side.filter((_,k)=>keep[k]);
   if(base)base=base.filter(x=>x!==id);
-  sessionIds=sessionIds.filter(x=>x!==id);
 }
 function toast(msg){$("toastMsg").textContent=msg;const t=$("toast");t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),4000)}
 function starCard(){
@@ -384,14 +383,14 @@ function starCard(){
 }
 function skipCard(){
   const id=order[i];SK.add(id);
-  lastArc={skip:id,set:SET,at:i,side:side[i],base:base&&[...base],sess:[...sessionIds]};
+  lastArc={skip:id,set:SET,at:i,side:side[i],base:base&&[...base]};
   drop(id);toast("Removed for this session");
   if(i>=order.length)nextRound();else show();
 }
 function undo(){
   if(!lastArc||lastArc.set!==SET)return;
   if(lastArc.skip!=null){
-    const u=lastArc;SK.delete(u.skip);base=u.base;sessionIds=u.sess;
+    const u=lastArc;SK.delete(u.skip);base=u.base;
     if(!order.length)i=0;
     order.splice(Math.min(i,order.length),0,u.skip);side.splice(Math.min(i,side.length),0,u.side);show();
   }else unarchive(lastArc.key);
@@ -445,7 +444,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#chev,#panel"))return;
   if($("panel").classList.contains("open")){setPanel(false);return}
   if($("sum").classList.contains("on")||busy)return;
-  if(!order.length)return;
+  if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
   if(flipped&&e.target.closest(".arc")){archive();return}
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}

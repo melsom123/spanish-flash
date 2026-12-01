@@ -25,8 +25,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .panel.open{opacity:1;transform:none;pointer-events:auto}
 .lim{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:0 6px;font-weight:600;font-size:15px}
 .lim select{font:600 16px system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:44px}
-.arc{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;opacity:.55;display:grid;place-items:center}
-.arc:active{opacity:1}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font:600 15px system-ui;min-height:44px;box-shadow:0 8px 24px #0004;display:none;white-space:nowrap}
 .toast.on{display:block}.toast u{margin-left:10px}
 .arcrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 6px;font-weight:600;font-size:15px}
@@ -41,6 +39,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .stage{flex:1;display:flex;align-items:center;perspective:1200px;padding:16px 0}
 .card{position:relative;width:100%;height:min(70dvh,520px);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .card.flip{transform:rotateY(180deg)}
+.card.flip #f,.card:not(.flip) #b{pointer-events:none}  /* only the visible face takes taps */
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;box-shadow:0 14px 34px #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;color:#fff;background:var(--c);overflow:hidden}
 .back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--c),var(--d))}
 .es{font-size:clamp(32px,10vw,50px);font-weight:800;line-height:1.1;text-wrap:balance}
@@ -54,11 +53,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .spk{width:48px;height:48px;margin-bottom:16px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
 .spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
 .spk:active{background:#ffffff4d}
-/* wax seals: faint marks for the three answer quarters on the flipped card */
+/* wax seals: faint marks for the three answer quarters on the flipped card, and archive (top-left corner) */
 .seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
 .seal.no{left:16px;bottom:12px;color:#a3161d;transform:rotate(-8deg)}
 .seal.ok{right:16px;bottom:12px;color:#1f6b3a;transform:rotate(6deg)}
 .seal.sh{right:16px;top:90px;color:#b7791f;transform:rotate(-4deg)}
+.seal.ar{left:16px;top:16px;color:#4a4f5c;transform:rotate(5deg)}
 .seal.hit{opacity:1;transform:scale(1.3)}
 .hl{font-weight:800;background:linear-gradient(transparent 60%,#ffd84a73 60%,#ffd84a73 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
 .ctx{font-weight:500;opacity:.72}
@@ -805,7 +805,7 @@ function show(){
   const skip=`<div class="skip" aria-label="Remove from this session"></div><span class="stari">★</span>`,star=`<div class="star" aria-label="Star this card"></div>`;
   card.classList.toggle("starred",STR.has(base0[0]));
   $("f").innerHTML=clock+F+n+skip+star;
-  $("b").innerHTML=B+n+zones+skip+`<button class="arc" aria-label="Remove from this session">${ARC}</button>`;
+  $("b").innerHTML=B+n+zones+skip+star;
   clearInterval(tick);t0=performance.now();
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
@@ -827,15 +827,14 @@ function mark(res){
   setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
 }
 let t0d=0;
-// Wax seal: a wobbly disc of wax with a pressed ring and glyph. no = wrong, sh = shaky, ok = right.
+// Wax seal: a wobbly disc of wax with a pressed ring and glyph. no = wrong, sh = shaky, ok = right, ar = archive.
 const SEALS=(()=>{
   let d="";
   for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=20+1.3*Math.sin(5*a)+.9*Math.sin(11*a+1);d+=(k?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
   d+="Z";
-  const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5"};
-  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
+  const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5",ar:"M-6.5-6h13v3.5h-13zM-5.5-2.5V5.5h11V-2.5M-2 1h4"};
+  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="${k==="ar"?2.2:3}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
 })();
-const ARC=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>`;
 
 // ---- archiving
 let lastArc=null,toastT=null;
@@ -916,7 +915,6 @@ document.addEventListener("click",e=>{
   if($("panel").classList.contains("open")){setPanel(false);return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
-  if(flipped&&e.target.closest(".arc")){skipCard();return}
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}
   if(e.target.closest(".spk")){say(curEs);return}

@@ -57,7 +57,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
 .seal.no{left:16px;bottom:12px;color:#a3161d;transform:rotate(-8deg)}
 .seal.ok{right:16px;bottom:12px;color:#1f6b3a;transform:rotate(6deg)}
-.seal.sh{right:16px;top:90px;color:#b7791f;transform:rotate(-4deg)}
+.seal.sh{right:16px;top:65%;margin-top:-23px;color:#b7791f;transform:rotate(-4deg)}  /* in the shaky band (50–72% of the card), low so it pairs with the ✓ below */
+.face .es,.face .en,.face .parts{position:relative;z-index:1}  /* card text sits above the seals */
 .seal.ar{left:16px;top:16px;color:#4a4f5c;transform:rotate(5deg)}
 .seal.hit{opacity:1;transform:scale(1.3)}
 .hl{font-weight:800;background:linear-gradient(transparent 60%,#ffd84a73 60%,#ffd84a73 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
@@ -810,7 +811,7 @@ function show(){
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
 
-// res: false = no (bottom-left), "shaky" = yes but shaky (top-right), true = yes (bottom-right)
+// res: false = no (bottom-left), "shaky" = yes but shaky (bottom-right, upper band), true = yes (bottom-right, lower band)
 function mark(res){
   const ok=res!==false,shaky=res==="shaky";
   const id=order[i],ms=O.timed==="on"?t0d:null;
@@ -833,7 +834,7 @@ const SEALS=(()=>{
   for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=20+1.3*Math.sin(5*a)+.9*Math.sin(11*a+1);d+=(k?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
   d+="Z";
   const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5",ar:"M-6.5-6h13v3.5h-13zM-5.5-2.5V5.5h11V-2.5M-2 1h4"};
-  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="${k==="ar"?2.2:3}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
+  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="${k==="ar"?2.2:3}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
 })();
 
 // ---- archiving
@@ -905,8 +906,9 @@ $("same").onclick=sameCards;
 const setPanel=o=>{$("panel").classList.toggle("open",o);$("chev").setAttribute("aria-expanded",o)};
 $("chev").addEventListener("click",()=>setPanel(!$("panel").classList.contains("open")));
 // One handler for the whole screen.
-// Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong, bottom-right quarter = right.
-let busy=false;
+// Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong; bottom-right quarter split in two:
+// its upper band (50–72% of the card's height) = shaky, the rest down to the screen's bottom = right. Top half: corners only.
+let busy=false;const SHAKY_TO=.72;
 document.addEventListener("click",e=>{
   if(e.target.closest("#toast")){$("toast").classList.remove("on");undo();return}
   if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
@@ -925,9 +927,9 @@ document.addEventListener("click",e=>{
     if(O.auto==="on"&&side[i]==="back")say(curEs);
     return;
   }
-  const right=e.clientX>innerWidth/2;
-  if(e.clientY<innerHeight/2){if(right){busy=true;mark("shaky")}return}
-  busy=true;mark(right);
+  const right=e.clientX>innerWidth/2,r=$("card").getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
+  if(y<.5)return;
+  busy=true;mark(!right?false:y<SHAKY_TO?"shaky":true);
 });
 document.querySelectorAll(".seg").forEach(seg=>{
   const k=seg.dataset.k;

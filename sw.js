@@ -1,7 +1,7 @@
 // Offline cache for the flashcard app.
 // First visit stores these files on the phone; after that the app opens with no connection.
 // Bump VERSION whenever the app changes so phones pick up the new copy.
-const VERSION = "flashcards-v26";
+const VERSION = "flashcards-v27";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

@@ -54,8 +54,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .spk{width:48px;height:48px;margin-bottom:16px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
 .spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
 .spk:active{background:#ffffff4d}
-.zone{position:absolute;bottom:0;top:0;width:50%;display:flex;align-items:flex-end;padding:0 22px 14px;font-size:26px;font-weight:700;opacity:.35;pointer-events:none}
-.zone.l{left:0}.zone.r{right:0;justify-content:flex-end}
+/* wax seals: faint marks for the three answer quarters on the flipped card */
+.seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
+.seal.no{left:16px;bottom:12px;color:#a3161d;transform:rotate(-8deg)}
+.seal.ok{right:16px;bottom:12px;color:#1f6b3a;transform:rotate(6deg)}
+.seal.sh{right:16px;top:90px;color:#b7791f;transform:rotate(-4deg)}
+.seal.hit{opacity:1;transform:scale(1.3)}
 .flash{position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .25s}
 .start{display:none;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:0 8px}
 .start.on{display:flex}
@@ -764,7 +768,7 @@ function show(){
   const es=spk+`<div class="es">${c[0]}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
-  const zones=`<div class="flash" id="fl"></div>`;
+  const zones=`<div class="flash" id="fl"></div>`+SEALS;
   const sf=side[i]==="front";
   let F,B;
   if(O.audio==="audio"&&sf){
@@ -792,10 +796,19 @@ function mark(res){
   save();
   // a miss comes back 3 cards later; a shaky yes comes back once more, a bit later (6 cards)
   if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
+  const sl=document.querySelector(`.seal.${!ok?"no":shaky?"sh":"ok"}`);if(sl)sl.classList.add("hit");
   const fl=$("fl");fl.style.background=!ok?"#d9102366":shaky?"#f5b70066":"#2ecc7155";fl.style.opacity=1;
   setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
 }
 let t0d=0;
+// Wax seal: a wobbly disc of wax with a pressed ring and glyph. no = wrong, sh = shaky, ok = right.
+const SEALS=(()=>{
+  let d="";
+  for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=20+1.3*Math.sin(5*a)+.9*Math.sin(11*a+1);d+=(k?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
+  d+="Z";
+  const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5"};
+  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
+})();
 const ARC=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>`;
 
 // ---- archiving

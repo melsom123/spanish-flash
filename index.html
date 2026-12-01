@@ -60,6 +60,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .seal.ok{right:16px;bottom:12px;color:#1f6b3a;transform:rotate(6deg)}
 .seal.sh{right:16px;top:90px;color:#b7791f;transform:rotate(-4deg)}
 .seal.hit{opacity:1;transform:scale(1.3)}
+.hl{font-weight:800;background:linear-gradient(transparent 60%,#ffd84a73 60%,#ffd84a73 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.ctx{font-weight:500;opacity:.72}
 .flash{position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .25s}
 .start{display:none;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:0 8px}
 .start.on{display:flex}
@@ -746,6 +748,30 @@ const fmt=ms=>(ms/1000).toFixed(1)+"s";
 const CAP=10000,cap=ms=>Math.min(ms,CAP);
 
 let curEs="";const VI={};
+// Mark the part being tested when a card holds a whole sentence (display only; card text, keys and audio are unchanged).
+const HL=t=>`<b class="hl">${t}</b>`;
+// tan / tanto / también / tampoco / ni sentences: the key words, and the "como" of "tan/tanto … como"
+const TAN_ES=/(?<!\p{L})(por lo tanto|mientras tanto|tan solo|tan pronto como|ni siquiera|ni idea|ni modo|ni hablar|ni loco|tampoco|también|tant[oa]s?|tan|ni|como)(?!\p{L})/giu;
+const TAN_EN=/(?<!\p{L})(as soon as|not that much|so much|so many|as much|as many|in the meantime|meanwhile|out of the question|no way|no idea|oh well|a single|not that|either|neither|nor|both|too|even|just|what a|so|as)(?!\p{L})/giu;
+function hlEs(s,set,base){
+  if(set==="grid")return s.replace(/^((?:(?:me|te|se|le|les|lo|la|los|las|nos)\s+)+)/i,m=>HL(m.trim())+" ");
+  if(set!=="tan"||s===base)return s;
+  const j=s.toLowerCase().indexOf(base.toLowerCase());
+  if(j>=0)return s.slice(0,j)+HL(s.slice(j,j+base.length))+s.slice(j+base.length);
+  const comp=/(?<!\p{L})tant?[oa]?s?(?!\p{L})/iu.test(s.replace(/por lo tanto|mientras tanto|tan solo|tan pronto como/gi,""));
+  return s.replace(TAN_ES,m=>/^como$/i.test(m)&&!comp?m:HL(m));
+}
+function hlEn(s,set,note,isVar){
+  if(set==="tan"){
+    const j=s.indexOf(" — ");
+    if(j>0&&/^ — (full )?reply to|^ — adding/.test(s.slice(j)))return HL(s.slice(0,j))+`<span class="ctx">${s.slice(j)}</span>`;
+    return isVar?s.replace(TAN_EN,m=>HL(m)):s;
+  }
+  if(set!=="grid")return s;
+  // reflexive and accidental-se cards: the Spanish pronoun points back to the English subject
+  if(/reflexive|it happened/.test(note))return s.replace(/^(\S+)/,m=>HL(m));
+  return s.replace(/\b(me|you|him|her|us|them|it)\b/gi,(m,_,off)=>off===0?m:HL(m));
+}
 function show(){
   const card=$("card");
   if(!order.length){
@@ -765,7 +791,7 @@ function show(){
   card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);
   const spk=TTS?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
-  const es=spk+`<div class="es">${c[0]}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${c[2]}</div>`;
+  const st=SRC[order[i]][0],es=spk+`<div class="es">${hlEs(c[0],st,base0[0])}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
   const zones=`<div class="flash" id="fl"></div>`+SEALS;
@@ -773,7 +799,7 @@ function show(){
   let F,B;
   if(O.audio==="audio"&&sf){
     F=`<button class="spk big" aria-label="Play Spanish audio">${SPK}</button><div class="parts">Tap speaker to replay</div>`;
-    B=es+`<div class="en" style="margin-top:18px">${c[2]}</div>`+note;
+    B=es+`<div class="en" style="margin-top:18px">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`+note;
     if(fromTap)say(c[0]);
   }else{F=sf?es:en;B=(sf?en:es)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
   const skip=`<div class="skip" aria-label="Remove from this session"></div><span class="stari">★</span>`,star=`<div class="star" aria-label="Star this card"></div>`;

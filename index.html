@@ -170,6 +170,7 @@ body.hide-notes .note{display:none}
 </div>
 
 <script src="fsrs.js"></script>
+<script src="audio.js"></script>
 <script>
 {
 const ENC=[
@@ -796,7 +797,17 @@ function dueTomorrow(now){const a=endOfDay(now),b=a+864e5;return Object.entries(
 const TTS="speechSynthesis" in window;
 const SPK=`<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function voice(){const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return v.find(v=>/PE/i.test(v.lang))||v.find(v=>/419|MX|US|CO|AR|CL/i.test(v.lang))||v[0]}
-function say(t){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-419";u.rate=.9;speechSynthesis.speak(u)}
+// Lima voice clips (audio.js, made by make_audio.py) play first; a text with no clip uses the phone's voice.
+// One audio element is reused: once a tap has started it, iPhone lets later clips play from code (Auto audio).
+const CLIPS=window.AUDIO||{};let AEL=null;
+const hasSound=t=>TTS||!!CLIPS[t];
+function say(t){
+  const k=CLIPS[t];
+  if(k){if(TTS)speechSynthesis.cancel();AEL=AEL||new Audio();AEL.pause();AEL.src="audio/"+k+".mp3";
+    AEL.play().catch(()=>tts(t));return}
+  tts(t);
+}
+function tts(t){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-419";u.rate=.9;speechSynthesis.speak(u)}
 if(TTS)speechSynthesis.getVoices();
 
 // ---- deck
@@ -906,7 +917,7 @@ function show(){
   const h=Math.round((order[i]*137.508)%360);
   card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);
-  const spk=TTS?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
+  const spk=hasSound(c[0])?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
   const st=SRC[order[i]][0],es=spk+`<div class="es">${hlEs(c[0],st,base0[0])}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
@@ -1091,6 +1102,11 @@ $("reset").addEventListener("click",e=>{const b=e.currentTarget;
   if(b.dataset.c){for(const s of (SET==="all"?SETKEYS:[SET])){STS[s]={};for(const c of SETS[s])delete FC[c[0]]}save();saveFC();b.textContent="History cleared";delete b.dataset.c;deal()}
   else{b.dataset.c=1;b.textContent="Tap again to confirm"}});
 openSet();
+// keep every clip on the phone for offline use: fetch each once, quietly, after the app has loaded
+if("caches" in window&&navigator.onLine)setTimeout(async()=>{
+  try{const c=await caches.open("flash-audio-v1");
+    for(const k of new Set(Object.values(CLIPS))){const u="audio/"+k+".mp3";if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}}
+  }catch(e){}},4000);
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>

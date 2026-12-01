@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .seg:first-child{margin-top:0}
 .seg button{flex:1;border:0;background:none;color:var(--ink);font:600 15px system-ui;padding:10px 4px;border-radius:9px;min-height:44px}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px #0002}
-.chev{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:3;width:44px;height:44px;border:0;background:none;color:var(--ink);opacity:.45;display:grid;place-items:center;transition:transform .25s,opacity .25s}
+.chev-unused{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:3;width:44px;height:44px;border:0;background:none;color:var(--ink);opacity:.45;display:grid;place-items:center;transition:transform .25s,opacity .25s}
 .chev[aria-expanded=true]{transform:rotate(180deg);opacity:.8}
 .panel{position:fixed;top:calc(56px + env(safe-area-inset-top));left:14px;right:14px;z-index:2;background:var(--bg);padding:8px;border-radius:16px;box-shadow:0 10px 30px #0003;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s}
 .panel.open{opacity:1;transform:none;pointer-events:auto}
@@ -83,27 +83,69 @@ body.hide-notes .note{display:none}
 .btns button{border:0;border-radius:12px;min-height:52px;font:600 16px system-ui;background:var(--line);color:var(--ink)}
 .btns .go{background:#d91023;color:#fff}
 .btns button:disabled{opacity:.4}
+.gear{position:fixed;top:calc(6px + env(safe-area-inset-top));left:6px;z-index:3;width:48px;height:48px;border:0;background:none;color:var(--ink);opacity:.55;display:grid;place-items:center}
+.sheet{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:none}
+.sheet.open{display:block}
+.shead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:4px 0 8px;z-index:1}
+.shead h2{margin:0;font-size:24px}
+.done{border:0;background:none;color:#d91023;font:700 17px system-ui;min-height:44px;padding:0 6px}
+.grp{margin-top:20px}
+.grp h3{margin:0 0 6px 8px;font:600 13px system-ui;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.rows{background:var(--card);border-radius:14px;padding:0 14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line);font-size:16px}
+.row:last-child{border:0}
+.row.stack{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}
+.row .seg{margin:0}
+.row .seg button{min-height:38px;font-size:14px}
+.row select{font:600 16px system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 10px;min-height:40px}
+.row button.lnk{border:0;background:none;color:var(--ink);font:600 16px system-ui;min-height:44px;padding:0;text-align:left;flex:1;display:flex;justify-content:space-between;align-items:center}
+.row button.lnk span{color:var(--mute);font-weight:500}
+.row button.danger{color:#d91023}
+.row .hint{color:var(--mute);font-size:13px;margin-top:-4px}
+.tg{position:relative;width:52px;height:32px;border:0;border-radius:999px;background:var(--line);flex:0 0 auto;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tg[aria-pressed=true]{background:#1f8a4c}.tg[aria-pressed=true]::after{transform:translateX(20px)}
+.start{justify-content:flex-start;padding-top:4vh;gap:16px}
+.today{background:var(--card);border-radius:22px;padding:22px 18px;width:100%;box-shadow:0 8px 24px #0001}
+.kick{margin:0;font:700 14px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)!important}
+.big{font-size:clamp(30px,9vw,40px);font-weight:800;line-height:1.15;margin-top:6px}
+.big small{font-size:.55em;font-weight:600;color:var(--mute)}
+.today .go{margin-top:16px;width:100%}
+.prac{width:100%;text-align:left;padding:4px 4px 0}
+.prac h3{margin:0 0 8px;font:700 14px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.prac select{width:100%;font:600 16px system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+.prow{display:flex;gap:10px;margin-top:10px;align-items:center}
+.prow label{display:flex;align-items:center;gap:8px;font-weight:600;flex:1}
+.prow label select{width:auto;flex:1}
+.go2{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 17px system-ui;background:var(--ink);color:var(--bg)}
+.prac p{margin:8px 2px 0;font-size:14px}
+.btns{grid-template-columns:1fr 1fr}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<button class="chev" id="chev" aria-label="Options" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="panel" id="panel">
-  <div class="seg" data-k="mode"><button data-v="front">Spanish front</button><button data-v="back">Spanish back</button><button data-v="mix">Mixed</button></div>
-  <div class="seg" data-k="audio"><button data-v="text">Show Spanish</button><button data-v="audio">Audio only</button></div>
-  <div class="seg" data-k="sort"><button data-v="shuf">Scrambled</button><button data-v="ord">In order</button></div>
-  <div class="seg" data-k="only"><button data-v="all">All cards</button><button data-v="star">★ Starred only</button></div>
-  <div class="seg" data-k="notes"><button data-v="off">Hide notes</button><button data-v="on">Show notes</button></div>
-  <div class="seg" data-k="auto"><button data-v="off">Audio on tap</button><button data-v="on">Auto audio</button></div>
-  <label class="lim">Set
-    <select id="set"><option value="enc">Enclitics — pronoun after (dímelo)</option><option value="pro">Proclitics — pronoun before (te dijeron)</option><option value="tan">También, tampoco, tan &amp; tanto</option><option value="grid">Pronoun combos — full grid</option><option value="all">All sets</option></select>
-  </label>
-  <label class="lim">Cards
-    <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option><option>100</option><option>150</option></select>
-  </label>
-  <div class="arcrow">Archived <button id="arcBtn">0 cards</button></div>
-  <div class="alist" id="alist" hidden></div>
-  <button class="reset" id="reset">Reset answer history</button>
+<button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="sheet" id="sheet" role="dialog" aria-label="Settings">
+  <div class="shead"><h2>Settings</h2><button class="done" id="sheetDone">Done</button></div>
+  <div class="grp"><h3>The card</h3><div class="rows">
+    <div class="row stack">Show first<div class="seg" data-k="mode"><button data-v="front">Spanish</button><button data-v="back">English</button><button data-v="mix">Mixed</button></div></div>
+    <div class="row stack">Spanish side<div class="seg" data-k="audio"><button data-v="text">Written</button><button data-v="audio">Sound only</button></div></div>
+    <div class="row">Play the Spanish by itself<button class="tg" data-k="auto" data-on="on" data-off="off" aria-label="Play the Spanish by itself"></button></div>
+    <div class="row">Grammar notes on the answer<button class="tg" data-k="notes" data-on="on" data-off="off" aria-label="Grammar notes"></button></div>
+  </div></div>
+  <div class="grp"><h3>Today</h3><div class="rows">
+    <div class="row">New cards a day<select id="npd"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></div>
+  </div></div>
+  <div class="grp"><h3>Practising a set</h3><div class="rows">
+    <div class="row stack">Order<div class="seg" data-k="sort"><button data-v="shuf">Weakest first</button><button data-v="ord">As listed</button></div></div>
+    <div class="row">Starred cards only<button class="tg" data-k="only" data-on="star" data-off="all" aria-label="Starred cards only"></button></div>
+  </div></div>
+  <div class="grp"><h3>Cards and history</h3><div class="rows">
+    <div class="row"><button class="lnk" id="arcBtn">Archived cards <span id="arcN">0</span></button></div>
+    <div class="alist" id="alist" hidden></div>
+    <div class="row"><button class="lnk" id="copyBtn">Copy last 7 days for Claude <span id="copyN"></span></button></div>
+    <div class="row"><button class="lnk danger" id="reset">Reset answer history</button></div>
+  </div></div>
 </div>
 
 <button class="fin" id="fin" aria-label="Finish session">Finish</button>
@@ -112,14 +154,22 @@ body.hide-notes .note{display:none}
   <div class="card" id="card"><div class="face" id="f"></div><div class="face back" id="b"></div></div>
 </div>
 
-<div class="start" id="start"><h1 id="stTitle"></h1><p id="stInfo"></p><button class="go" id="startBtn">Start</button></div>
+<div class="start" id="start">
+  <div class="today"><p class="kick">Today</p><div class="big" id="tdBig"></div><p id="tdNote"></p><button class="go" id="todayBtn">Start</button></div>
+  <div class="prac"><h3>Practise a set</h3>
+    <select id="set"></select>
+    <div class="prow"><label>Cards <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option><option>100</option><option>150</option></select></label><button class="go2" id="startBtn">Practise</button></div>
+    <p id="stInfo"></p>
+  </div>
+</div>
 
 <div class="sum" id="sum">
   <div><div class="score" id="score"></div><div class="stat" id="stat"></div></div>
   <div class="list" id="list"></div>
-  <div class="btns"><button id="redo">Redo missed</button><button class="go" id="same">Same cards</button><button id="again">New cards</button></div>
+  <div class="btns"><button id="redo">Redo missed</button><button id="same">Same cards</button><button id="again">New cards</button><button class="go" id="home">Home</button></div>
 </div>
 
+<script src="fsrs.js"></script>
 <script>
 {
 const ENC=[
@@ -661,16 +711,27 @@ const GRID=[
 ["Se las dijimos.", "se (= les) → to them · las → them · nosotros · past (decir)", "We told them (las noticias) to them."],
 ["Se las dijeron.", "se (= les) → to them · las → them · ellos · past (decir)", "They told them (las noticias) to them."]
 ];
-const SETS={enc:ENC,pro:PRO,tan:TAN,grid:GRID};
+// Every set, oldest first. A session's new cards go in a new set at the end; Today takes new cards from the newest set first.
+const SETINFO=[
+  {k:"enc",t:"Enclitics — pronoun after (dímelo)",c:ENC},
+  {k:"pro",t:"Proclitics — pronoun before (te dijeron)",c:PRO},
+  {k:"tan",t:"También, tampoco, tan & tanto",c:TAN},
+  {k:"grid",t:"Pronoun combos — full grid",c:GRID},
+];
+const SETS={};for(const x of SETINFO)SETS[x.k]=x.c;
 let D=ENC,SET="enc",SRC=[];
-const SETKEYS=["enc","pro","tan","grid"];
+const SETKEYS=SETINFO.map(x=>x.k);
 // "all" strings the three sets together; SRC remembers each card's home set and position
 function useSet(s){
   SET=s;D=[];SRC=[];
   for(const k of (s==="all"?SETKEYS:[s]))SETS[k].forEach((c,i)=>{D.push(c);SRC.push([k,i])});
 }
 const $=id=>document.getElementById(id);
-const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on"};
+const O={only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on",npd:"20"};
+try{Object.assign(O,JSON.parse(localStorage.getItem("opts-v1")||"{}"))}catch(e){}
+O.timed="on";
+const saveO=()=>{try{localStorage.setItem("opts-v1",JSON.stringify(O))}catch(e){}};
+let MODE="practise";  // "today" = due + new cards across every set; "practise" = one chosen set
 let order=[],side=[],i=0,flipped=false,t0=0,tick=null,results=[],fromTap=false,seen=new Set();
 // ---- answer history (kept on this device if the browser allows)
 // answer history, kept per set (by position in that set)
@@ -678,7 +739,12 @@ let STS={};
 const SKEY=s=>s==="enc"?"enc3-stats":s+"-stats";
 const loadS=()=>{for(const s of SETKEYS){try{STS[s]=JSON.parse(localStorage.getItem(SKEY(s))||"{}")}catch(e){STS[s]={}}}};
 const save=()=>{for(const s of SETKEYS){try{localStorage.setItem(SKEY(s),JSON.stringify(STS[s]))}catch(e){}}};
-const stat=id=>{const[s,k]=SRC[id];return STS[s][k]||(STS[s][k]={box:0,right:0,wrong:0})};
+// Before 1 Dec 2026 history was keyed by a card's position in its set, so adding a card mid-set moved history onto
+// the wrong cards. Now it is keyed by the Spanish text (unique across all sets); the old history is moved over once.
+if(!localStorage.getItem("stats-bytext")){loadS();for(const s of SETKEYS){const o=STS[s]||{},n={};
+  for(const[k,v]of Object.entries(o)){const c=/^\d+$/.test(k)&&SETS[s][+k];if(c)n[c[0]]=v;else n[k]=v}STS[s]=n}
+  save();try{localStorage.setItem("stats-bytext","1")}catch(e){}}
+const stat=id=>{const[s]=SRC[id],t=D[id][0];return STS[s][t]||(STS[s][t]={box:0,right:0,wrong:0})};
 // archived / starred, stored by Spanish text in each card's home set
 const TS={};for(const k of SETKEYS)for(const c of SETS[k])TS[c[0]]=k;
 function textStore(suffix){
@@ -692,7 +758,39 @@ const live=id=>!AR.has(D[id][0]);
 // starred cards: stored by Spanish text, per set
 const STR=textStore("-starred"),saveSTR=()=>STR.save();
 loadS();useSet("enc");
-const box=id=>{const[s,k]=SRC[id];return(STS[s][k]?STS[s][k].box:0)+Math.random()*.9};
+const box=id=>{const[s]=SRC[id],t=D[id][0];return(STS[s][t]?STS[s][t].box:0)+Math.random()*.9};
+
+// ---- spacing: FSRS (the scheduler in modern Anki), one schedule per card, kept on this device
+// Taps become grades: wrong = Again, shaky or a right answer slower than 6 s = Hard, right = Good.
+// Every answer is graded, in Today and in Practise; repeats on the same day move a card on only a little.
+const FL=window.FSRS||null;
+const FS=FL?FL.fsrs(FL.generatorParameters({request_retention:.9,enable_fuzz:true,enable_short_term:true})):null;
+let FC={};try{FC=JSON.parse(localStorage.getItem("fsrs-v1")||"{}")}catch(e){}
+const saveFC=()=>{try{localStorage.setItem("fsrs-v1",JSON.stringify(FC))}catch(e){}};
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem("log-v1")||"[]")}catch(e){}
+const saveLOG=()=>{if(LOG.length>4000)LOG=LOG.slice(-4000);try{localStorage.setItem("log-v1",JSON.stringify(LOG))}catch(e){}};
+const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const endOfDay=ms=>{const d=new Date(ms);d.setHours(23,59,59,999);return +d};
+function fCard(t,now){const r=FC[t];if(!r)return FL.createEmptyCard(new Date(now));
+  return{due:new Date(r.due),stability:r.s,difficulty:r.d,elapsed_days:0,scheduled_days:r.sd||0,learning_steps:r.ls||0,reps:r.reps,lapses:r.lapses,state:r.st,last_review:r.last?new Date(r.last):undefined}}
+function gradeCard(t,g,ms){
+  const now=Date.now();LOG.push([t,g,ms==null?null:Math.round(ms),now]);saveLOG();
+  if(!FS)return;
+  const c=FS.next(fCard(t,now),new Date(now),g).card,old=FC[t];
+  FC[t]={due:+c.due,s:c.stability,d:c.difficulty,sd:c.scheduled_days,ls:c.learning_steps,reps:c.reps,lapses:c.lapses,st:c.state,last:+c.last_review,first:old?old.first:dayKey(now)};
+  saveFC();
+}
+// Today: cards due today (learning steps due in the next 20 minutes count), then new cards, newest set first
+function todayTexts(now){
+  const learn=[],due=[],fresh=[],eod=endOfDay(now),today=dayKey(now);
+  const newDone=Object.values(FC).filter(r=>r.first===today).length,room=Math.max(0,+O.npd-newDone);
+  for(const x of [...SETINFO].reverse())for(const c of x.c){const t=c[0];if(AR.has(t))continue;const r=FC[t];
+    if(!r){if(fresh.length<room)fresh.push(t);continue}
+    if(r.st===1||r.st===3){if(r.due<=now+20*60e3)learn.push([t,r.due])}else if(r.due<=eod)due.push([t,r.due])}
+  const by=a=>a.sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+  return{learn:by(learn),due:by(due),fresh,newDone};
+}
+function dueTomorrow(now){const a=endOfDay(now),b=a+864e5;return Object.entries(FC).filter(([t,r])=>!AR.has(t)&&r.due>a&&r.due<=b).length}
 
 // ---- audio
 const TTS="speechSynthesis" in window;
@@ -704,6 +802,7 @@ if(TTS)speechSynthesis.getVoices();
 // ---- deck
 let base=null,round=1;
 function build(ids){
+  if(MODE==="today")return(ids||[]).filter(id=>live(id)&&!SK.has(id));
   let o=(ids?[...ids]:D.map((_,k)=>k)).filter(id=>live(id)&&!SK.has(id)&&(O.only!=="star"||STR.has(D[id][0])));
   if(ids&&O.sort==="ord")o.sort((a,b)=>a-b);
   // scrambled: weakest cards (lowest box) first, random within each box
@@ -731,9 +830,12 @@ function deal(ids){
 function gate(){
   clearInterval(tick);$("stage").style.display="none";$("fin").style.display="none";
   $("start").classList.add("on");
-  $("stTitle").textContent=$("set").selectedOptions[0].textContent;
-  const sides={front:"Spanish front",back:"Spanish back",mix:"Mixed"};
-  $("stInfo").textContent=`${order.length} card${order.length===1?"":"s"} · ${sides[O.mode]}${O.only==="star"?" · starred only":""}`;
+  const sides={front:"Spanish first",back:"English first",mix:"Mixed"};
+  $("stInfo").textContent=MODE==="today"?"":`${order.length} card${order.length===1?"":"s"} · ${O.sort==="shuf"?"weakest first":"as listed"}${O.only==="star"?" · starred only":""}`;
+  const now=Date.now(),q=todayTexts(now),nd=q.learn.length+q.due.length,nn=q.fresh.length;
+  $("tdBig").innerHTML=`${nd} <small>due</small> · ${nn} <small>new</small>`;
+  $("tdNote").textContent=!FS?"Spacing isn't loaded: open the app once with a connection.":nd+nn?`${sides[O.mode]}${q.newDone?` · ${q.newDone} new done today`:""}`:`All done for today. ${dueTomorrow(now)} due tomorrow.`;
+  $("todayBtn").disabled=!(nd+nn);
 }
 function begin(){
   $("start").classList.remove("on");$("stage").style.display="";$("fin").style.display="";
@@ -741,7 +843,19 @@ function begin(){
 }
 function openSet(){$("start").classList.add("on");deal()}
 // end of a pass: go round again (re-picked by weakness if scrambled) until Finish is tapped
-function nextRound(){round++;order=build(base);roll();i=0;show()}
+function nextRound(){
+  // Today: after a pass, only what is due again (missed cards on their next learning step); otherwise it's done
+  if(MODE==="today"){const q=todayIds();round++;order=q.filter(id=>!SK.has(id));roll();i=0;show();return}
+  round++;order=build(base);roll();i=0;show()}
+const idOf=t=>D.findIndex(c=>c[0]===t);
+function todayIds(){const q=todayTexts(Date.now());return[...q.learn,...q.due,...q.fresh].map(idOf).filter(k=>k>=0)}
+function startToday(){
+  MODE="today";useSet("all");
+  const ids=todayIds();
+  if(!ids.length){toast("Nothing due right now");MODE="practise";useSet($("set").value);return}
+  deal(ids);begin();
+}
+function goHome(){MODE="practise";useSet($("set").value);renderArc();$("sum").classList.remove("on");openSet()}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}}
 function roll(){side=order.map(()=>O.mode==="mix"?(Math.random()<.5?"front":"back"):O.mode)}
 const fmt=ms=>(ms/1000).toFixed(1)+"s";
@@ -778,6 +892,7 @@ function show(){
   if(!order.length){
     clearInterval(tick);card.classList.remove("flip");flipped=false;
     card.style.setProperty("--c","#6b625a");
+    if(MODE==="today"){$("f").innerHTML=`<div class="empty">Done for today.<br>${dueTomorrow(Date.now())} due tomorrow.<br>Tap Finish for your summary.</div>`;$("b").innerHTML="";return}
     $("f").innerHTML=O.only==="star"&&!D.some((_,k)=>live(k)&&STR.has(D[k][0]))?`<div class="empty">No starred cards in this set yet.<br>Tap a card's top-right corner to star it.</div>`:sessionIds.some(live)?`<div class="empty">All done.<br>Tap to run these ${sessionIds.filter(live).length} cards again,<br>or Finish for your summary.</div>`:D.some((_,k)=>live(k))?`<div class="empty">No cards left in this session.<br>Tap Finish, then New cards.</div>`:`<div class="empty">Every card in this set is archived.<br>Restore some from the menu (top left).</div>`;$("b").innerHTML="";
     return;
   }
@@ -821,6 +936,8 @@ function mark(res){
   // a shaky yes counts as right but doesn't move the card up
   if(ok){s.right++;if(!shaky&&(ms==null||ms<6000))s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
   save();
+  if(FL)gradeCard(D[id][0],!ok?FL.Rating.Again:(shaky||(ms!=null&&ms>=6000))?FL.Rating.Hard:FL.Rating.Good,ms);
+  else gradeCard(D[id][0],!ok?1:shaky?2:3,ms);
   // a miss comes back 3 cards later; a shaky yes comes back once more, a bit later (6 cards)
   if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
   const sl=document.querySelector(`.seal.${!ok?"no":shaky?"sh":"ok"}`);if(sl)sl.classList.add("hit");
@@ -876,8 +993,8 @@ function archive(){
 function unarchive(key){AR.delete(key);saveAR();renderArc()}
 function renderArc(){
   const ids=D.map((_,k)=>k).filter(k=>!live(k));
-  $("arcBtn").textContent=`${ids.length} card${ids.length===1?"":"s"}`;
-  $("alist").innerHTML=ids.length?ids.map(k=>`<div class="arow"><span>${D[k][0]}</span><button data-r="${k}">Restore</button></div>`).join("")+(ids.length>1?`<div class="arow"><span></span><button data-r="all">Restore all</button></div>`:""):`<div class="arow"><span>No archived cards</span></div>`;
+  $("arcN").textContent=ids.length;
+  $("alist").innerHTML=ids.length?ids.map(k=>`<div class="arow"><span>${D[k][0]}</span><button data-r="${k}">Restore</button></div>`).join("")+(ids.length>1?`<div class="arow"><span></span><button data-r="all">Restore all</button></div>`:""):`<div class="arow"><span>No archived cards in this set</span></div>`;
   allLabel();
 }
 
@@ -899,12 +1016,14 @@ function summary(){
   $("redo").disabled=!missed.length;
   $("redo").onclick=()=>deal(missed);
 }
-$("again").onclick=()=>deal();
+$("again").onclick=()=>MODE==="today"?startToday():deal();
 $("same").onclick=sameCards;
 
 // ---- input
-const setPanel=o=>{$("panel").classList.toggle("open",o);$("chev").setAttribute("aria-expanded",o)};
-$("chev").addEventListener("click",()=>setPanel(!$("panel").classList.contains("open")));
+const setPanel=o=>{$("sheet").classList.toggle("open",o);if(o){renderArc();$("copyN").textContent=""}else if($("start").classList.contains("on"))gate()};
+$("gear").addEventListener("click",()=>setPanel(true));
+$("sheetDone").addEventListener("click",()=>setPanel(false));
+$("home").addEventListener("click",goHome);
 // One handler for the whole screen.
 // Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong; bottom-right quarter split in two:
 // its upper band (50–72% of the card's height) = shaky, the rest down to the screen's bottom = right. Top half: corners only.
@@ -912,9 +1031,8 @@ let busy=false;const SHAKY_TO=.72;
 document.addEventListener("click",e=>{
   if(e.target.closest("#toast")){$("toast").classList.remove("on");undo();return}
   if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
-  if(e.target.closest("#chev,#panel"))return;
-  if($("start").classList.contains("on")){if(e.target.closest("#startBtn")){setPanel(false);begin()}else setPanel(false);return}
-  if($("panel").classList.contains("open")){setPanel(false);return}
+  if(e.target.closest("#gear,#sheet"))return;
+  if($("start").classList.contains("on")){if(e.target.closest("#startBtn")){MODE="practise";begin()}else if(e.target.closest("#todayBtn"))startToday();return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
   if(e.target.closest(".skip")){skipCard();return}
@@ -931,17 +1049,35 @@ document.addEventListener("click",e=>{
   if(y<.5)return;
   busy=true;mark(!right?false:y<SHAKY_TO?"shaky":true);
 });
-document.querySelectorAll(".seg").forEach(seg=>{
-  const k=seg.dataset.k;
-  const paint=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[k]));
-  seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O[k]=b.dataset.v;paint();
-    // switching front/back mid-round carries on with the same cards; from the summary it starts them again
-    if(k==="notes"){document.body.classList.toggle("hide-notes",O.notes==="off");return}
-    if(k==="only")deal();
-    else if(k==="sort"||k==="timed"||$("sum").classList.contains("on"))sameCards();
-    else{if(k==="mode")roll();fromTap=!$("start").classList.contains("on");show();fromTap=false}
-    if($("start").classList.contains("on"))gate()});
-  paint();
+const paintAll=()=>{
+  document.querySelectorAll(".seg").forEach(seg=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[seg.dataset.k])));
+  document.querySelectorAll(".tg").forEach(b=>b.setAttribute("aria-pressed",O[b.dataset.k]===b.dataset.on));
+};
+function setOpt(k,v){
+  O[k]=v;saveO();paintAll();
+  // switching front/back mid-round carries on with the same cards; from the summary it starts them again
+  if(k==="notes"){document.body.classList.toggle("hide-notes",O.notes==="off");return}
+  if(MODE==="today"&&(k==="only"||k==="sort"))return;  // these two apply to Practise only
+  if(k==="only")deal();
+  else if(k==="sort"||k==="timed"||$("sum").classList.contains("on"))sameCards();
+  else{if(k==="mode")roll();fromTap=!$("start").classList.contains("on");show();fromTap=false}
+  if($("start").classList.contains("on"))gate();
+}
+document.querySelectorAll(".seg").forEach(seg=>seg.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setOpt(seg.dataset.k,b.dataset.v)}));
+document.querySelectorAll(".tg").forEach(b=>b.addEventListener("click",()=>setOpt(b.dataset.k,O[b.dataset.k]===b.dataset.on?b.dataset.off:b.dataset.on)));
+paintAll();document.body.classList.toggle("hide-notes",O.notes==="off");
+$("npd").value=O.npd;$("npd").addEventListener("change",e=>{O.npd=e.target.value;saveO();if($("start").classList.contains("on"))gate()});
+$("set").innerHTML=SETINFO.map(x=>`<option value="${x.k}">${x.t.replace(/&/g,"&amp;")}</option>`).join("")+`<option value="all">All sets</option>`;
+// Copy for Claude: the last 7 days of answers, misses and shaky cards first, to paste at the start of a session
+$("copyBtn").addEventListener("click",async()=>{
+  const since=Date.now()-7*864e5,rows=LOG.filter(r=>r[3]>=since),by={};
+  for(const[t,g]of rows){const x=by[t]||(by[t]={a:0,h:0,g:0});g===1?x.a++:g===2?x.h++:x.g++}
+  const L=Object.entries(by),fmtL=a=>a.map(([t,x])=>`${t} (${x.a?`✗${x.a} `:""}${x.h?`~${x.h} `:""}✓${x.g})`).join("; ")||"none";
+  const days=new Set(rows.map(r=>dayKey(r[3]))).size;
+  const txt=`Flashcards, last 7 days to ${dayKey(Date.now())}: ${rows.length} answers on ${days} day${days===1?"":"s"}, ${L.length} cards.\n`+
+    `Missed: ${fmtL(L.filter(([,x])=>x.a).sort((a,b)=>b[1].a-a[1].a))}\n`+
+    `Shaky or slow, never missed: ${fmtL(L.filter(([,x])=>!x.a&&x.h))}\n`;
+  try{await navigator.clipboard.writeText(txt);$("copyN").textContent="Copied"}catch(e){prompt("Copy this:",txt)}
 });
 $("lim").addEventListener("change",()=>deal());
 const allLabel=()=>{$("lim").options[0].textContent=`All (${D.filter((_,k)=>live(k)).length})`};
@@ -952,7 +1088,7 @@ $("alist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.r==="all")D.forEach(c=>AR.delete(c[0]));else AR.delete(D[+b.dataset.r][0]);
   saveAR();renderArc();if(!order.length)deal()});
 $("reset").addEventListener("click",e=>{const b=e.currentTarget;
-  if(b.dataset.c){for(const s of (SET==="all"?SETKEYS:[SET]))STS[s]={};save();b.textContent="History cleared";delete b.dataset.c;deal()}
+  if(b.dataset.c){for(const s of (SET==="all"?SETKEYS:[SET])){STS[s]={};for(const c of SETS[s])delete FC[c[0]]}save();saveFC();b.textContent="History cleared";delete b.dataset.c;deal()}
   else{b.dataset.c=1;b.textContent="Tap again to confirm"}});
 openSet();
 }

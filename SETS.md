@@ -1,0 +1,42 @@
+# Making a card set
+
+Two kinds of set, both written by Claude into `sets.js` (Matt's decisions, 2 Dec 2026, logged in the Spanish Fluency Map repo, `docs/_decisions.md`):
+
+- **Topic set** (`type: "topic"`): when Matt asks for one ("make me a set on X"). In the shape of the existing sets.
+- **Drill-day set** (`type: "drill"`): made at the **end of every chat session** in `C:\dev\spanish-fluency-map`, without his asking, right after that session's drill set (`tutor/drills-<id>` in the map's database). It carries the session's new words, the points it taught or drilled, and its misses.
+
+Matt works a set Spanish-first for recognition, then English-first for production (the end-of-set screen swaps). So every card must work both ways: the English must point to one Spanish answer.
+
+## A card
+
+`[Spanish, breakdown note, English, optional [[Spanish, English], ...]]`
+
+- **Spanish**: the card's identity (its history, schedule and voice clip). Unique across all sets; never reword a live card's Spanish, add a new card instead.
+- **Note**: the breakdown shown on the answer side (`di + me + lo`, `se (= le) → to him · lo → it · yo · past (dar)`).
+- **English**: natural English. Add context in it when two cards would otherwise share an English answer.
+- **Alternatives**: other example sentences for the same pattern, rotated each time the card comes up. Optional.
+
+## What may go on a card
+
+The map's rules apply to cards as to every other practice material (`C:\dev\spanish-fluency-map\CLAUDE.md`):
+
+- Only grammar a session has taught: every point a card relies on has a `taught` day in `tutor/points`, and the verb forms come from taught points (`TENSE_FORMS` in the map's `src/app.js`).
+- No Kiara or Isabella: use other names (Rosa, Elena) or a role (*mi pareja*, *mi hija*, *mi suegra*). `check_sets.py` refuses the two names.
+- *acá* for "here"; Latin American Spanish; Lima usage where it is natural.
+- Slang or strongly local expressions need a grade in `meta/usage`; leave out any graded `understand` (cards are drilled English-first too, which would have him produce them).
+- Every other word in a sentence should be one he knows (his sweep answers, as the map's drill builders check).
+
+**Drill-day sets use new sentences.** Never a drill item's sentence or answer, a rule's example (`tutor/rules`), or one of the 40 yardstick sentences: the drills stay a real test (his choice).
+
+## Size and naming
+
+- Topic set: 20 to 40 cards unless he asks otherwise. Key: a short word (`subj`, `restaurant`). Title: what it covers.
+- Drill-day set: about 10 to 25 cards, one per new word (in a short sentence) plus a few per point taught, drilled or missed. Key: `d-YYYY-MM-DD` (add `-2` for a second session that day). Title: what it covers (`Se + indirect object, 4 new words`); the date shows in the picker.
+- Never change a set's key: his history per set is stored under it.
+
+## Publishing
+
+1. Add the set at the end of `window.SETS_DATA` in `sets.js` (one card per line), with `date` = today.
+2. `python check_sets.py` must print OK.
+3. Bump `VERSION` in `sw.js`, test locally (`python -m http.server 8781` in this folder, open `http://127.0.0.1:8781/`), commit and push `main`. The set is live with the phone's voice. Matt asked for drill-day sets every session, so that push is part of the routine; a topic set is pushed when he asked for it.
+4. Voice it: `python make_audio.py todo`, then (sandbox off) `pwsh -File C:\dev\spanish-fluency-map\changes\2026-11-13-card-audio\record_when_free.ps1 -Work C:\dev\spanish-flash\work -MaxUsedMB 3500` in the background (the default 1200 MB waits forever while his usual apps are open), then `python make_audio.py build`, bump `VERSION` again, commit and push. Texts that fail four takes keep the phone's voice.

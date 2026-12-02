@@ -120,6 +120,7 @@ body.hide-notes .note{display:none}
 .go2{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 17px system-ui;background:var(--ink);color:var(--bg)}
 .prac p{margin:8px 2px 0;font-size:14px}
 .btns{grid-template-columns:1fr 1fr}
+.btns .wide{grid-column:1/-1}
 /* iPhone Safari shows the back face through the front (its text layers ignore backface-visibility), so the hidden face is also made invisible, switching the moment the card is edge-on: with the card's easing that is 0.06 s into the 0.45 s turn */
 .face{transition:visibility 0s .06s}
 .face *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -171,7 +172,7 @@ body.hide-notes .note{display:none}
 <div class="sum" id="sum">
   <div><div class="score" id="score"></div><div class="stat" id="stat"></div></div>
   <div class="list" id="list"></div>
-  <div class="btns"><button id="redo">Redo missed</button><button id="same">Same cards</button><button id="again">New cards</button><button class="go" id="home">Home</button></div>
+  <div class="btns"><button class="go wide" id="swap"></button><button id="redo">Redo missed</button><button id="same">Same cards</button><button id="again">New cards</button><button class="go" id="home">Home</button></div>
 </div>
 
 <script src="fsrs.js"></script>
@@ -1031,6 +1032,11 @@ function summary(){
   const missed=rows.filter(g=>g.w).map(g=>g.id);
   $("redo").disabled=!missed.length;
   $("redo").onclick=()=>deal(missed);
+  // recognition first (Spanish in front), then production: the same cards again with the other side in front
+  const other={front:"back",back:"front"}[O.mode];
+  $("swap").style.display=other?"":"none";
+  $("swap").textContent=other==="back"?"Same cards, English first":"Same cards, Spanish first";
+  $("swap").onclick=()=>setOpt("mode",other);
 }
 $("again").onclick=()=>MODE==="today"?startToday():deal();
 $("same").onclick=sameCards;

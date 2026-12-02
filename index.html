@@ -120,7 +120,11 @@ body.hide-notes .note{display:none}
 .go2{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 17px system-ui;background:var(--ink);color:var(--bg)}
 .prac p{margin:8px 2px 0;font-size:14px}
 .btns{grid-template-columns:1fr 1fr}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* iPhone Safari shows the back face through the front (its text layers ignore backface-visibility), so the hidden face is also made invisible, switching halfway through the flip */
+.face{transition:visibility 0s .2s}
+.card:not(.flip) .back,.card.flip .face:not(.back){visibility:hidden}
+.card.snap .face{transition:none}
+@media(prefers-reduced-motion:reduce){.card,.face{transition:none}}
 </style>
 </head>
 <body>
@@ -902,7 +906,7 @@ function show(){
   const vk=SRC[order[i]].join(":");
   VI[vk]=VI[vk]==null?Math.floor(Math.random()*vs.length):(VI[vk]+1)%vs.length;
   const c=[vs[VI[vk]][0],base0[1],vs[VI[vk]][1]];curEs=c[0];
-  card.style.transition="none";card.classList.remove("flip");flipped=false;void card.offsetWidth;card.style.transition="";
+  card.style.transition="none";card.classList.add("snap");card.classList.remove("flip");flipped=false;void card.offsetWidth;card.style.transition="";card.classList.remove("snap");
   const h=Math.round((order[i]*137.508)%360);
   card.style.setProperty("--c",`hsl(${h} 58% 40%)`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} 62% 32%)`);

@@ -327,6 +327,7 @@ function startToday(){
   MODE="today";useSet("all");
   const ids=todayIds();
   if(!ids.length){toast("Nothing due right now");MODE="practise";useSet($("set").value);return}
+  sessionIds=[...ids];  // so "Same cards" after a Today round deals these cards, not the last Practise set's
   deal(ids);begin();
 }
 function goHome(){MODE="practise";useSet($("set").value);renderArc();$("sum").classList.remove("on");openSet()}

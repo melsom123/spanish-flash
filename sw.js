@@ -1,7 +1,7 @@
 // Offline cache for the flashcard app.
 // First visit stores these files on the phone; after that the app opens with no connection.
 // Bump VERSION whenever the app changes so phones pick up the new copy.
-const VERSION = "flashcards-v37";
+const VERSION = "flashcards-v38";
 // Clips live in their own cache, kept across app versions, so an update does not download them all again.
 const AUDIO_CACHE = "flash-audio-v1";
 const FILES = ["./", "./index.html", "./fsrs.js", "./audio.js", "./sets.js", "./fixed.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];

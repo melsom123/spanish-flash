@@ -543,5 +543,26 @@ window.SETS_DATA=[
 ["Se las preparó.", "se (= les) → to them · las → them · él/ella · past (preparar)", "He made them (las bebidas) for them."],
 ["Se las dijimos.", "se (= les) → to them · las → them · nosotros · past (decir)", "We told them (las noticias) to them."],
 ["Se las dijeron.", "se (= les) → to them · las → them · ellos · past (decir)", "They told them (las noticias) to them."]
+]},
+{"k": "d-2026-12-03", "t": "Es tarde, el lunes, hasta las diez", "type": "drill", "date": "2026-12-03","c":[
+["Ya es tarde, vamos a dormir.", "ya · es (ser: clock and calendar, never está) · vamos a + infinitive = let's", "It's late already, let's go to sleep."],
+["Hoy es martes.", "naming the day: es + day, no el", "Today is Tuesday."],
+["Mañana es domingo.", "naming the day: es + day, no el", "Tomorrow is Sunday."],
+["El miércoles voy al doctor.", "el miércoles = on Wednesday (no en) · al = a + el", "On Wednesday I'm going to the doctor."],
+["Los sábados vamos al mercado.", "los sábados = on Saturdays, every week (no en)", "On Saturdays we go to the market."],
+["El cumpleaños es el viernes.", "es: an event takes ser · el viernes = on Friday: here el means on, so it stays", "The birthday is on Friday."],
+["¿Qué haces el domingo?", "el domingo = on Sunday (no en) · haces: plain present for a near plan", "What are you doing on Sunday?"],
+["Trabajo hasta las cinco.", "hasta las cinco = until five · hasta takes the place of a (a las cinco = at five)", "I work until five."],
+["Me quedo acá hasta el lunes.", "me quedo = I'm staying · hasta el lunes: no a", "I'm staying here until Monday."],
+["No podemos salir hasta las tres.", "hasta las tres = until three (no a) · podemos + infinitive", "We can't go out until three."],
+["Llega a las nueve y se queda hasta las once.", "a las nueve = at nine · hasta las once = until eleven: one link word per slot", "He arrives at nine and stays until eleven."],
+["Todo el mundo sabe eso.", "todo el mundo: one word, so a singular verb (sabe)", "Everybody knows that."],
+["La gente acá camina mucho.", "la gente: singular verb · mucho after a verb never changes", "People here walk a lot."],
+["¡Qué rica la sopa!", "qué + describing word (never cómo) · rica agrees with la sopa", "How tasty the soup is!"],
+["Las llaves son de mi suegra.", "son de = belong to: the owner takes ser + de", "The keys are my mother-in-law's."],
+["Hay tanta gente que no podemos entrar.", "tanta + noun (agrees) + que = so many ... that", "There are so many people that we can't get in."],
+["Es temprano, pero mi hija ya está despierta.", "es temprano: ser (clock) · está despierta: estar (her state)", "It's early, but my daughter is already awake."],
+["Era tarde cuando llegamos.", "era: ser for the time, in the imperfect (the background)", "It was late when we arrived."],
+["Los vecinos trajeron mucha comida.", "trajeron (traer, j-stem past) · mucha agrees with comida", "The neighbours brought a lot of food."]
 ]}
 ];

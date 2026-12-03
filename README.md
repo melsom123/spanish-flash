@@ -19,4 +19,5 @@ Open the GitHub Pages link in Safari → Share → **Add to Home Screen**. After
 - Answer history, the schedule, stars and archive are keyed by the card's Spanish text, which must be unique across all sets. Rewording a card starts it afresh.
 - **Adding a set**: `SETS.md`.
 - **Top right of the card:** star, and just below it the flag. A flag (pronunciation, translation, breakdown note, something else, with an optional note) stays on the phone until Claude fixes the card and lists the flag's id in `fixed.js`.
+- **Theme** (Settings > Look): Auto follows the phone's light or dark mode; Day and Night fix it. Night dims and desaturates the card colours.
 - **Copy last 7 days for Claude** (Settings) copies misses, shaky cards and open flags to paste at the start of a session.

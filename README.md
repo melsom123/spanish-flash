@@ -14,8 +14,9 @@ Open the GitHub Pages link in Safari → Share → **Add to Home Screen**. After
 
 ## How it works
 
-- **Today** (Start on the home screen): cards due today across every set, then up to *New cards a day* new ones, newest set first. Answers are graded for FSRS: wrong = Again, shaky or slower than 6 s = Hard, right = Good. A miss comes back 3 cards later, a shaky one 6 later; new cards repeat on the day until they graduate.
+- **Today** (Start on the home screen): cards due today across every set, then up to *New cards a day* new ones, newest set first. The answer side has four answer zones: bottom left = wrong (Again); bottom right in three bands, shaky (Hard), okay (Good, or Hard if slower than 6 s) and automatic at the bottom (Easy, or Good if slower than 6 s). A miss comes back 3 cards later, a shaky one 6 later; new cards repeat on the day until they graduate.
 - **Practise a set**: any set, any number of cards, weakest first; these answers are graded too. The picker lists drill-day sets (dated), then topic sets, newest first. The end-of-set screen runs the same cards again with the other side in front (recognition first, then production).
 - Answer history, the schedule, stars and archive are keyed by the card's Spanish text, which must be unique across all sets. Rewording a card starts it afresh.
 - **Adding a set**: `SETS.md`.
-- **Copy last 7 days for Claude** (Settings) copies misses and shaky cards to paste at the start of a session.
+- **Top right of the card:** star, and just below it the flag. A flag (pronunciation, translation, breakdown note, something else, with an optional note) stays on the phone until Claude fixes the card and lists the flag's id in `fixed.js`.
+- **Copy last 7 days for Claude** (Settings) copies misses, shaky cards and open flags to paste at the start of a session.

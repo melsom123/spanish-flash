@@ -40,3 +40,13 @@ The map's rules apply to cards as to every other practice material (`C:\dev\span
 2. `python check_sets.py` must print OK.
 3. Bump `VERSION` in `sw.js`, test locally (`python -m http.server 8781` in this folder, open `http://127.0.0.1:8781/`), commit and push `main`. The set is live with the phone's voice. Matt asked for drill-day sets every session, so that push is part of the routine; a topic set is pushed when he asked for it.
 4. Voice it: `python make_audio.py todo`, then (sandbox off) `pwsh -File C:\dev\spanish-fluency-map\changes\2026-11-13-card-audio\record_when_free.ps1 -Work C:\dev\spanish-flash\work -MaxUsedMB 3500` in the background (the default 1200 MB waits forever while his usual apps are open), then `python make_audio.py build`, bump `VERSION` again, commit and push. Texts that fail four takes keep the phone's voice.
+
+## Flagged cards
+
+Matt flags a card from its top-right corner; Copy for Claude lists the open flags as `[flag <id>] <card Spanish> (shown: <example>): <reason>: "<note>"`. Fix them at the start of the session he pastes them in, before anything else:
+
+- **pronunciation**: `python make_audio.py retake "<text>"` (the text shown, which may be an alternative example), then record (step 4 above, with `-Takes 8`) and `python make_audio.py build`. Listen to the new clip before pushing; if the model can't say it right, reword the card or leave it on the phone's voice, and tell him.
+- **translation, breakdown note**: correct the English or the note in `sets.js`. The Spanish is the card's identity: if the Spanish itself is wrong, add a corrected card and leave the old one (tell him to archive it).
+- **something else**: read his note and act on it, or ask.
+
+Then add each handled flag's id to `window.FLAGS_DONE` in `fixed.js` (that clears it on his phone), run `check_sets.py`, bump `VERSION`, commit and push. Fixing flags is part of the session routine, like a drill-day set. Tell him in the session what changed on each card.

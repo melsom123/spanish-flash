@@ -47,17 +47,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .en{font-size:clamp(24px,7.5vw,34px);font-weight:650;line-height:1.2;text-wrap:balance}
 .n{position:absolute;bottom:16px;left:0;right:0;font-size:13px;opacity:.7}
 .clock{position:absolute;top:18px;left:20px;font:600 15px ui-monospace,monospace;opacity:.75;font-variant-numeric:tabular-nums}
-.skip,.star{position:absolute;top:0;width:76px;height:76px;z-index:2}.skip{left:0}.star{right:0}
-.stari{position:absolute;top:14px;right:18px;font-size:24px;color:#ffd84a;text-shadow:0 1px 3px #0005;display:none;pointer-events:none}
-.card.starred .stari{display:block}
+.skip{position:absolute;top:0;left:0;width:76px;height:76px;z-index:2}
+/* top right, two bands like the answer bands below: star (0-12% of the card), flag (12-24%) */
+.star,.flag{position:absolute;right:0;width:45%;height:12%;z-index:2}.star{top:0}.flag{top:12%}
 .spk{width:48px;height:48px;margin-bottom:16px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
 .spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
 .spk:active{background:#ffffff4d}
 /* wax seals: faint marks for the three answer quarters on the flipped card, and archive (top-left corner) */
 .seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
 .seal.no{left:16px;bottom:12px;color:#a3161d;transform:rotate(-8deg)}
-.seal.ok{right:16px;bottom:12px;color:#1f6b3a;transform:rotate(6deg)}
-.seal.sh{right:16px;top:65%;margin-top:-23px;color:#b7791f;transform:rotate(-4deg)}  /* in the shaky band (50–72% of the card), low so it pairs with the ✓ below */
+.seal.sh{right:16px;top:58%;margin-top:-23px;color:#b7791f;transform:rotate(-4deg)}  /* bottom right in three bands: shaky 50-66%, okay 66-82%, automatic below */
+.seal.ok{right:16px;top:74%;margin-top:-23px;color:#1f6b3a;transform:rotate(6deg)}
+.seal.ez{right:16px;bottom:12px;color:#1d5fa5;transform:rotate(-6deg)}
+.seal.st{right:16px;top:6%;margin-top:-23px;color:#c08a12;opacity:.4;transform:rotate(4deg)}
+.seal.fg{right:16px;top:18%;margin-top:-23px;color:#534ab7;opacity:.4;transform:rotate(-5deg)}
+.card.starred .seal.st,.card.flagged .seal.fg{opacity:1}
 .face .es,.face .en,.face .parts{position:relative;z-index:1}  /* card text sits above the seals */
 .seal.ar{left:16px;top:16px;color:#4a4f5c;transform:rotate(5deg)}
 .seal.hit{opacity:1;transform:scale(1.3)}
@@ -127,6 +131,15 @@ body.hide-notes .note{display:none}
 .card:not(.flip) .back,.card.flip .face:not(.back){visibility:hidden}
 .card.snap .face{transition:none}
 @media(prefers-reduced-motion:reduce){.card,.face{transition:none}}
+.fdlg{position:fixed;inset:0;z-index:6;background:#0007;display:none;align-items:flex-end;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.fdlg.on{display:flex}
+.fbox{background:var(--card);border-radius:20px;padding:18px 16px;width:min(100%,460px)}
+.fbox h3{margin:0 0 4px;font-size:19px}.fbox p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fgrid button,.fbox .fx button{border:0;border-radius:12px;min-height:52px;font:600 16px system-ui;background:var(--line);color:var(--ink)}
+.fbox input{width:100%;margin-top:10px;font:16px system-ui;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fbox .fx{display:flex;gap:8px;margin-top:10px}.fbox .fx button{flex:1;min-height:46px;background:none;border:1px solid var(--line)}
+.fbox .fx .unf{color:#d91023}
 </style>
 </head>
 <body>
@@ -154,6 +167,12 @@ body.hide-notes .note{display:none}
   </div></div>
 </div>
 
+<div class="fdlg" id="fdlg" role="dialog" aria-label="Flag this card"><div class="fbox">
+  <h3 id="fTitle">Flag</h3><p>Claude fixes flagged cards at your next session. Type a note first if you like; one tap on a reason saves.</p>
+  <div class="fgrid"><button data-why="pronunciation">Pronunciation</button><button data-why="translation">Translation</button><button data-why="note">Breakdown note</button><button data-why="other">Something else</button></div>
+  <input id="fNote" type="text" placeholder="What's wrong (optional)" autocomplete="off">
+  <div class="fx"><button id="fUnflag" class="unf">Remove flag</button><button id="fCancel">Cancel</button></div>
+</div></div>
 <button class="fin" id="fin" aria-label="Finish session">Finish</button>
 <button class="toast" id="toast"><span id="toastMsg">Card archived</span><u>Undo</u></button>
 <div class="stage" id="stage">
@@ -178,6 +197,7 @@ body.hide-notes .note{display:none}
 <script src="fsrs.js"></script>
 <script src="audio.js"></script>
 <script src="sets.js"></script>
+<script src="fixed.js"></script>
 <script>
 {
 // The card sets live in sets.js (window.SETS_DATA), oldest first; Today takes new cards from the newest set first.
@@ -225,7 +245,7 @@ loadS();useSet("enc");
 const box=id=>{const[s]=SRC[id],t=D[id][0];return(STS[s][t]?STS[s][t].box:0)+Math.random()*.9};
 
 // ---- spacing: FSRS (the scheduler in modern Anki), one schedule per card, kept on this device
-// Taps become grades: wrong = Again, shaky or a right answer slower than 6 s = Hard, right = Good.
+// Taps become grades: wrong = Again, shaky or an okay slower than 6 s = Hard, okay = Good, automatic = Easy (Good if slower than 6 s).
 // Every answer is graded, in Today and in Practise; repeats on the same day move a card on only a little.
 const FL=window.FSRS||null;
 const FS=FL?FL.fsrs(FL.generatorParameters({request_retention:.9,enable_fuzz:true,enable_short_term:true})):null;
@@ -393,41 +413,46 @@ function show(){
     B=es+`<div class="en" style="margin-top:18px">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`+note;
     if(fromTap)say(c[0]);
   }else{F=sf?es:en;B=(sf?en:es)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
-  const skip=`<div class="skip" aria-label="Remove from this session"></div><span class="stari">★</span>`,star=`<div class="star" aria-label="Star this card"></div>`;
-  card.classList.toggle("starred",STR.has(base0[0]));
+  const skip=`<div class="skip" aria-label="Remove from this session"></div>`,star=`<div class="star" aria-label="Star this card"></div><div class="flag" aria-label="Flag this card"></div>`+MARKS;
+  card.classList.toggle("starred",STR.has(base0[0]));card.classList.toggle("flagged",flagsOn(base0[0]).length>0);
   $("f").innerHTML=clock+F+n+skip+star;
   $("b").innerHTML=B+n+zones+skip+star;
   clearInterval(tick);t0=performance.now();
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
 
-// res: false = no (bottom-left), "shaky" = yes but shaky (bottom-right, upper band), true = yes (bottom-right, lower band)
+// res: false = no (bottom-left); bottom-right in three bands: "shaky", true = okay, "easy" = automatic
 function mark(res){
-  const ok=res!==false,shaky=res==="shaky";
+  const ok=res!==false,shaky=res==="shaky",easy=res==="easy";
   const id=order[i],ms=O.timed==="on"?t0d:null;
-  results.push({id,ok,shaky,ms});
+  results.push({id,ok,shaky,easy,ms});
   // Leitner-style box: wrong → back to 0, right → up one (a slow right answer, >6s, doesn't move up)
   const s=stat(id);
   // a shaky yes counts as right but doesn't move the card up
   if(ok){s.right++;if(!shaky&&(ms==null||ms<6000))s.box=Math.min(5,s.box+1)}else{s.wrong++;s.box=0}
   save();
-  if(FL)gradeCard(D[id][0],!ok?FL.Rating.Again:(shaky||(ms!=null&&ms>=6000))?FL.Rating.Hard:FL.Rating.Good,ms);
-  else gradeCard(D[id][0],!ok?1:shaky?2:3,ms);
+  // automatic = Easy, unless the flip took 6 s or more: then it counts as okay (Good)
+  const slow=ms!=null&&ms>=6000;
+  if(FL)gradeCard(D[id][0],!ok?FL.Rating.Again:shaky?FL.Rating.Hard:easy?(slow?FL.Rating.Good:FL.Rating.Easy):slow?FL.Rating.Hard:FL.Rating.Good,ms);
+  else gradeCard(D[id][0],!ok?1:shaky?2:easy?4:3,ms);
   // a miss comes back 3 cards later; a shaky yes comes back once more, a bit later (6 cards)
   if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
-  const sl=document.querySelector(`.seal.${!ok?"no":shaky?"sh":"ok"}`);if(sl)sl.classList.add("hit");
-  const fl=$("fl");fl.style.background=!ok?"#d9102366":shaky?"#f5b70066":"#2ecc7155";fl.style.opacity=1;
+  const sl=document.querySelector(`#b .seal.${!ok?"no":shaky?"sh":easy?"ez":"ok"}`);if(sl)sl.classList.add("hit");
+  const fl=$("fl");fl.style.background=!ok?"#d9102366":shaky?"#f5b70066":easy?"#2f7fd966":"#2ecc7155";fl.style.opacity=1;
   setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
 }
 let t0d=0;
 // Wax seal: a wobbly disc of wax with a pressed ring and glyph. no = wrong, sh = shaky, ok = right, ar = archive.
-const SEALS=(()=>{
+const SEAL=(()=>{
   let d="";
   for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=20+1.3*Math.sin(5*a)+.9*Math.sin(11*a+1);d+=(k?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
   d+="Z";
-  const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5",ar:"M-6.5-6h13v3.5h-13zM-5.5-2.5V5.5h11V-2.5M-2 1h4"};
-  return Object.entries(G).map(([k,g])=>`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="${k==="ar"?2.2:3}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`).join("");
+  let star="";for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?3.2:7.5;star+=(k?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
+  const G={no:"M-5-5L5 5M5-5L-5 5",ok:"M-6 .5L-2 4.5L6-4.5",sh:"M-6 1.5C-3.5-3-1.5-3 0 0S3.5 3 6-1.5",ez:"M1.5-7.5L-4.5 1H0L-1.5 7.5L4.5-1H0Z",ar:"M-6.5-6h13v3.5h-13zM-5.5-2.5V5.5h11V-2.5M-2 1h4",st:star+"Z",fg:"M-4 7.5V-7M-4-6.5H5.5L3.5-3L5.5 .5H-4"};
+  return Object.fromEntries(Object.entries(G).map(([k,g])=>[k,`<svg class="seal ${k}" viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="sg-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><path d="${d}" fill="currentColor"/><path d="${d}" fill="url(#sg-${k})" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><circle r="13.5" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" transform="translate(-.6 -.6)"/><g fill="none" stroke-width="${k==="ar"||k==="st"||k==="fg"||k==="ez"?2.2:3}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}" stroke="#000" stroke-opacity=".35" transform="translate(.6 .8)"/><path d="${g}" stroke="#fff" stroke-opacity=".6"/></g></svg>`]));
 })();
+// answer seals on the answer side; star and flag on both sides
+const SEALS=["no","sh","ok","ez","ar"].map(k=>SEAL[k]).join(""),MARKS=SEAL.st+SEAL.fg;
 
 // ---- archiving
 let lastArc=null,toastT=null;
@@ -443,6 +468,30 @@ function starCard(){
   saveSTR();$("card").classList.toggle("starred",STR.has(key));
   toast(STR.has(key)?"Starred ★":"Star removed");
 }
+// ---- flags: a card to look at (pronunciation, translation, note), kept on this device until Claude fixes it.
+// Copy for Claude lists the open ones with their id; a session fixes them and lists the ids in fixed.js, which clears them here.
+let FLG=[];try{FLG=JSON.parse(localStorage.getItem("flags-v1")||"[]")}catch(e){}
+const saveFLG=()=>{try{localStorage.setItem("flags-v1",JSON.stringify(FLG))}catch(e){}};
+const FIXED=new Set(window.FLAGS_DONE||[]);
+const openFlags=()=>FLG.filter(f=>!FIXED.has(f.id));
+const flagsOn=t=>openFlags().filter(f=>f.t===t);
+function openFlag(){
+  const t=D[order[i]][0];
+  $("fTitle").textContent="Flag "+(curEs.length>40?curEs.slice(0,38)+"…":curEs);
+  $("fNote").value="";$("fUnflag").style.display=flagsOn(t).length?"":"none";
+  $("fdlg").classList.add("on");
+}
+const closeFlag=()=>$("fdlg").classList.remove("on");
+$("fdlg").addEventListener("click",e=>{
+  const b=e.target.closest("button"),t=D[order[i]][0];
+  if(e.target===$("fdlg")||(b&&b.id==="fCancel")){closeFlag();return}
+  if(!b)return;
+  if(b.id==="fUnflag"){const on=new Set(flagsOn(t).map(f=>f.id));FLG=FLG.filter(f=>!on.has(f.id));toast("Flag removed")}
+  else if(b.dataset.why){const f={id:Date.now(),t,why:b.dataset.why,side:side[i]};
+    if(curEs!==t)f.shown=curEs;const n=$("fNote").value.trim();if(n)f.note=n;FLG.push(f);toast("Flagged for Claude")}
+  else return;
+  saveFLG();closeFlag();$("card").classList.toggle("flagged",flagsOn(t).length>0);
+});
 function skipCard(){
   const id=order[i];SK.add(id);
   lastArc={skip:id,set:SET,at:i,side:side[i],base:base&&[...base]};
@@ -478,7 +527,8 @@ function summary(){
   $("stage").style.display="none";$("fin").style.display="none";$("sum").classList.add("on");
   const right=results.filter(r=>r.ok).length,tot=results.length,shk=results.filter(r=>r.shaky).length;
   $("score").textContent=tot?`${right} / ${tot}`:"0 answers";
-  let stat=tot?`${Math.round(right/tot*100)}% right${shk?` (${shk} shaky)`:""}`:"";
+  const ezn=results.filter(r=>r.easy).length;
+  let stat=tot?`${Math.round(right/tot*100)}% right${shk||ezn?` (${[ezn?`${ezn} automatic`:"",shk?`${shk} shaky`:""].filter(Boolean).join(", ")})`:""}`:"";
   const timed=results.filter(r=>r.ms!=null);
   if(timed.length){const avg=timed.reduce((s,r)=>s+cap(r.ms),0)/timed.length;stat+=` · avg ${fmt(avg)} to flip`}
   $("stat").textContent=stat;
@@ -506,17 +556,19 @@ $("sheetDone").addEventListener("click",()=>setPanel(false));
 $("home").addEventListener("click",goHome);
 // One handler for the whole screen.
 // Unflipped: tap the card to flip. Flipped: bottom-left quarter = wrong; bottom-right quarter split in two:
-// its upper band (50–72% of the card's height) = shaky, the rest down to the screen's bottom = right. Top half: corners only.
-let busy=false;const SHAKY_TO=.72;
+// in three bands: 50–66% of the card's height = shaky, 66–82% = okay, the rest down to the screen's bottom = automatic.
+// Top half: corners only (top left removes the card for this session; top right: star, and flag just below it).
+let busy=false;const SHAKY_TO=.66,OK_TO=.82;
 document.addEventListener("click",e=>{
   if(e.target.closest("#toast")){$("toast").classList.remove("on");undo();return}
   if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
-  if(e.target.closest("#gear,#sheet"))return;
+  if(e.target.closest("#gear,#sheet,#fdlg"))return;
   if($("start").classList.contains("on")){if(e.target.closest("#startBtn")){MODE="practise";begin()}else if(e.target.closest("#todayBtn"))startToday();return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}
+  if(e.target.closest(".flag")){openFlag();return}
   if(e.target.closest(".spk")){say(curEs);return}
   if(!flipped){
     if(!e.target.closest("#card"))return;
@@ -527,7 +579,7 @@ document.addEventListener("click",e=>{
   }
   const right=e.clientX>innerWidth/2,r=$("card").getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
   if(y<.5)return;
-  busy=true;mark(!right?false:y<SHAKY_TO?"shaky":true);
+  busy=true;mark(!right?false:y<SHAKY_TO?"shaky":y<OK_TO?true:"easy");
 });
 const paintAll=()=>{
   document.querySelectorAll(".seg").forEach(seg=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===O[seg.dataset.k])));
@@ -561,7 +613,8 @@ $("copyBtn").addEventListener("click",async()=>{
   const days=new Set(rows.map(r=>dayKey(r[3]))).size;
   const txt=`Flashcards, last 7 days to ${dayKey(Date.now())}: ${rows.length} answers on ${days} day${days===1?"":"s"}, ${L.length} cards.\n`+
     `Missed: ${fmtL(L.filter(([,x])=>x.a).sort((a,b)=>b[1].a-a[1].a))}\n`+
-    `Shaky or slow, never missed: ${fmtL(L.filter(([,x])=>!x.a&&x.h))}\n`;
+    `Shaky or slow, never missed: ${fmtL(L.filter(([,x])=>!x.a&&x.h))}\n`+
+    `Flagged, not fixed yet: ${openFlags().map(f=>`[flag ${f.id}] ${f.t}${f.shown?` (shown: ${f.shown})`:""}: ${f.why}${f.note?`: "${f.note}"`:""}${f.side==="back"?" (English first)":""}`).join("; ")||"none"}\n`;
   try{await navigator.clipboard.writeText(txt);$("copyN").textContent="Copied"}catch(e){prompt("Copy this:",txt)}
 });
 $("lim").addEventListener("change",()=>deal());

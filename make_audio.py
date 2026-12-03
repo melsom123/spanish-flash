@@ -6,6 +6,11 @@ The recordings are made by the map's recorder against this repo's work folder (w
 
     python make_audio.py todo     work/todo.json: every Spanish text the app can speak (cards and their alternative examples)
     python make_audio.py build    work/rec/<n>.wav -> audio/<key>.mp3, and audio.js (text -> key)
+    python make_audio.py retake "<text>" ...   Matt flagged the clip: reject its takes and give it a new file name
+
+A retake marks the text's takes as flagged in work/verdicts.json (the recorder then renders new takes, with new seeds,
+from the next take number; run it with -Takes 8) and bumps the text's number in retakes.json, which changes its clip's
+file name, so phones fetch the new clip instead of the cached old one.
 
 A text with no passing take has no clip and uses the phone's voice. Keys come from the text, so a reworded card
 loses its clip until the next run; old clips stay in audio/ until removed. Recordings derive from OpenSLR 73
@@ -23,8 +28,16 @@ OUT = HERE / "audio"
 LEAD = 0.25   # silence before the speech: a phone can swallow the start of playback
 
 
-def key(text):
-    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+RETAKES = HERE / "retakes.json"   # text -> how many times its clip was redone (committed: it decides file names)
+
+
+def retakes():
+    return json.loads(RETAKES.read_text(encoding="utf-8")) if RETAKES.exists() else {}
+
+
+def key(text, rt=None):
+    v = (retakes() if rt is None else rt).get(text, 0)
+    return hashlib.sha1((text if not v else f"{text}|retake{v}").encode("utf-8")).hexdigest()[:12]
 
 
 def texts():
@@ -55,12 +68,13 @@ def cmd_build():
     OUT.mkdir(exist_ok=True)
     rows = json.loads((WORK / "todo.json").read_text(encoding="utf-8"))
     live = set(texts())
+    rt = retakes()
     m, made, missing = {}, 0, []
     for r in rows:
         if r["text"] not in live:
             continue
         src = WORK / "rec" / f"{r['n']}.wav"
-        k = key(r["text"])
+        k = key(r["text"], rt)
         dst = OUT / f"{k}.mp3"
         if src.exists():
             if not dst.exists():
@@ -80,5 +94,30 @@ def cmd_build():
         print("  ", t)
 
 
+def cmd_retake(texts_):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rc", "C:/dev/spanish-fluency-map/changes/2026-11-13-card-audio/record_cards.py")
+    rc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rc)
+    vpath = WORK / "verdicts.json"
+    v = json.loads(vpath.read_text(encoding="utf-8"))
+    known = {r["text"] for r in json.loads((WORK / "todo.json").read_text(encoding="utf-8"))}
+    rt = retakes()
+    for t in texts_:
+        if t not in known:
+            sys.exit(f"not in work/todo.json: {t!r}")
+        for j in v.get(rc.key(t), {}).values():
+            j["ok"], j["flagged"] = False, True
+        rt[t] = rt.get(t, 0) + 1
+        print(f"retake {rt[t]}: {t}")
+    NL = chr(10)
+    vpath.write_text(json.dumps(v, ensure_ascii=False, indent=0) + NL, encoding="utf-8", newline=NL)
+    RETAKES.write_text(json.dumps(rt, ensure_ascii=False, indent=1) + NL, encoding="utf-8", newline=NL)
+    print("Now record with -Takes 8 (SETS.md), then build.")
+
+
 if __name__ == "__main__":
-    {"todo": cmd_todo, "build": cmd_build}[sys.argv[1]]()
+    if sys.argv[1] == "retake":
+        cmd_retake(sys.argv[2:])
+    else:
+        {"todo": cmd_todo, "build": cmd_build}[sys.argv[1]]()

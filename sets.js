@@ -588,5 +588,26 @@ window.SETS_DATA=[
 ["Ya no tengo hambre.", "ya no + verb = not anymore, in that order", "I'm not hungry anymore."],
 ["Mi hijo ya sabe leer.", "saber + infinitive = a learned skill (knows how)", "My son can read already."],
 ["Mi casaca es la azul.", "la azul = the blue one: the article stands in for casaca", "My jacket is the blue one."]
+]},
+{"k": "d-2026-12-04", "t": "volver a, hay que, son las, por + noun, lávate, guardar", "type": "drill", "date": "2026-12-04","c":[
+["Guarda los juguetes, por favor.", "guarda: tú command of guardar = put away", "Put the toys away, please."],
+["Tengo que guardar la ropa.", "tener que + infinitive · guardar = put away", "I have to put the clothes away."],
+["Volvimos a comer en ese restaurante.", "volver a + infinitive = again · volvimos takes the tense, comer stays", "We ate at that restaurant again."],
+["El bus volvió a llegar tarde.", "volvió (past) + a + llegar: only volver changes", "The bus was late again."],
+["¿Vas a volver a llamar a tu mamá?", "vas a + volver a + llamar: one link at a time · a tu mamá, a person", "Are you going to call your mum again?"],
+["Mañana voy a volver a preguntar.", "voy a + volver a + preguntar · the small word is a, not de", "Tomorrow I'm going to ask again."],
+["Hay que pagar en efectivo.", "hay que + infinitive = you have to (anyone) · hay never changes", "You have to pay in cash."],
+["¿Hay que hacer cola?", "¿hay que…? = is it necessary to…? · hacer cola = queue", "Do you have to queue?"],
+["Hay que salir temprano mañana.", "hay que: a rule for anyone, no person in it", "We have to leave early tomorrow (everyone does)."],
+["Ya son las once.", "son las + hour (las horas) · ya = already", "It's already eleven."],
+["Salimos a las cinco y cuarto.", "a las = at · y cuarto = quarter past", "We leave at quarter past five."],
+["No dormí bien por el ruido.", "por + noun = because of · porque only before a verb", "I didn't sleep well because of the noise."],
+["No salimos por el frío.", "por el frío = because of the cold · el frío, el calor: both el", "We didn't go out because of the cold."],
+["Hace mucho calor, ¿no?", "el calor is masculine · hace calor = it's hot", "It's really hot, isn't it?"],
+["Esperamos el taxi acá.", "esperar = wait for (the for is inside) · a thing, so no a", "We're waiting for the taxi here."],
+["Te espero en la puerta.", "te espero = I'll wait for you · esperar holds the for", "I'll wait for you at the door."],
+["Siéntate acá.", "siéntate: tú command + te stuck on the end (sentar, e → ie)", "Sit here."],
+["Lávate el pelo.", "lava (tú command) + te on the end: lávate", "Wash your hair."],
+["Dímelo.", "di (tú command of decir) + me + lo, all on the end", "Tell me (it)."]
 ]}
 ];

@@ -564,5 +564,29 @@ window.SETS_DATA=[
 ["Es temprano, pero mi hija ya está despierta.", "es temprano: ser (clock) · está despierta: estar (her state)", "It's early, but my daughter is already awake."],
 ["Era tarde cuando llegamos.", "era: ser for the time, in the imperfect (the background)", "It was late when we arrived."],
 ["Los vecinos trajeron mucha comida.", "trajeron (traer, j-stem past) · mucha agrees with comida", "The neighbours brought a lot of food."]
+]},
+{"k": "d-2026-12-03-2", "t": "Telling the time, empezar, mira esta foto", "type": "drill", "date": "2026-12-03","c":[
+["Es la una y veinte.", "es la una: one hour, so es and la · y + minutes past", "It's twenty past one."],
+["Son las dos y media.", "son las + number (hours, plural) · y media = half past", "It's half past two."],
+["Son las siete y cuarto.", "y cuarto = quarter past · cuarto = quarter (cuatro = four)", "It's quarter past seven."],
+["Son cinco para las diez.", "minutes to: what is left para the next hour", "It's five to ten."],
+["Es un cuarto para las seis.", "un cuarto para = quarter to · es, because un cuarto is one thing", "It's quarter to six."],
+["¿Qué hora es en Lima?", "asking the time is always singular: qué hora es", "What time is it in Lima?"],
+["¿A qué hora empieza la clase?", "a qué hora = at what time · no helper verb: empieza (empezar, e → ie)", "What time does the class start?"],
+["¿A qué hora cierra la tienda?", "a qué hora · cierra (cerrar, e → ie, like quiere)", "What time does the shop close?"],
+["La reunión empieza a las cuatro de la tarde.", "a las cuatro = at four · de la tarde with a clock time", "The meeting starts at four in the afternoon."],
+["Nos vemos a la una.", "nos vemos = see you (we see each other) · a la una = at one", "See you at one."],
+["Mi cuñado llega a las nueve de la noche.", "cuñado = brother-in-law · a las nueve de la noche", "My brother-in-law arrives at nine at night."],
+["El carro es de mi cuñado.", "es de = belongs to · cuñado = brother-in-law", "The car is my brother-in-law's."],
+["Empiezo a las ocho de la mañana.", "empiezo (empezar, e → ie) · de la mañana with a clock time", "I start at eight in the morning."],
+["Empezamos mañana.", "empezamos: no stem change for nosotros", "We start tomorrow."],
+["No entiendo la pregunta.", "entiendo (entender, e → ie, like quiero)", "I don't understand the question."],
+["Busco a mi hija.", "buscar = look for (the for is inside) · a, because she is a person", "I'm looking for my daughter."],
+["Busca tus zapatos.", "busca: tú command · buscar holds the for; a thing, so no a", "Look for your shoes."],
+["Escucha esta canción.", "escuchar = listen to (the to is inside); a thing, so no a", "Listen to this song."],
+["Mira a los niños.", "mirar = look at (the at is inside) · a, because they are people", "Look at the kids."],
+["Ya no tengo hambre.", "ya no + verb = not anymore, in that order", "I'm not hungry anymore."],
+["Mi hijo ya sabe leer.", "saber + infinitive = a learned skill (knows how)", "My son can read already."],
+["Mi casaca es la azul.", "la azul = the blue one: the article stands in for casaca", "My jacket is the blue one."]
 ]}
 ];

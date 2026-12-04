@@ -581,7 +581,7 @@ window.SETS_DATA=[
 ["Empiezo a las ocho de la mañana.", "empiezo (empezar, e → ie) · de la mañana with a clock time", "I start at eight in the morning."],
 ["Empezamos mañana.", "empezamos: no stem change for nosotros", "We start tomorrow."],
 ["No entiendo la pregunta.", "entiendo (entender, e → ie, like quiero)", "I don't understand the question."],
-["Busco a mi hija.", "buscar = look for (the for is inside) · a, because she is a person", "I'm looking for my daughter."],
+["Busco a mi cuñado.", "buscar = look for (the for is inside) · a, because he is a person", "I'm looking for my brother-in-law."],
 ["Busca tus zapatos.", "busca: tú command · buscar holds the for; a thing, so no a", "Look for your shoes."],
 ["Escucha esta canción.", "escuchar = listen to (the to is inside); a thing, so no a", "Listen to this song."],
 ["Mira a los niños.", "mirar = look at (the at is inside) · a, because they are people", "Look at the kids."],

@@ -609,5 +609,26 @@ window.SETS_DATA=[
 ["Siéntate acá.", "siéntate: tú command + te stuck on the end (sentar, e → ie)", "Sit here."],
 ["Lávate el pelo.", "lava (tú command) + te on the end: lávate", "Wash your hair."],
 ["Dímelo.", "di (tú command of decir) + me + lo, all on the end", "Tell me (it)."]
+]},
+{"k": "d-2026-12-05", "t": "irse and dormirse, se and le with the body, qué hora / a qué hora", "type": "drill", "date": "2026-12-05","c":[
+["Bueno, me voy.", "me voy = I'm off (irse: leave) · voy alone = I go (somewhere)", "Right, I'm off."],
+["¿Ya se van?", "se van: irse for ustedes · ya = already", "Are you (all) leaving already?"],
+["Mi suegra ya se fue.", "se fue: past of irse = she has left, she's gone", "My mother-in-law has already left."],
+["Se fueron temprano.", "se fueron: irse, ellos, past", "They left early."],
+["La bebé se duerme en el carro.", "se duerme = falls asleep (the moment) · duerme = sleeps", "The baby falls asleep in the car."],
+["Me dormí en el bus.", "me dormí: yo past of dormirse, no stem change", "I fell asleep on the bus."],
+["Anoche se durmió a las diez.", "se durmió: él / ella past, o → u", "Last night he fell asleep at ten."],
+["¿Duermes bien?", "duermes: sleeping as a state, no se (dormir, o → ue)", "Do you sleep well?"],
+["Mi hija se lava la cara sola.", "se lava: she does it to herself · la cara, not su cara", "My daughter washes her face by herself."],
+["Le lavo la cara a mi hija.", "le = her (the person) · a mi hija says who le is · la cara", "I wash my daughter's face."],
+["Le pongo la chompa a mi hijo.", "le pongo = I put on him · a goes with le, never with se", "I put my son's sweater on him."],
+["Me pongo los zapatos.", "me pongo = I put on (myself) · los zapatos, not mis zapatos", "I'm putting my shoes on."],
+["¿Qué hora es? Son las cuatro.", "qué hora es = what time is it (now) · cuatro with cu", "What time is it? It's four."],
+["¿A qué hora llega tu mamá?", "a qué hora = at what time (something happens)", "What time does your mum arrive?"],
+["Espero a mi suegra.", "esperar holds the for · a, because she is a person", "I'm waiting for my mother-in-law."],
+["Antes cocinábamos más.", "a past habit: imperfect, -ábamos for -ar verbs", "We used to cook more."],
+["¿Cocinas tú hoy?", "cocinas: tú present of an -ar verb ends in -as", "Are you cooking today?"],
+["¿Qué tal el viaje?", "el viaje: masculine", "How was the trip?"],
+["Mi hija tiene sueño.", "tener sueño = be sleepy · tired is cansada", "My daughter is sleepy."]
 ]}
 ];

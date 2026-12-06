@@ -608,7 +608,6 @@ window.SETS_DATA=[
 ["Me volví a dormir.", "volver a + infinitive · me before volví, dormir stays plain", "I fell asleep again."]
 ]},
 {"k": "d-2026-12-06", "t": "Accidental se (se me olvidó, se le cayó, se nos perdió), más que against tan como, irse, ir and venir, 6 new words", "type": "drill", "date": "2026-12-06","c":[
-["tanto tú como yo", "tanto … como … = both … and … · learn this frame first, then the sentences", "both you and I"],
 ["Se me olvidó tu nombre.", "se + me + olvidó · it slipped my mind", "I forgot your name."],
 ["¿Se te cayó esto?", "se + te + cayó (caer, with a y)", "Did you drop this? (tú)"],
 ["A mi hija se le rompió el juguete.", "a mi hija + se + le (kept) + rompió", "My daughter broke her toy (by accident)."],
@@ -629,5 +628,20 @@ window.SETS_DATA=[
 ["Dale el jarabe a la bebé.", "da + le · jarabe: syrup (medicine)", "Give the baby the syrup."],
 ["La lavadora hace mucho ruido.", "lavadora: washing machine · mucho + noun", "The washing machine makes a lot of noise."],
 ["Mi hijo se tropezó en el parque.", "tropezarse: to trip", "My son tripped in the park."]
+]},
+{"k": "d-2026-12-06-2", "t": "irse with se (se va, se van), nosotros past habits, comemos against comimos, un sábado, el café against café", "type": "drill", "date": "2026-12-06","c":[
+["tanto tú como yo", "tanto … como … = both … and … · learn this frame first, then the sentences", "both you and I"],
+["Mi cuñado se va mañana.", "se va: he is leaving · se = the one leaving, never le", "My brother-in-law is leaving tomorrow."],
+["¿Ya se va tu mamá?", "irse: se va for her · ya = already", "Is your mum leaving already?"],
+["Mis suegros se van el viernes.", "se van: they leave · el viernes, no en", "My in-laws are leaving on Friday."],
+["¿Te vas o te quedas?", "irse: te vas · quedarse: te quedas", "Are you leaving or staying? (tú)"],
+["Antes vivíamos en Surco.", "past habit · nosotros: -íamos", "We used to live in Surco."],
+["Mi hermano y yo jugábamos fútbol.", "mi hermano y yo = nosotros · jugar fútbol, no el", "My brother and I used to play football."],
+["Comemos pescado los viernes.", "-er now: comemos · los viernes = every Friday", "We eat fish on Fridays."],
+["Ayer comimos pescado.", "-er past: comimos · comemos is now", "We ate fish yesterday."],
+["Bebemos té en las tardes.", "-er now: bebemos (bebimos = we drank)", "We drink tea in the afternoons."],
+["Un domingo fuimos al cine.", "un domingo = one Sunday, no en · fuimos (ir)", "One Sunday we went to the cinema."],
+["Ganamos el partido.", "ganar: win · ganamos = we won / we win", "We won the match."],
+["El pan es barato, pero el café es caro.", "a thing in general takes el", "Bread is cheap, but coffee is expensive."]
 ]}
 ];

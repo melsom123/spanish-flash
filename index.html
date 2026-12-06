@@ -485,8 +485,9 @@ function starCard(){
 // Copy for Claude lists the open ones with their id; a session fixes them and lists the ids in fixed.js, which clears them here.
 let FLG=[];try{FLG=JSON.parse(localStorage.getItem("flags-v1")||"[]")}catch(e){}
 const saveFLG=()=>{try{localStorage.setItem("flags-v1",JSON.stringify(FLG))}catch(e){}};
-const FIXED=new Set(window.FLAGS_DONE||[]);
-const openFlags=()=>FLG.filter(f=>!FIXED.has(f.id));
+// A flag's id is a number (Date.now()); fixed.js lists ids as text, so compare as text.
+const FIXED=new Set((window.FLAGS_DONE||[]).map(String));
+const openFlags=()=>FLG.filter(f=>!FIXED.has(String(f.id)));
 const flagsOn=t=>openFlags().filter(f=>f.t===t);
 function openFlag(){
   const t=D[order[i]][0];

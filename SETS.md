@@ -28,6 +28,8 @@ The map's rules apply to cards as to every other practice material (`C:\dev\span
 
 **Drill-day sets use new sentences.** Never a drill item's sentence or answer, a rule's example (`tutor/rules`), or one of the 40 yardstick sentences: the drills stay a real test (his choice).
 
+**A new pattern starts bare** (Matt, 6 Dec 2026, on *tanto tú como yo*): the first time a set brings in a frame he hasn't met, give it a card of the frame alone (*tanto tú como yo*, "both you and I"), with no alternatives, placed before the cards that use it in sentences.
+
 ## Size and naming
 
 - Topic set: 20 to 40 cards unless he asks otherwise. Key: a short word (`subj`, `restaurant`). Title: what it covers.

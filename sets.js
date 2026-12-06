@@ -179,7 +179,6 @@ window.SETS_DATA=[
 ["Tengo tantas cosas que hacer.", "tantas + fem. plural", "I have so many things to do.", [["Me dijo tantas mentiras.", "He told me so many lies."], ["Hay tantas opciones.", "There are so many options."]]],
 ["Yo como tanto como tú.", "verb + tanto como (tanto doesn’t change)", "I eat as much as you.", [["No trabajo tanto como antes.", "I don’t work as much as before."], ["Ella habla tanto como su mamá.", "She talks as much as her mum."]]],
 ["No tengo tantos amigos como él.", "tantos/tantas + noun + como", "I don’t have as many friends as him.", [["No hay tantas personas como ayer.", "There aren’t as many people as yesterday."], ["Tengo tantos zapatos como tú.", "I have as many shoes as you."]]],
-["Tanto tú como yo necesitamos descansar.", "tanto … como … = both … and …", "Both you and I need to rest.", [["Tanto mi mamá como mi papá trabajan.", "Both my mum and my dad work."], ["Me gustan tanto el ceviche como el lomo saltado.", "I like both ceviche and lomo saltado."]]],
 ["Yo cocino; mientras tanto, baña a la bebé.", "mientras tanto = meanwhile", "I’ll cook; meanwhile, give the baby a bath.", [["Ella se baña; mientras tanto, yo hago el desayuno.", "She’s showering; meanwhile, I’ll make breakfast."], ["Yo termino la sopa; mientras tanto, pon la mesa.", "I’ll finish the soup; meanwhile, set the table."]]],
 ["¿Las llaves? Ni idea.", "ni idea = no idea", "The keys? No idea.", [["¿A qué hora llega? Ni idea.", "What time does she arrive? No idea."], ["¿Dónde está mi celular? Ni idea.", "Where’s my phone? No idea."]]],
 ["No tengo ni un sol.", "no + verb + ni un/una", "I don’t have a single sol.", [["No hay ni una silla libre.", "There isn’t a single free chair."], ["No dijo ni una palabra.", "He didn’t say a single word."]]],
@@ -609,6 +608,7 @@ window.SETS_DATA=[
 ["Me volví a dormir.", "volver a + infinitive · me before volví, dormir stays plain", "I fell asleep again."]
 ]},
 {"k": "d-2026-12-06", "t": "Accidental se (se me olvidó, se le cayó, se nos perdió), más que against tan como, irse, ir and venir, 6 new words", "type": "drill", "date": "2026-12-06","c":[
+["tanto tú como yo", "tanto … como … = both … and … · learn this frame first, then the sentences", "both you and I"],
 ["Se me olvidó tu nombre.", "se + me + olvidó · it slipped my mind", "I forgot your name."],
 ["¿Se te cayó esto?", "se + te + cayó (caer, with a y)", "Did you drop this? (tú)"],
 ["A mi hija se le rompió el juguete.", "a mi hija + se + le (kept) + rompió", "My daughter broke her toy (by accident)."],

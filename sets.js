@@ -183,6 +183,9 @@ window.SETS_DATA=[
 ["¡Oye, no tan rápido!", "no + tan + adverb", "Hey, not so fast!", [["Más despacio, no tan rápido.", "Slow down, not so fast."], ["No tan rápido, primero lávate las manos.", "Not so fast — wash your hands first."]]],
 ["¿Ya te vas? ¿Tan pronto?", "tan + adverb", "You’re leaving already? So soon?", [["¿Tan pronto terminaste?", "You finished so soon?"], ["Llegó tan pronto como pudo.", "He got here as soon as he could."]]],
 ["Cocinas tan bien.", "tan + adverb", "You cook so well.", [["Hablas español tan bien.", "You speak Spanish so well."], ["Hoy dormí tan bien.", "I slept so well last night."]]],
+["Tu casa es tan grande como la mía.", "tan + adjective + como", "Your house is as big as mine.", [["Este cuarto es tan grande como la sala.", "This bedroom is as big as the living room."], ["El perro es tan grande como un caballo.", "The dog is as big as a horse."]]],
+["Ya está tan alto como su papá.", "tan + adjective + como", "He’s already as tall as his dad.", [["Ella es tan inteligente como su hermana.", "She’s as smart as her sister."], ["No soy tan alto como tú.", "I’m not as tall as you."]]],
+["No es tan caro como pensaba.", "no + tan + adjective + como", "It’s not as expensive as I thought.", [["No es tan lejos como parece.", "It’s not as far as it looks."], ["El examen no fue tan difícil como pensaba.", "The exam wasn’t as hard as I thought."]]],
 ["Estaba tan cansado que me dormí.", "tan + adjective + que", "I was so tired (that) I fell asleep.", [["Estaba tan lleno que no comí postre.", "I was so full (that) I didn’t have dessert."], ["La película era tan aburrida que me fui.", "The film was so boring (that) I left."]]],
 ["Dame tan solo un poquito.", "tan solo = just / only", "Just give me a tiny bit.", [["Tan solo quiero dormir.", "I just want to sleep."], ["Fue tan solo un momento.", "It was just a moment."]]],
 ["te quiero tanto", "tanto after a verb doesn't change", "I love you so much", [["Te extraño tanto.", "I miss you so much."], ["Gracias, te lo agradezco tanto.", "Thanks, I appreciate it so much."]]],
@@ -193,6 +196,9 @@ window.SETS_DATA=[
 ["Hay tanta gente en la playa.", "tanta + fem. noun", "There are so many people at the beach.", [["Tengo tanta hambre.", "I’m so hungry."], ["¡Tanta comida!", "So much food!"]]],
 ["¡Tantos años sin verte!", "tantos + masc. plural", "So many years without seeing you!", [["Tengo tantos mensajes sin leer.", "I have so many unread messages."], ["Hay tantos carros hoy.", "There are so many cars today."]]],
 ["Tengo tantas cosas que hacer.", "tantas + fem. plural", "I have so many things to do.", [["Me dijo tantas mentiras.", "He told me so many lies."], ["Hay tantas opciones.", "There are so many options."]]],
+["Yo como tanto como tú.", "verb + tanto como (tanto doesn’t change)", "I eat as much as you.", [["No trabajo tanto como antes.", "I don’t work as much as before."], ["Ella habla tanto como su mamá.", "She talks as much as her mum."]]],
+["No tengo tantos amigos como él.", "tantos/tantas + noun + como", "I don’t have as many friends as him.", [["No hay tantas personas como ayer.", "There aren’t as many people as yesterday."], ["Tengo tantos zapatos como tú.", "I have as many shoes as you."]]],
+["Tanto tú como yo necesitamos descansar.", "tanto … como … = both … and …", "Both you and I need to rest.", [["Tanto mi mamá como mi papá trabajan.", "Both my mum and my dad work."], ["Me gustan tanto el ceviche como el lomo saltado.", "I like both ceviche and lomo saltado."]]],
 ["Yo cocino; mientras tanto, baña a la bebé.", "mientras tanto = meanwhile", "I’ll cook; meanwhile, give the baby a bath.", [["Ella se baña; mientras tanto, yo hago el desayuno.", "She’s showering; meanwhile, I’ll make breakfast."], ["La comida está lista en diez minutos. Mientras tanto, pon la mesa.", "Food’s ready in ten minutes. In the meantime, set the table."]]],
 ["¿Las llaves? Ni idea.", "ni idea = no idea", "The keys? No idea.", [["¿A qué hora llega? Ni idea.", "What time does she arrive? No idea."], ["No tengo ni idea de cómo funciona.", "I have no idea how it works."]]],
 ["No tengo ni un sol.", "no + verb + ni un/una", "I don’t have a single sol.", [["No hay ni una silla libre.", "There isn’t a single free chair."], ["No dijo ni una palabra.", "He didn’t say a single word."]]],
@@ -620,5 +626,22 @@ window.SETS_DATA=[
 ["¿Cocinas tú hoy?", "cocinas: tú present of an -ar verb ends in -as", "Are you cooking today?"],
 ["¿Qué tal el viaje?", "el viaje: masculine", "How was the trip?"],
 ["Mi hija tiene sueño.", "tener sueño = be sleepy · tired is cansada", "My daughter is sleepy."]
+]},
+{"k": "d-2026-12-05-3", "t": "Comparing: más que, mejor, peor, tan como, tanto como, -ísimo; irse, volver a", "type": "drill", "date": "2026-12-05","c":[
+["Mi papá es más alto que yo.", "más + adjective + que · yo (not mí) after que", "My dad is taller than me."],
+["Esta chompa es más bonita que la otra.", "más + adjective + que · bonita agrees with chompa", "This sweater is nicer than the other one."],
+["El mercado es menos caro que la tienda.", "menos + adjective + que", "The market is less expensive than the shop."],
+["La comida acá es mejor.", "bueno → mejor (never más bueno)", "The food here is better."],
+["Mi hija lee mejor que antes.", "mejor with a verb: better (bien → mejor)", "My daughter reads better than before."],
+["El bus es peor que el taxi.", "malo → peor (never más malo)", "The bus is worse than the taxi."],
+["Mi hijo no es tan alto como su primo.", "no + tan + adjective + como", "My son isn't as tall as his cousin."],
+["Hoy no hace tanto calor como ayer.", "tanto + noun + como · calor is masculine", "It isn't as hot today as yesterday."],
+["Mi pareja trabaja tanto como yo.", "verb + tanto como (tanto never changes here)", "My partner works as much as I do."],
+["Mi hija tiene tantos juguetes como su prima.", "tantos agrees with juguetes + como", "My daughter has as many toys as her cousin."],
+["¡Está carísimo!", "caro → carísimo: really expensive", "It's really expensive!"],
+["La bebé está cansadísima.", "cansada → cansadísima, agreeing with bebé", "The baby is really tired."],
+["Este pan está riquísimo.", "rico → riquísimo (c → qu keeps the sound)", "This bread is really tasty."],
+["Mañana nos vamos temprano.", "nos vamos: irse · a plan takes the plain present", "We're leaving early tomorrow."],
+["Me volví a dormir.", "volver a + infinitive · me before volví, dormir stays plain", "I fell asleep again."]
 ]}
 ];

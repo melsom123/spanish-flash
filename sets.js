@@ -90,7 +90,19 @@ window.SETS_DATA=[
 ["llámalos", "llama + los", "call them"],
 ["espéralos", "espera + los", "wait for them"],
 ["tráelas", "trae + las", "bring them (fem.)"],
-["mándaselos", "manda + se (= le/les) + los", "send them to him/her/them"]
+["mándaselos", "manda + se (= le/les) + los", "send them to him/her/them"],
+["dígame", "diga + me (usted)", "tell me / how can I help? (phone: hello?)"],
+["ayúdeme", "ayude + me (usted)", "help me (formal)"],
+["dígale", "diga + le (usted)", "tell him/her (formal)"],
+["dígales", "diga + les (usted)", "tell them (formal)"],
+["siéntense", "sienten + se (ustedes)", "sit down, all of you"],
+["cálmense", "calmen + se (ustedes)", "calm down, all of you"],
+["váyanse", "vayan + se (ustedes)", "go away / off you go, all of you"],
+["apúrense", "apuren + se (ustedes)", "hurry up, all of you"],
+["cállense", "callen + se (ustedes)", "be quiet, all of you"],
+["lávense las manos", "laven + se (ustedes)", "wash your hands, all of you"],
+["siéntese", "siente + se (usted)", "sit down (formal)"],
+["cuídese", "cuide + se (usted)", "take care (formal)"]
 ]},
 {"k": "pro", "t": "Proclitics — pronoun before (te dijeron)", "type": "topic", "date": "2026-11-28","c":[
 ["te dije", "te + dije (decir)", "I told you"],
@@ -687,5 +699,23 @@ window.SETS_DATA=[
 ["Un domingo fuimos al cine.", "un domingo = one Sunday, no en · fuimos (ir)", "One Sunday we went to the cinema."],
 ["Ganamos el partido.", "ganar: win · ganamos = we won / we win", "We won the match."],
 ["El pan es barato, pero el café es caro.", "a thing in general takes el", "Bread is cheap, but coffee is expensive."]
+]},
+{"k": "d-2026-12-08", "t": "usted and ustedes commands (pase, vengan, vaya, sea), es + day against el + day, volver a with a se verb, se le", "type": "drill", "date": "2026-12-08","c":[
+["pase", "pasar → paso → pase (usted)", "come in (to someone you call usted)"],
+["vengan", "venir → vengo → vengan (ustedes)", "come (to two or more people)"],
+["Pare en la esquina, por favor.", "parar → paro → pare (usted) · to a taxi driver", "Stop at the corner, please."],
+["Señora, espere un ratito.", "esperar → espero → espere (usted)", "Wait a moment, madam."],
+["Niños, hagan la tarea.", "hacer → hago → hagan (ustedes)", "Kids, do your homework."],
+["No corran en la casa.", "no + corran (ustedes) · correr → corro → corran", "Don't run in the house (to the kids)."],
+["Pongan los zapatos acá.", "poner → pongo → pongan (ustedes)", "Put the shoes here (to the kids)."],
+["Vayan a lavarse los dientes.", "ir → vayan (one of the five) · lavarse", "Go and brush your teeth (to the kids)."],
+["Sea paciente, por favor.", "ser → sea (one of the five) · usted", "Please be patient (formal)."],
+["Esté tranquila, señora.", "estar → esté (one of the five) · usted", "Don't worry, madam (lit. be calm)."],
+["Hoy es jueves.", "es + day: no article", "Today is Thursday."],
+["El jueves vamos al mercado.", "el + day = on that day, no en", "On Thursday we're going to the market."],
+["Mi suegra se volvió a dormir.", "se before volver: the pronoun matches her", "My mother-in-law fell asleep again."],
+["Volvimos a acostarnos tarde.", "acostarse → acostarnos for nosotros, on the end", "We went back to bed late."],
+["¿Volviste temprano?", "volver, tú, past: volviste (-er: -iste)", "Did you come back early?"],
+["A mi hija se le cayó el helado.", "a mi hija + se le · the verb follows the ice cream", "My daughter dropped her ice cream."]
 ]}
 ];

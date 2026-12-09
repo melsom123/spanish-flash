@@ -57,6 +57,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .spk{width:48px;height:48px;margin-bottom:16px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
 .spk.big{position:static;width:120px;height:120px;background:#ffffff2e}.spk.big svg{width:56px;height:56px}
 .spk:active{background:#ffffff4d}
+/* say it back: record yourself on the answer side, then hear the clip and your recording back to back */
+.say{position:absolute;top:14px;left:84px;z-index:3;display:flex;gap:10px}
+.say button{width:48px;height:48px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center}
+.say button:active{background:#ffffff4d}
+.say .rec.on{background:#d91023;animation:recp 1s ease-in-out infinite}
+.say .cmp[hidden]{display:none}
+@keyframes recp{50%{opacity:.55}}
 /* wax seals: faint marks for the three answer quarters on the flipped card, and archive (top-left corner) */
 .seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
 .seal.no{left:16px;bottom:12px;color:#a3161d;transform:rotate(-8deg)}
@@ -158,6 +165,7 @@ body.hide-notes .note{display:none}
     <div class="row stack">Show first<div class="seg" data-k="mode"><button data-v="front">Spanish</button><button data-v="back">English</button><button data-v="mix">Mixed</button></div></div>
     <div class="row stack">Spanish side<div class="seg" data-k="audio"><button data-v="text">Written</button><button data-v="audio">Sound only</button></div></div>
     <div class="row">Play the Spanish by itself<button class="tg" data-k="auto" data-on="on" data-off="off" aria-label="Play the Spanish by itself"></button></div>
+    <div class="row">Say it back (record yourself)<button class="tg" data-k="rec" data-on="on" data-off="off" aria-label="Say it back"></button></div>
     <div class="row">Grammar notes on the answer<button class="tg" data-k="notes" data-on="on" data-off="off" aria-label="Grammar notes"></button></div>
   </div></div>
   <div class="grp"><h3>Today</h3><div class="rows">
@@ -219,7 +227,7 @@ function useSet(s){
   for(const k of (s==="all"?SETKEYS:[s]))SETS[k].forEach((c,i)=>{D.push(c);SRC.push([k,i])});
 }
 const $=id=>document.getElementById(id);
-const O={theme:"auto",only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on",npd:"20"};
+const O={theme:"auto",only:"all",mode:"front",audio:"text",sort:"shuf",timed:"on",auto:"off",notes:"on",npd:"20",rec:"on"};
 try{Object.assign(O,JSON.parse(localStorage.getItem("opts-v1")||"{}"))}catch(e){}
 O.timed="on";
 // Theme: auto follows the phone's light or dark mode; Day and Night fix it. The bar colour follows.
@@ -299,12 +307,63 @@ const CLIPS=window.AUDIO||{};let AEL=null;
 const hasSound=t=>TTS||!!CLIPS[t];
 function say(t){
   const k=CLIPS[t];
-  if(k){if(TTS)speechSynthesis.cancel();AEL=AEL||new Audio();AEL.pause();AEL.src="audio/"+k+".mp3";
+  if(k){if(TTS)speechSynthesis.cancel();AEL=AEL||new Audio();AEL.pause();AEL.onended=null;AEL.src="audio/"+k+".mp3";
     AEL.play().catch(()=>tts(t));return}
   tts(t);
 }
 function tts(t){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-419";u.rate=.9;speechSynthesis.speak(u)}
 if(TTS)speechSynthesis.getVoices();
+
+// ---- say it back
+// The mic button on the answer side records him saying the card; when he stops, the clip (or the phone's voice) plays,
+// then his recording. The recording lives in memory for that card only: nothing is saved or sent.
+const CANREC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const MIC=`<svg viewBox="0 0 24 24" width="24" height="24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const STOP=`<svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>`;
+const CMP=`<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6.5v11l7-5.5zM13 6.5v11l7-5.5z" fill="currentColor"/></svg>`;
+const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const REC={t:null,url:null,mr:null,timer:null,on:false};
+const sayBar=()=>CANREC&&O.rec==="on"?`<div class="say"><button class="rec${REC.on?" on":""}" aria-label="${REC.on?"Stop recording":"Record yourself saying it"}">${REC.on?STOP:MIC}</button><button class="cmp" aria-label="Play the clip, then your recording"${REC.url&&REC.t===curEs?"":" hidden"}>${CMP}</button></div>`:"";
+function recPaint(){const b=document.querySelector("#b .say");if(b)b.outerHTML=sayBar()}
+// a new card (or leaving the card) drops the recording
+function recReset(){
+  clearTimeout(REC.timer);
+  if(REC.mr&&REC.mr.state!=="inactive"){const m=REC.mr;m.onstop=()=>m.stream.getTracks().forEach(t=>t.stop());m.stop()}
+  if(REC.url)URL.revokeObjectURL(REC.url);
+  REC.t=REC.url=REC.mr=null;REC.on=false;
+  if(AEL)AEL.onended=null;
+}
+async function recToggle(){
+  if(REC.on){clearTimeout(REC.timer);REC.mr.stop();return}
+  // this tap unlocks the shared audio element, so the playback after recording may start from code on iPhone
+  AEL=AEL||new Audio();AEL.pause();AEL.onended=null;AEL.src=SILENT;AEL.play().catch(()=>{});
+  if(TTS)speechSynthesis.cancel();
+  const t=curEs;let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert("The microphone isn't allowed. Turn it on for this app in Settings, or switch Say it back off.");return}
+  if(t!==curEs){stream.getTracks().forEach(x=>x.stop());return}   // the card moved on while asking
+  if(REC.url){URL.revokeObjectURL(REC.url);REC.url=null}
+  const mr=new MediaRecorder(stream),chunks=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{
+    stream.getTracks().forEach(x=>x.stop());REC.on=false;REC.mr=null;
+    if(t!==curEs||!chunks.length){recPaint();return}
+    REC.url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/mp4"}));REC.t=t;
+    recPaint();compare();
+  };
+  REC.mr=mr;REC.t=t;REC.on=true;mr.start();recPaint();
+  REC.timer=setTimeout(()=>{if(REC.on)mr.stop()},15000);
+}
+// the model, then his recording, on the one audio element
+function compare(){
+  if(!REC.url||REC.t!==curEs)return;
+  const t=REC.t,url=REC.url,mine=()=>{if(REC.url!==url)return;AEL.onended=null;AEL.src=url;AEL.play().catch(()=>{})};
+  const after=()=>setTimeout(mine,450);
+  AEL=AEL||new Audio();AEL.pause();if(TTS)speechSynthesis.cancel();
+  const k=CLIPS[t];
+  if(k){AEL.onended=()=>{AEL.onended=null;after()};AEL.src="audio/"+k+".mp3";AEL.play().catch(()=>{AEL.onended=null;ttsThen(t,after)});return}
+  ttsThen(t,after);
+}
+function ttsThen(t,done){if(!TTS){done();return}const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-419";u.rate=.9;u.onend=done;speechSynthesis.speak(u)}
 
 // ---- deck
 let base=null,round=1;
@@ -363,7 +422,7 @@ function startToday(){
   sessionIds=[...ids];  // so "Same cards" after a Today round deals these cards, not the last Practise set's
   deal(ids);begin();
 }
-function goHome(){MODE="practise";useSet($("set").value);renderArc();$("sum").classList.remove("on");openSet()}
+function goHome(){recReset();MODE="practise";useSet($("set").value);renderArc();$("sum").classList.remove("on");openSet()}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}}
 function roll(){side=order.map(()=>O.mode==="mix"?(Math.random()<.5?"front":"back"):O.mode)}
 const fmt=ms=>(ms/1000).toFixed(1)+"s";
@@ -409,6 +468,7 @@ function show(){
   const vs=[[base0[0],base0[2]],...(base0[3]||[])];
   const vk=SRC[order[i]].join(":");
   VI[vk]=VI[vk]==null?Math.floor(Math.random()*vs.length):(VI[vk]+1)%vs.length;
+  recReset();
   const c=[vs[VI[vk]][0],base0[1],vs[VI[vk]][1]];curEs=c[0];
   card.style.transition="none";card.classList.add("snap");card.classList.remove("flip");flipped=false;void card.offsetWidth;card.style.transition="";card.classList.remove("snap");
   const h=Math.round((order[i]*137.508)%360);
@@ -429,7 +489,7 @@ function show(){
   const skip=`<div class="skip" aria-label="Remove from this session"></div>`,star=`<div class="star" aria-label="Star this card"></div><div class="flag" aria-label="Flag this card"></div>`+MARKS;
   card.classList.toggle("starred",STR.has(base0[0]));card.classList.toggle("flagged",flagsOn(base0[0]).length>0);
   $("f").innerHTML=clock+F+n+skip+star;
-  $("b").innerHTML=B+n+zones+skip+star;
+  $("b").innerHTML=B+n+zones+skip+star+sayBar();
   clearInterval(tick);t0=performance.now();
   if(O.timed==="on")tick=setInterval(()=>{const k=$("clk");if(k)k.textContent=fmt(performance.now()-t0)},100);
 }
@@ -536,7 +596,7 @@ function renderArc(){
   allLabel();
 }
 
-function summary(){
+function summary(){recReset();
   clearInterval(tick);
   $("stage").style.display="none";$("fin").style.display="none";$("sum").classList.add("on");
   const right=results.filter(r=>r.ok).length,tot=results.length,shk=results.filter(r=>r.shaky).length;
@@ -583,6 +643,8 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}
   if(e.target.closest(".flag")){openFlag();return}
+  if(e.target.closest(".say .rec")){recToggle();return}
+  if(e.target.closest(".say .cmp")){compare();return}
   if(e.target.closest(".spk")){say(curEs);return}
   if(!flipped){
     if(!e.target.closest("#card"))return;

@@ -717,5 +717,30 @@ window.SETS_DATA=[
 ["Volvimos a acostarnos tarde.", "acostarse → acostarnos for nosotros, on the end", "We went back to bed late.", [], ["Nos volvimos a acostar tarde."]],
 ["¿Volviste temprano?", "volver, tú, past: volviste (-er: -iste)", "Did you come back early?", [], ["¿Regresaste temprano?"]],
 ["A mi hija se le cayó el helado.", "a mi hija + se le · the verb follows the ice cream", "My daughter dropped her ice cream."]
+]},
+{"k": "d-2026-12-09", "t": "pedir, repetir, seguir, servir, conseguir (e → i); -é is yo; se le against a se verb; 8 new words", "type": "drill", "date": "2026-12-09","c":[
+["pido · pedimos", "e → i in every person but nosotros: pido, pides, pide, pedimos, piden", "I order · we order"],
+["¿Qué vas a pedir?", "pedir: ask for, order", "What are you going to order? (tú)", [], ["¿Qué pides?"]],
+["Mi hija siempre pide papas fritas.", "pide: e → i", "My daughter always orders chips."],
+["Pedimos la cuenta y nos vamos.", "nosotros keeps the e: pedimos", "We'll ask for the bill and go."],
+["Perdón, ¿me repites tu nombre?", "repetir, tú: repites", "Sorry, can you repeat your name?"],
+["¿Me repite el número, por favor?", "repetir, usted: repite", "Could you repeat the number, please?"],
+["Sigo cansado.", "seguir + adjective = still", "I'm still tired.", [], ["Todavía estoy cansado."]],
+["Mi hija sigue llorando.", "seguir + -ando = still doing", "My daughter is still crying.", [], ["Mi hija todavía está llorando."]],
+["Este celular ya no sirve.", "servir: sirve · ya no = not anymore", "This phone doesn't work anymore."],
+["¿Para qué sirve esto?", "servir para: what it's for", "What's this for?"],
+["Servimos el ceviche frío.", "nosotros: servimos (-ir: -imos)", "We serve the ceviche cold."],
+["Contesté el teléfono.", "-é = yo", "I answered the phone."],
+["Contestó el teléfono.", "-ó = he, she or usted", "She answered the phone."],
+["A mi hijo se le acabó la leche.", "acabar: run out · se le: it happened to him", "My son ran out of milk."],
+["Nos volvimos a levantar temprano.", "a se verb: nos matches us, never le", "We got up early again.", [], ["Volvimos a levantarnos temprano."]],
+["¿Cuánto cobra?", "cobrar: charge (money) · usted", "How much do you charge?"],
+["Devuélveme el celular.", "devolver: give back · tú: devuelve + me", "Give me back the phone."],
+["Quítate los zapatos.", "quitarse: take off · tú: quita + te", "Take your shoes off."],
+["Me bajo acá.", "bajarse: get off (a bus, a car)", "I'm getting off here.", [], ["Bajo acá."]],
+["Vuelvo enseguida.", "enseguida: right away", "I'll be right back.", [], ["Ya vuelvo."]],
+["¿Dónde consigues pescado?", "conseguir: get · tú: consigues (e → i, u keeps the g hard)", "Where do you get fish?"],
+["Siempre conseguimos mesa.", "nosotros keeps the e: conseguimos", "We always get a table."],
+["Sigue derecho hasta la esquina.", "seguir: keep going · tú", "Keep going straight to the corner."]
 ]}
 ];

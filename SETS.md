@@ -9,12 +9,13 @@ Matt works a set Spanish-first for recognition, then English-first for productio
 
 ## A card
 
-`[Spanish, breakdown note, English, optional [[Spanish, English], ...]]`
+`[Spanish, breakdown note, English, optional [[Spanish, English], ...], optional [other way, other way]]`
 
 - **Spanish**: the card's identity (its history, schedule and voice clip). Unique across all sets; never reword a live card's Spanish, add a new card instead.
 - **Note**: the breakdown shown on the answer side (`di + me + lo`, `se (= le) → to him · lo → it · yo · past (dar)`).
 - **English**: natural English. Add context in it when two cards would otherwise share an English answer.
 - **Alternatives**: other example sentences for the same pattern, rotated each time the card comes up. Optional.
+- **Other ways to say it** (Matt, 9 Dec 2026: "otherwise I'm little more than a script"): one or two other Spanish sentences that say the same thing, shown under the card's Spanish on the answer side as "Also said", each tappable for its clip. Any of them is a right answer when English is in front. Give them wherever real alternatives exist in everyday Latin American and Lima speech, most common first, and none where the card has one natural wording: no padding with stiff options. Each must pass the same rules as the card (taught grammar only, usage grades, known words), so a common way that needs untaught grammar waits until that grammar is taught. They belong to the card's own sentence, not its alternative examples. With other ways and no alternatives, the fourth field is `[]`. `make_audio.py` voices them like any other text. Which ones Lima speakers favour is Claude's judgement unless Matt's partner has settled it: say so when unsure. Every new set gets them, and the older sets are backfilled newest first (his decision, 9 Dec 2026).
 
 ## What may go on a card
 

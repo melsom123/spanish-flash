@@ -45,7 +45,7 @@ def texts():
     js = r'''
 const window={};eval(require("fs").readFileSync(process.argv[1],"utf8"));
 const seen=new Set(),out=[];
-for(const s of window.SETS_DATA)for(const c of s.c)for(const t of [c[0],...(c[3]||[]).map(v=>v[0])])if(!seen.has(t)){seen.add(t);out.push(t)}
+for(const s of window.SETS_DATA)for(const c of s.c)for(const t of [c[0],...(c[3]||[]).map(v=>v[0]),...(c[4]||[])])if(!seen.has(t)){seen.add(t);out.push(t)}
 process.stdout.write(JSON.stringify(out));'''
     r = subprocess.run(["node", "-e", js, str(HERE / "sets.js")], capture_output=True, check=True)
     return json.loads(r.stdout.decode("utf-8"))

@@ -1,7 +1,7 @@
 // The card sets, oldest first: Today takes new cards from the newest set first. Loaded before the app (index.html).
 // A set: k = key (never change it: his history per set is stored under it), t = title, type = "topic" (made on request)
 // or "drill" (made from a chat session's drill set), date = the day it was made, c = the cards.
-// A card: [Spanish, breakdown note, English, optional [[Spanish, English], ...] alternative examples].
+// A card: [Spanish, breakdown note, English, optional [[Spanish, English], ...] alternative examples, optional [1-2 other ways to say it]].
 // A card's Spanish text is its identity (history, schedule, voice clip): keep every card's Spanish unique across all sets.
 // After adding a set: bump VERSION in sw.js, run make_audio.py todo, record, build. How: SETS.md.
 window.SETS_DATA=[
@@ -620,22 +620,22 @@ window.SETS_DATA=[
 ["Me volví a dormir.", "volver a + infinitive · me before volví, dormir stays plain", "I fell asleep again."]
 ]},
 {"k": "d-2026-12-06", "t": "Accidental se (se me olvidó, se le cayó, se nos perdió), más que against tan como, irse, ir and venir, 6 new words", "type": "drill", "date": "2026-12-06","c":[
-["Se me olvidó tu nombre.", "se + me + olvidó · it slipped my mind", "I forgot your name."],
+["Se me olvidó tu nombre.", "se + me + olvidó · it slipped my mind", "I forgot your name.", [], ["Olvidé tu nombre."]],
 ["¿Se te cayó esto?", "se + te + cayó (caer, with a y)", "Did you drop this? (tú)"],
-["A mi hija se le rompió el juguete.", "a mi hija + se + le (kept) + rompió", "My daughter broke her toy (by accident)."],
-["Se nos perdió el perro.", "se + nos + perdió · the thing is the subject", "We lost the dog."],
-["A mi suegro se le olvidaron los regalos.", "se + le + olvidaron: plural for los regalos", "My father-in-law forgot the presents."],
+["A mi hija se le rompió el juguete.", "a mi hija + se + le (kept) + rompió", "My daughter broke her toy (by accident).", [], ["Mi hija rompió su juguete sin querer."]],
+["Se nos perdió el perro.", "se + nos + perdió · the thing is the subject", "We lost the dog.", [], ["Perdimos al perro.", "El perro se perdió."]],
+["A mi suegro se le olvidaron los regalos.", "se + le + olvidaron: plural for los regalos", "My father-in-law forgot the presents.", [], ["Mi suegro olvidó los regalos."]],
 ["Se les cayó la torta.", "se + les (them) + cayó: one cake", "They dropped the cake."],
-["Se me olvidó el carné.", "se + me + olvidó · carné: ID card", "I forgot my ID card."],
+["Se me olvidó el carné.", "se + me + olvidó · carné: ID card", "I forgot my ID card.", [], ["Olvidé el carné.", "No traje el carné."]],
 ["Rosa es tan alta como su hermana.", "tan + adjective + como: the same", "Rosa is as tall as her sister."],
 ["Rosa es más alta que su prima.", "más + adjective + que: ahead", "Rosa is taller than her cousin."],
 ["¿Te vas tan temprano?", "irse: te vas · tan + adverb", "You're leaving so early? (tú)"],
-["¿A qué hora se van?", "irse: se van · a plan takes the present", "What time are you leaving? (ustedes)"],
-["No puedo ir sin mi billetera.", "ir: going somewhere else · billetera: wallet", "I can't go without my wallet."],
-["¿Puedes venir a mi casa?", "venir: toward where I am", "Can you come to my house?"],
-["¿Me da la boleta, por favor?", "boleta: the receipt (not a wallet)", "Can I have the receipt, please?"],
-["De niños, jugábamos en la calle.", "past habit: imperfect · nosotros -ábamos", "As kids, we played in the street."],
-["¿Dónde guardaste las llaves?", "guardar: put away, keep · guardaste: tú past", "Where did you put the keys?"],
+["¿A qué hora se van?", "irse: se van · a plan takes the present", "What time are you leaving? (ustedes)", [], ["¿A qué hora salen?"]],
+["No puedo ir sin mi billetera.", "ir: going somewhere else · billetera: wallet", "I can't go without my wallet.", [], ["No puedo salir sin mi billetera."]],
+["¿Puedes venir a mi casa?", "venir: toward where I am", "Can you come to my house?", [], ["¿Vienes a mi casa?"]],
+["¿Me da la boleta, por favor?", "boleta: the receipt (not a wallet)", "Can I have the receipt, please?", [], ["Deme la boleta, por favor.", "¿Me podría dar la boleta?"]],
+["De niños, jugábamos en la calle.", "past habit: imperfect · nosotros -ábamos", "As kids, we played in the street.", [], ["Cuando éramos niños, jugábamos en la calle."]],
+["¿Dónde guardaste las llaves?", "guardar: put away, keep · guardaste: tú past", "Where did you put the keys?", [], ["¿Dónde dejaste las llaves?"]],
 ["Dobla a la derecha en la esquina.", "doblar: turn (also fold) · tú command", "Turn right at the corner."],
 ["Dale el jarabe a la bebé.", "da + le · jarabe: syrup (medicine)", "Give the baby the syrup."],
 ["La lavadora hace mucho ruido.", "lavadora: washing machine · mucho + noun", "The washing machine makes a lot of noise."],
@@ -687,12 +687,12 @@ window.SETS_DATA=[
 ]},
 {"k": "d-2026-12-06-2", "t": "irse with se (se va, se van), nosotros past habits, comemos against comimos, un sábado, el café against café", "type": "drill", "date": "2026-12-06","c":[
 ["tanto tú como yo", "tanto … como … = both … and … · learn this frame first, then the sentences", "both you and I"],
-["Mi cuñado se va mañana.", "se va: he is leaving · se = the one leaving, never le", "My brother-in-law is leaving tomorrow."],
-["¿Ya se va tu mamá?", "irse: se va for her · ya = already", "Is your mum leaving already?"],
+["Mi cuñado se va mañana.", "se va: he is leaving · se = the one leaving, never le", "My brother-in-law is leaving tomorrow.", [], ["Mi cuñado sale mañana."]],
+["¿Ya se va tu mamá?", "irse: se va for her · ya = already", "Is your mum leaving already?", [], ["¿Tu mamá ya se va?"]],
 ["Mis suegros se van el viernes.", "se van: they leave · el viernes, no en", "My in-laws are leaving on Friday."],
 ["¿Te vas o te quedas?", "irse: te vas · quedarse: te quedas", "Are you leaving or staying? (tú)"],
 ["Antes vivíamos en Surco.", "past habit · nosotros: -íamos", "We used to live in Surco."],
-["Mi hermano y yo jugábamos fútbol.", "mi hermano y yo = nosotros · jugar fútbol, no el", "My brother and I used to play football."],
+["Mi hermano y yo jugábamos fútbol.", "mi hermano y yo = nosotros · jugar fútbol, no el", "My brother and I used to play football.", [], ["Con mi hermano jugábamos fútbol."]],
 ["Comemos pescado los viernes.", "-er now: comemos · los viernes = every Friday", "We eat fish on Fridays."],
 ["Ayer comimos pescado.", "-er past: comimos · comemos is now", "We ate fish yesterday."],
 ["Bebemos té en las tardes.", "-er now: bebemos (bebimos = we drank)", "We drink tea in the afternoons."],
@@ -703,19 +703,19 @@ window.SETS_DATA=[
 {"k": "d-2026-12-08", "t": "usted and ustedes commands (pase, vengan, vaya, sea), es + day against el + day, volver a with a se verb, se le", "type": "drill", "date": "2026-12-08","c":[
 ["pase", "pasar → paso → pase (usted)", "come in (to someone you call usted)"],
 ["vengan", "venir → vengo → vengan (ustedes)", "come (to two or more people)"],
-["Pare en la esquina, por favor.", "parar → paro → pare (usted) · to a taxi driver", "Stop at the corner, please."],
-["Señora, espere un ratito.", "esperar → espero → espere (usted)", "Wait a moment, madam."],
+["Pare en la esquina, por favor.", "parar → paro → pare (usted) · to a taxi driver", "Stop at the corner, please.", [], ["Me deja en la esquina, por favor."]],
+["Señora, espere un ratito.", "esperar → espero → espere (usted)", "Wait a moment, madam.", [], ["Señora, un momentito, por favor."]],
 ["Niños, hagan la tarea.", "hacer → hago → hagan (ustedes)", "Kids, do your homework."],
 ["No corran en la casa.", "no + corran (ustedes) · correr → corro → corran", "Don't run in the house (to the kids)."],
-["Pongan los zapatos acá.", "poner → pongo → pongan (ustedes)", "Put the shoes here (to the kids)."],
+["Pongan los zapatos acá.", "poner → pongo → pongan (ustedes)", "Put the shoes here (to the kids).", [], ["Dejen los zapatos acá."]],
 ["Vayan a lavarse los dientes.", "ir → vayan (one of the five) · lavarse", "Go and brush your teeth (to the kids)."],
-["Sea paciente, por favor.", "ser → sea (one of the five) · usted", "Please be patient (formal)."],
-["Esté tranquila, señora.", "estar → esté (one of the five) · usted", "Don't worry, madam (lit. be calm)."],
+["Sea paciente, por favor.", "ser → sea (one of the five) · usted", "Please be patient (formal).", [], ["Tenga paciencia, por favor."]],
+["Esté tranquila, señora.", "estar → esté (one of the five) · usted", "Don't worry, madam (lit. be calm).", [], ["No se preocupe, señora."]],
 ["Hoy es jueves.", "es + day: no article", "Today is Thursday."],
-["El jueves vamos al mercado.", "el + day = on that day, no en", "On Thursday we're going to the market."],
-["Mi suegra se volvió a dormir.", "se before volver: the pronoun matches her", "My mother-in-law fell asleep again."],
-["Volvimos a acostarnos tarde.", "acostarse → acostarnos for nosotros, on the end", "We went back to bed late."],
-["¿Volviste temprano?", "volver, tú, past: volviste (-er: -iste)", "Did you come back early?"],
+["El jueves vamos al mercado.", "el + day = on that day, no en", "On Thursday we're going to the market.", [], ["El jueves vamos a ir al mercado."]],
+["Mi suegra se volvió a dormir.", "se before volver: the pronoun matches her", "My mother-in-law fell asleep again.", [], ["Mi suegra volvió a dormirse."]],
+["Volvimos a acostarnos tarde.", "acostarse → acostarnos for nosotros, on the end", "We went back to bed late.", [], ["Nos volvimos a acostar tarde."]],
+["¿Volviste temprano?", "volver, tú, past: volviste (-er: -iste)", "Did you come back early?", [], ["¿Regresaste temprano?"]],
 ["A mi hija se le cayó el helado.", "a mi hija + se le · the verb follows the ice cream", "My daughter dropped her ice cream."]
 ]}
 ];

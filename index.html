@@ -63,6 +63,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-ap
 .say button:active{background:#ffffff4d}
 .say .rec.on{background:#d91023;animation:recp 1s ease-in-out infinite}
 .say .cmp[hidden]{display:none}
+/* other ways to say it: up to two more under the card's Spanish on the answer side; tap one to hear it */
+.ways{position:relative;z-index:1;margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ways small{font-size:13px;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.way{max-width:calc(100% - 84px);border:0;background:#ffffff1f;color:inherit;border-radius:12px;padding:6px 14px;font:650 clamp(18px,5.4vw,24px)/1.25 system-ui;text-wrap:balance}
+.way:active{background:#ffffff40}
 @keyframes recp{50%{opacity:.55}}
 /* wax seals: faint marks for the three answer quarters on the flipped card, and archive (top-left corner) */
 .seal{position:absolute;width:46px;height:46px;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 1.5px #0006);transition:opacity .18s,transform .18s}
@@ -475,6 +480,9 @@ function show(){
   card.style.setProperty("--c",`hsl(${h} var(--cs) var(--cl))`);
   card.style.setProperty("--d",`hsl(${(h+30)%360} var(--ds) var(--dl))`);
   const spk=hasSound(c[0])?`<button class="spk" aria-label="Play Spanish audio">${SPK}</button>`:"";
+  // other ways to say it (card field 5) belong to the card's own sentence, not to its rotating alternative examples
+  const ways=c[0]===base0[0]?(base0[4]||[]).slice(0,2):[];
+  const waysH=ways.length?`<div class="ways"><small>Also said</small>${ways.map(w=>`<button class="way" data-t="${w.replace(/"/g,"&quot;")}">${w}</button>`).join("")}</div>`:"";
   const st=SRC[order[i]][0],es=spk+`<div class="es">${hlEs(c[0],st,base0[0])}</div>`,note=`<div class="parts note">${c[1]}</div>`,en=`<div class="en">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`;
   const n=`<span class="n">${round>1?`Round ${round} · `:""}${i+1} / ${order.length}</span>`;
   const clock=O.timed==="on"?`<span class="clock" id="clk">0.0s</span>`:"";
@@ -483,9 +491,9 @@ function show(){
   let F,B;
   if(O.audio==="audio"&&sf){
     F=`<button class="spk big" aria-label="Play Spanish audio">${SPK}</button><div class="parts">Tap speaker to replay</div>`;
-    B=es+`<div class="en" style="margin-top:18px">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`+note;
+    B=es+waysH+`<div class="en" style="margin-top:18px">${hlEn(c[2],st,c[1],c[0]!==base0[0])}</div>`+note;
     if(fromTap)say(c[0]);
-  }else{F=sf?es:en;B=(sf?en:es)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
+  }else{F=sf?es:en;B=(sf?en+waysH:es+waysH)+note;if(sf&&fromTap&&O.auto==="on")say(c[0])}
   const skip=`<div class="skip" aria-label="Remove from this session"></div>`,star=`<div class="star" aria-label="Star this card"></div><div class="flag" aria-label="Flag this card"></div>`+MARKS;
   card.classList.toggle("starred",STR.has(base0[0]));card.classList.toggle("flagged",flagsOn(base0[0]).length>0);
   $("f").innerHTML=clock+F+n+skip+star;
@@ -643,6 +651,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".skip")){skipCard();return}
   if(e.target.closest(".star")){starCard();return}
   if(e.target.closest(".flag")){openFlag();return}
+  {const w=e.target.closest(".way");if(w){say(w.dataset.t);return}}
   if(e.target.closest(".say .rec")){recToggle();return}
   if(e.target.closest(".say .cmp")){compare();return}
   if(e.target.closest(".spk")){say(curEs);return}

@@ -742,5 +742,30 @@ window.SETS_DATA=[
 ["¿Dónde consigues pescado?", "conseguir: get · tú: consigues (e → i, u keeps the g hard)", "Where do you get fish?"],
 ["Siempre conseguimos mesa.", "nosotros keeps the e: conseguimos", "We always get a table."],
 ["Sigue derecho hasta la esquina.", "seguir: keep going · tú", "Keep going straight to the corner."]
+]},
+{"k": "d-2026-12-13", "t": "Diminutives (-ito, -cito, ahorita, ratito, cerquita); le against lo with pedir; who called; usted commands", "type": "drill", "date": "2026-12-13","c":[
+["poco · poquito", "c → qu keeps the sound", "a little · a little bit"],
+["un café · un cafecito", "-e, -n, -r: keep the word, add -cito", "a coffee · a nice little coffee"],
+["¿Me das un poquito de arroz?", "poco → poquito: an amount", "Will you give me a little bit of rice?"],
+["Mi hijita tiene sueño.", "hija → hijita", "My little girl is sleepy."],
+["Dame un besito.", "beso → besito · tú: da + me", "Give me a little kiss."],
+["¿Tomamos un cafecito?", "café → cafecito: how a coffee gets offered", "Shall we have a coffee?"],
+["Hazme un favorcito.", "un favor → favorcito (-r: -cito; un: -o)", "Do me a little favour."],
+["¿Quieres un tecito con limón?", "un té → tecito", "Do you want a little tea with lime?"],
+["Ese jovencito es mi vecino.", "joven → jovencito (-n: -cito)", "That young lad is my neighbour."],
+["Mi amiguito vive cerquita del parque.", "amigo → amiguito (gu) · cerca → cerquita (qu)", "My little friend lives really close to the park."],
+["Ahorita te llamo.", "ahora → ahorita: right now, or in a bit", "I'll call you in a bit.", [], ["Te llamo ahorita."]],
+["Regreso en un ratito.", "en un ratito: in a little while", "I'll be back in a little while.", [], ["Vuelvo en un ratito."]],
+["Duerme un ratito.", "rato → ratito: a little while (time, not amount)", "Sleep for a little while. (tú)"],
+["La farmacia está cerquita.", "cerca → cerquita", "The pharmacy is really close."],
+["Le pido un vaso de agua.", "le: the person asked · pedir: no para", "I ask her for a glass of water."],
+["Les pido ayuda.", "les: the people asked", "I ask them for help."],
+["Lo veo en el trabajo.", "lo: the one seen", "I see him at work."],
+["Llamó tu mamá.", "no a: tu mamá is the one who called", "Your mum called.", [], ["Tu mamá llamó."]],
+["Llamó a tu mamá.", "a marks the one who was called", "He called your mum."],
+["Siga derecho hasta el parque.", "seguir: sigo → siga (usted) · derecho: straight on", "Keep going straight to the park. (usted)"],
+["Vuelvan temprano.", "volver: come back · vuelvo → vuelvan", "Come back early. (ustedes)", [], ["Regresen temprano."]],
+["Devuélvame las llaves, por favor.", "devolver: give back · devuelvo → devuelva + me", "Give me back the keys, please. (usted)"],
+["Sean pacientes con su hermano.", "ser → sea, sean · pacientes: the adjective", "Be patient with your brother. (ustedes)"]
 ]}
 ];

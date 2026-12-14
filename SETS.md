@@ -47,7 +47,7 @@ The map's rules apply to cards as to every other practice material (`C:\dev\span
 ## Size and naming
 
 - Topic set: 20 to 40 cards unless he asks otherwise. Key: a short word (`subj`, `restaurant`). Title: what it covers.
-- Drill-day set: about 10 to 25 cards, one per new word (in a short sentence) plus a few per point taught, drilled or missed. Key: `d-YYYY-MM-DD` (add `-2` for a second session that day). Title: what it covers (`Se + indirect object, 4 new words`); the date shows in the picker.
+- Drill-day set: about 10 to 25 cards, one per new word (in a short sentence) plus a few per point taught, drilled or missed. Key: `d-YYYY-MM-DD` (add `-2` for a second session that day). Title (`t`): what it covers (`Se + indirect object, 4 new words`); the date shows in the menu. Every set also takes a short title `s` of two to four words (`Accidental se`), which the menu shows above the full title; without one the full title is cut to one line.
 - Never change a set's key: his history per set is stored under it.
 
 ## Publishing

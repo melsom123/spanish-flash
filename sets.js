@@ -5,7 +5,7 @@
 // A card's Spanish text is its identity (history, schedule, voice clip): keep every card's Spanish unique across all sets.
 // After adding a set: bump VERSION in sw.js, run make_audio.py todo, record, build. How: SETS.md.
 window.SETS_DATA=[
-{"k": "enc", "t": "Enclitics — pronoun after (dímelo)", "type": "topic", "date": "2026-11-28","c":[
+{"k": "enc", "s": "Pronoun after the verb", "t": "Enclitics — pronoun after (dímelo)", "type": "topic", "date": "2026-11-28","c":[
 ["dime", "di + me", "tell me"],
 ["dímelo", "di + me + lo", "tell me (it)"],
 ["pásamelo", "pasa + me + lo", "pass it to me"],
@@ -104,7 +104,7 @@ window.SETS_DATA=[
 ["siéntese", "siente + se (usted)", "sit down (formal)"],
 ["cuídese", "cuide + se (usted)", "take care (formal)"]
 ]},
-{"k": "pro", "t": "Proclitics — pronoun before (te dijeron)", "type": "topic", "date": "2026-11-28","c":[
+{"k": "pro", "s": "Pronoun before the verb", "t": "Proclitics — pronoun before (te dijeron)", "type": "topic", "date": "2026-11-28","c":[
 ["te dije", "te + dije (decir)", "I told you"],
 ["ya te dije", "ya + te + dije (decir)", "I already told you"],
 ["te dijeron", "te + dijeron (decir)", "they told you"],
@@ -200,7 +200,7 @@ window.SETS_DATA=[
 ["no es para tanto", "fixed phrase", "it's not a big deal / don't overreact", [["Tranquilo, no es para tanto.", "Relax, it’s not a big deal."], ["Me duele, pero no es para tanto.", "It hurts, but it’s not that bad."]]],
 ["a mí tampoco me gusta", "full reply: a mí + tampoco + me gusta", "I don’t like it either — full reply to: “I don’t like pisco”", [["a mí tampoco me gusta", "I don’t like it either — full reply to: “I don’t like waking up early”"], ["a mí tampoco me gusta", "I don’t like it either — full reply to: “I don’t like this weather”"]]]
 ]},
-{"k": "grid", "t": "Pronoun combos — full grid", "type": "topic", "date": "2026-11-30","c":[
+{"k": "grid", "s": "Pronoun combos", "t": "Pronoun combos — full grid", "type": "topic", "date": "2026-11-30","c":[
 ["Me llamas.", "me → me (direct) · tú · present (llamar)", "You call me."],
 ["Me entiende.", "me → me (direct) · él/ella · present (entender)", "He understands me."],
 ["Me invitan.", "me → me (direct) · ellos · present (invitar)", "They invite me."],
@@ -515,7 +515,7 @@ window.SETS_DATA=[
 ["Se les cayeron los platos.", "se + les (it happened to them) · several things → verb plural · past (caer)", "They dropped the plates."],
 ["Se les perdieron los lentes.", "se + les (it happened to them) · several things → verb plural · past (perder)", "They lost the glasses (los lentes)."]
 ]},
-{"k": "d-2026-12-03", "t": "Es tarde, el lunes, hasta las diez", "type": "drill", "date": "2026-12-03","c":[
+{"k": "d-2026-12-03", "s": "Days and times", "t": "Es tarde, el lunes, hasta las diez", "type": "drill", "date": "2026-12-03","c":[
 ["Ya es tarde, vamos a dormir.", "ya · es (ser: clock and calendar, never está) · vamos a + infinitive = let's", "It's late already, let's go to sleep."],
 ["Hoy es martes.", "naming the day: es + day, no el", "Today is Tuesday."],
 ["Mañana es domingo.", "naming the day: es + day, no el", "Tomorrow is Sunday."],
@@ -536,7 +536,7 @@ window.SETS_DATA=[
 ["Era tarde cuando llegamos.", "era: ser for the time, in the imperfect (the background)", "It was late when we arrived."],
 ["Los vecinos trajeron mucha comida.", "trajeron (traer, j-stem past) · mucha agrees with comida", "The neighbours brought a lot of food."]
 ]},
-{"k": "d-2026-12-03-2", "t": "Telling the time, empezar, mira esta foto", "type": "drill", "date": "2026-12-03","c":[
+{"k": "d-2026-12-03-2", "s": "Telling the time", "t": "Telling the time, empezar, mira esta foto", "type": "drill", "date": "2026-12-03","c":[
 ["Es la una y veinte.", "es la una: one hour, so es and la · y + minutes past", "It's twenty past one."],
 ["Son las dos y media.", "son las + number (hours, plural) · y media = half past", "It's half past two.", [], ["Son las dos y treinta."]],
 ["Son las siete y cuarto.", "y cuarto = quarter past · cuarto = quarter (cuatro = four)", "It's quarter past seven.", [], ["Son las siete y quince."]],
@@ -560,7 +560,7 @@ window.SETS_DATA=[
 ["Mi hijo ya sabe leer.", "saber + infinitive = a learned skill (knows how)", "My son can read already."],
 ["Mi casaca es la azul.", "la azul = the blue one: the article stands in for casaca", "My jacket is the blue one."]
 ]},
-{"k": "d-2026-12-04", "t": "volver a, hay que, son las, por + noun, lávate, guardar", "type": "drill", "date": "2026-12-04","c":[
+{"k": "d-2026-12-04", "s": "volver a, hay que", "t": "volver a, hay que, son las, por + noun, lávate, guardar", "type": "drill", "date": "2026-12-04","c":[
 ["Guarda los juguetes, por favor.", "guarda: tú command of guardar = put away", "Put the toys away, please."],
 ["Tengo que guardar la ropa.", "tener que + infinitive · guardar = put away", "I have to put the clothes away."],
 ["Volvimos a comer en ese restaurante.", "volver a + infinitive = again · volvimos takes the tense, comer stays", "We ate at that restaurant again."],
@@ -581,7 +581,7 @@ window.SETS_DATA=[
 ["Lávate el pelo.", "lava (tú command) + te on the end: lávate", "Wash your hair.", [], ["Lávate la cabeza."]],
 ["Dímelo.", "di (tú command of decir) + me + lo, all on the end", "Tell me (it)."]
 ]},
-{"k": "d-2026-12-05", "t": "irse and dormirse, se and le with the body, qué hora / a qué hora", "type": "drill", "date": "2026-12-05","c":[
+{"k": "d-2026-12-05", "s": "irse, dormirse", "t": "irse and dormirse, se and le with the body, qué hora / a qué hora", "type": "drill", "date": "2026-12-05","c":[
 ["Bueno, me voy.", "me voy = I'm off (irse: leave) · voy alone = I go (somewhere)", "Right, I'm off.", [], ["Bueno, ya me voy."]],
 ["¿Ya se van?", "se van: irse for ustedes · ya = already", "Are you (all) leaving already?"],
 ["Mi suegra ya se fue.", "se fue: past of irse = she has left, she's gone", "My mother-in-law has already left."],
@@ -602,7 +602,7 @@ window.SETS_DATA=[
 ["¿Qué tal el viaje?", "el viaje: masculine", "How was the trip?", [], ["¿Cómo te fue en el viaje?"]],
 ["Mi hija tiene sueño.", "tener sueño = be sleepy · tired is cansada", "My daughter is sleepy."]
 ]},
-{"k": "d-2026-12-05-3", "t": "Comparing: más que, mejor, peor, tan como, tanto como, -ísimo; irse, volver a", "type": "drill", "date": "2026-12-05","c":[
+{"k": "d-2026-12-05-3", "s": "Comparing", "t": "Comparing: más que, mejor, peor, tan como, tanto como, -ísimo; irse, volver a", "type": "drill", "date": "2026-12-05","c":[
 ["Mi papá es más alto que yo.", "más + adjective + que · yo (not mí) after que", "My dad is taller than me."],
 ["Esta chompa es más bonita que la otra.", "más + adjective + que · bonita agrees with chompa", "This sweater is nicer than the other one.", [], ["Esta chompa es más linda que la otra."]],
 ["El mercado es menos caro que la tienda.", "menos + adjective + que", "The market is less expensive than the shop.", [], ["El mercado es más barato que la tienda."]],
@@ -619,7 +619,7 @@ window.SETS_DATA=[
 ["Mañana nos vamos temprano.", "nos vamos: irse · a plan takes the plain present", "We're leaving early tomorrow.", [], ["Mañana salimos temprano."]],
 ["Me volví a dormir.", "volver a + infinitive · me before volví, dormir stays plain", "I fell asleep again.", [], ["Volví a dormirme."]]
 ]},
-{"k": "d-2026-12-06", "t": "Accidental se (se me olvidó, se le cayó, se nos perdió), más que against tan como, irse, ir and venir, 6 new words", "type": "drill", "date": "2026-12-06","c":[
+{"k": "d-2026-12-06", "s": "Accidental se", "t": "Accidental se (se me olvidó, se le cayó, se nos perdió), más que against tan como, irse, ir and venir, 6 new words", "type": "drill", "date": "2026-12-06","c":[
 ["Se me olvidó tu nombre.", "se + me + olvidó · it slipped my mind", "I forgot your name.", [], ["Olvidé tu nombre."]],
 ["¿Se te cayó esto?", "se + te + cayó (caer, with a y)", "Did you drop this? (tú)"],
 ["A mi hija se le rompió el juguete.", "a mi hija + se + le (kept) + rompió", "My daughter broke her toy (by accident).", [], ["Mi hija rompió su juguete sin querer."]],
@@ -641,7 +641,7 @@ window.SETS_DATA=[
 ["La lavadora hace mucho ruido.", "lavadora: washing machine · mucho + noun", "The washing machine makes a lot of noise."],
 ["Mi hijo se tropezó en el parque.", "tropezarse: to trip", "My son tripped in the park."]
 ]},
-{"k": "nos-now-past", "t": "We eat or we ate? nosotros now and past (comemos / comimos)", "type": "topic", "date": "2026-12-06","c":[
+{"k": "nos-now-past", "s": "We eat or we ate?", "t": "We eat or we ate? nosotros now and past (comemos / comimos)", "type": "topic", "date": "2026-12-06","c":[
 ["comemos", "-er now: -emos · now", "we eat (now)"],
 ["comimos", "-er past: -imos · past", "we ate (past)"],
 ["bebemos", "-er now: -emos · now", "we drink (now)"],
@@ -685,7 +685,7 @@ window.SETS_DATA=[
 ["Vemos la tele en la noche.", "now: vemos", "We watch TV at night."],
 ["Anoche vimos una película.", "anoche + past: vimos", "We watched a film last night."]
 ]},
-{"k": "d-2026-12-06-2", "t": "irse with se (se va, se van), nosotros past habits, comemos against comimos, un sábado, el café against café", "type": "drill", "date": "2026-12-06","c":[
+{"k": "d-2026-12-06-2", "s": "irse, comemos / comimos", "t": "irse with se (se va, se van), nosotros past habits, comemos against comimos, un sábado, el café against café", "type": "drill", "date": "2026-12-06","c":[
 ["tanto tú como yo", "tanto … como … = both … and … · learn this frame first, then the sentences", "both you and I"],
 ["Mi cuñado se va mañana.", "se va: he is leaving · se = the one leaving, never le", "My brother-in-law is leaving tomorrow.", [], ["Mi cuñado sale mañana."]],
 ["¿Ya se va tu mamá?", "irse: se va for her · ya = already", "Is your mum leaving already?", [], ["¿Tu mamá ya se va?"]],
@@ -700,7 +700,7 @@ window.SETS_DATA=[
 ["Ganamos el partido.", "ganar: win · ganamos = we won / we win", "We won the match."],
 ["El pan es barato, pero el café es caro.", "a thing in general takes el", "Bread is cheap, but coffee is expensive."]
 ]},
-{"k": "d-2026-12-08", "t": "usted and ustedes commands (pase, vengan, vaya, sea), es + day against el + day, volver a with a se verb, se le", "type": "drill", "date": "2026-12-08","c":[
+{"k": "d-2026-12-08", "s": "Usted commands", "t": "usted and ustedes commands (pase, vengan, vaya, sea), es + day against el + day, volver a with a se verb, se le", "type": "drill", "date": "2026-12-08","c":[
 ["pase", "pasar → paso → pase (usted)", "come in (to someone you call usted)"],
 ["vengan", "venir → vengo → vengan (ustedes)", "come (to two or more people)"],
 ["Pare en la esquina, por favor.", "parar → paro → pare (usted) · to a taxi driver", "Stop at the corner, please.", [], ["Me deja en la esquina, por favor."]],
@@ -718,7 +718,7 @@ window.SETS_DATA=[
 ["¿Volviste temprano?", "volver, tú, past: volviste (-er: -iste)", "Did you come back early?", [], ["¿Regresaste temprano?"]],
 ["A mi hija se le cayó el helado.", "a mi hija + se le · the verb follows the ice cream", "My daughter dropped her ice cream."]
 ]},
-{"k": "d-2026-12-09", "t": "pedir, repetir, seguir, servir, conseguir (e → i); -é is yo; se le against a se verb; 8 new words", "type": "drill", "date": "2026-12-09","c":[
+{"k": "d-2026-12-09", "s": "pedir, seguir, servir", "t": "pedir, repetir, seguir, servir, conseguir (e → i); -é is yo; se le against a se verb; 8 new words", "type": "drill", "date": "2026-12-09","c":[
 ["pido · pedimos", "e → i in every person but nosotros: pido, pides, pide, pedimos, piden", "I order · we order"],
 ["¿Qué vas a pedir?", "pedir: ask for, order", "What are you going to order? (tú)", [], ["¿Qué pides?"]],
 ["Mi hija siempre pide papas fritas.", "pide: e → i", "My daughter always orders chips."],
@@ -743,7 +743,7 @@ window.SETS_DATA=[
 ["Siempre conseguimos mesa.", "nosotros keeps the e: conseguimos", "We always get a table."],
 ["Sigue derecho hasta la esquina.", "seguir: keep going · tú", "Keep going straight to the corner."]
 ]},
-{"k": "d-2026-12-13", "t": "Diminutives (-ito, -cito, ahorita, ratito, cerquita); le against lo with pedir; who called; usted commands", "type": "drill", "date": "2026-12-13","c":[
+{"k": "d-2026-12-13", "s": "Diminutives", "t": "Diminutives (-ito, -cito, ahorita, ratito, cerquita); le against lo with pedir; who called; usted commands", "type": "drill", "date": "2026-12-13","c":[
 ["poco · poquito", "c → qu keeps the sound", "a little · a little bit"],
 ["un café · un cafecito", "-e, -n, -r: keep the word, add -cito", "a coffee · a nice little coffee"],
 ["¿Me das un poquito de arroz?", "poco → poquito: an amount", "Will you give me a little bit of rice?"],
@@ -768,7 +768,7 @@ window.SETS_DATA=[
 ["Devuélvame las llaves, por favor.", "devolver: give back · devuelvo → devuelva + me", "Give me back the keys, please. (usted)"],
 ["Sean pacientes con su hermano.", "ser → sea, sean · pacientes: the adjective", "Be patient with your brother. (ustedes)"]
 ]},
-{"k": "j-2026-12-13", "t": "pedir, le / lo, usted commands, diminutives, the two se's", "type": "judge", "date": "2026-12-13","c":[
+{"k": "j-2026-12-13", "s": "Your errors", "t": "pedir, le / lo, usted commands, diminutives, the two se's", "type": "judge", "date": "2026-12-13","c":[
 ["Mi amiguita se llama Elena.", "amiga → amiguita: right.", "My little friend is called Elena.", "", "gu"],
 ["Mi hija es chiquita.", "chica → chiquita: right.", "My daughter is tiny.", "", "qu"],
 ["Mi hermano se le volvió a levantar.", "A se verb takes only the person's own pronoun: no le.", "My brother got up again.", "Mi hermano se volvió a levantar.", "sevolver"],

@@ -152,6 +152,26 @@ body.hide-notes .note{display:none}
 .prow label select{width:auto;flex:1}
 .go2{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 17px system-ui;background:var(--ink);color:var(--bg)}
 .prac p{margin:8px 2px 0;font-size:14px}
+/* the set menu: one list in sections, a tap on a row starts that set */
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.phead h3{margin:0}
+.phead label{display:flex;align-items:center;gap:8px;font:600 14px system-ui;color:var(--mute)}
+.phead select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+.sh{margin:14px 4px 6px;font:600 13px system-ui;color:var(--mute)}
+.slist{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
+.srow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 10px 10px 14px;min-height:58px;font:inherit}
+.srow:first-child{border-top:0}
+.srow:active{background:var(--line)}
+.sd{flex:none;width:48px;font:600 13px system-ui;color:var(--mute)}
+.sm{flex:1;min-width:0}
+.st,.ss{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font:600 16px system-ui}
+.ss{font:14px system-ui;color:var(--mute);margin-top:2px}
+.sn{flex:none;font:600 14px system-ui;color:var(--mute);display:flex;align-items:center;gap:6px}
+.sn::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);opacity:.6}
+.smore{justify-content:center;min-height:46px;font:600 14px system-ui;color:var(--mute)}
+.start{padding-bottom:24px}
+body:has(.start.on) .gear{position:absolute}
 .btns{grid-template-columns:1fr 1fr}
 .btns .wide{grid-column:1/-1}
 /* iPhone Safari shows the back face through the front (its text layers ignore backface-visibility), so the hidden face is also made invisible, switching the moment the card is edge-on: with the card's easing that is 0.06 s into the 0.45 s turn */
@@ -215,10 +235,9 @@ body.hide-notes .note{display:none}
 
 <div class="start" id="start">
   <div class="today"><p class="kick">Today</p><div class="big" id="tdBig"></div><p id="tdNote"></p><button class="go" id="todayBtn">Start</button></div>
-  <div class="prac"><h3>Practise a set</h3>
-    <select id="set"></select>
-    <div class="prow"><label>Cards <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option><option>100</option><option>150</option></select></label><button class="go2" id="startBtn">Practise</button></div>
-    <p id="stInfo"></p>
+  <div class="prac"><div class="phead"><h3>Practise a set</h3><label>Cards <select id="lim"><option value="0">All</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option>75</option><option>100</option><option>150</option></select></label></div>
+    <select id="set" hidden></select><p id="stInfo" hidden></p>
+    <div id="setList"></div>
   </div>
 </div>
 
@@ -425,6 +444,7 @@ function gate(){
   $("tdBig").innerHTML=`${nd} <small>due</small> · ${nn} <small>new</small>`;
   $("tdNote").textContent=!FS?"Spacing isn't loaded: open the app once with a connection.":nd+nn?`${sides[O.mode]}${q.newDone?` · ${q.newDone} new done today`:""}`:`All done for today. ${dueTomorrow(now)} due tomorrow.`;
   $("todayBtn").disabled=!(nd+nn);
+  renderSets();
 }
 function begin(){
   $("start").classList.remove("on");$("stage").style.display="";$("fin").style.display="";
@@ -716,7 +736,10 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#toast")){$("toast").classList.remove("on");undo();return}
   if(e.target.closest("#fin")){setPanel(false);if(!$("sum").classList.contains("on")&&!busy)summary();return}
   if(e.target.closest("#gear,#sheet,#fdlg"))return;
-  if($("start").classList.contains("on")){if(e.target.closest("#startBtn")){MODE="practise";begin()}else if(e.target.closest("#todayBtn"))startToday();return}
+  if($("start").classList.contains("on")){const sr=e.target.closest(".srow");
+    if(sr&&sr.dataset.more){SOLD=!SOLD;renderSets()}
+    else if(sr){$("set").value=sr.dataset.k;useSet(sr.dataset.k);renderArc();MODE="practise";deal();begin()}
+    else if(e.target.closest("#todayBtn"))startToday();return}
   if($("sum").classList.contains("on")||busy)return;
   if(!order.length){if(e.target.closest("#card")&&sessionIds.some(live)&&!(O.only==="star"&&!sessionIds.some(id=>STR.has(D[id][0]))))sameCards();return}
   if(e.target.closest(".skip")){skipCard();return}
@@ -761,11 +784,26 @@ document.querySelectorAll(".seg").forEach(seg=>seg.addEventListener("click",e=>{
 document.querySelectorAll(".tg").forEach(b=>b.addEventListener("click",()=>setOpt(b.dataset.k,O[b.dataset.k]===b.dataset.on?b.dataset.off:b.dataset.on)));
 paintAll();document.body.classList.toggle("hide-notes",O.notes==="off");
 $("npd").value=O.npd;$("npd").addEventListener("change",e=>{O.npd=e.target.value;saveO();if($("start").classList.contains("on"))gate()});
-// The picker: sets made from a session's drills, then sets made on request, newest first in each group
-{const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),day=d=>d?new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" · ":"";
- const grp=(type,label)=>{const xs=SETINFO.filter(x=>(x.type||"topic")===type).reverse();
-   return xs.length?`<optgroup label="${label}">${xs.map(x=>`<option value="${x.k}">${esc((type!=="topic"?day(x.date):"")+x.t)}</option>`).join("")}</optgroup>`:""};
- $("set").innerHTML=grp("drill","From your drills")+grp("judge","Right or wrong: your errors")+grp("topic","Topic sets")+`<optgroup label="Everything"><option value="all">All sets</option></optgroup>`;
+// The picker: one list in sections (session sets newest first with the older ones folded, right-or-wrong sets, topic sets,
+// everything). A row shows the set's short title (s) over its full title (t); a tap starts it with the Cards limit above.
+// The hidden select only holds which set is current.
+let SOLD=false;const SFIRST=4;
+function renderSets(){
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),day=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const n=k=>SETS[k].filter(c=>!AR.has(c[0])).length;
+  const row=(x,dated)=>`<button class="srow" data-k="${x.k}">${dated?`<span class="sd">${day(x.date)}</span>`:""}<span class="sm"><span class="st">${esc(x.s||x.t)}</span>${x.s?`<span class="ss">${esc(x.t)}</span>`:""}</span><span class="sn">${n(x.k)}</span></button>`;
+  const of=type=>SETINFO.filter(x=>(x.type||"topic")===type).reverse();
+  const sec=(label,rows)=>rows?`<p class="sh">${label}</p><div class="slist">${rows}</div>`:"";
+  const dr=of("drill"),more=dr.length-SFIRST;
+  $("setList").innerHTML=
+    sec("From your sessions",(SOLD?dr:dr.slice(0,SFIRST)).map(x=>row(x,1)).join("")+(more>0?`<button class="srow smore" data-more="1">${SOLD?"Show fewer":`Show ${more} older`}</button>`:""))+
+    sec("Right or wrong: your errors",of("judge").map(x=>row(x,1)).join(""))+
+    sec("Topics",of("topic").map(x=>row(x,0)).join(""))+
+    sec("Everything",`<button class="srow" data-k="all"><span class="sm"><span class="st">All sets</span><span class="ss">Every card, without the right-or-wrong sets</span></span><span class="sn">${SETKEYS.filter(k=>!JUDGE.has(k)).reduce((a,k)=>a+n(k),0)}</span></button>`);
+}
+{const dr=SETINFO.filter(x=>x.type==="drill");
+ $("set").innerHTML=SETINFO.map(x=>`<option value="${x.k}"></option>`).join("")+`<option value="all"></option>`;
+ $("set").value=(dr[dr.length-1]||SETINFO[0]).k;
  useSet($("set").value)}
 // Copy for Claude: the last 7 days of answers, misses and shaky cards first, to paste at the start of a session
 $("copyBtn").addEventListener("click",async()=>{
@@ -780,7 +818,7 @@ $("copyBtn").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(txt);$("copyN").textContent="Copied"}catch(e){prompt("Copy this:",txt)}
 });
 $("lim").addEventListener("change",()=>deal());
-const allLabel=()=>{$("lim").options[0].textContent=`All (${D.filter((_,k)=>live(k)).length})`};
+const allLabel=()=>{};
 $("set").addEventListener("change",e=>{useSet(e.target.value);renderArc();openSet()});
 renderArc();
 $("arcBtn").addEventListener("click",()=>{$("alist").hidden=!$("alist").hidden});

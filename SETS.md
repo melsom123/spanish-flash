@@ -17,6 +17,17 @@ Matt works a set Spanish-first for recognition, then English-first for productio
 - **Alternatives**: other example sentences for the same pattern, rotated each time the card comes up. Optional.
 - **Other ways to say it** (Matt, 9 Dec 2026: "otherwise I'm little more than a script"): one or two other Spanish sentences that say the same thing, shown under the card's Spanish on the answer side as "Also said", each tappable for its clip. Any of them is a right answer when English is in front. Give them wherever real alternatives exist in everyday Latin American and Lima speech, most common first, and none where the card has one natural wording: no padding with stiff options. Each must pass the same rules as the card (taught grammar only, usage grades, known words), so a common way that needs untaught grammar waits until that grammar is taught. They belong to the card's own sentence, not its alternative examples. With other ways and no alternatives, the fourth field is `[]`. `make_audio.py` voices them like any other text. Which ones Lima speakers favour is Claude's judgement unless Matt's partner has settled it: say so when unsure. Every new set gets them, and the older sets are backfilled newest first (his decision, 9 Dec 2026).
 
+## Right-or-wrong sets
+
+A third kind (`type: "judge"`, Matt's request, 13 Dec 2026): each card shows one Spanish sentence and what it is meant to say, and he taps **Correct** (left) or **Incorrect** (right). The answer side gives the verdict, the corrected sentence with the changed words marked, and one line of why. His choices that day: the fix and the why always show, and these sets are opened from the picker only (never in Today or All sets, never spaced, never in Copy for Claude). A misjudged card comes back three cards later. The cards always come mixed.
+
+- A card: `[sentence shown, why, what it is meant to say (English), the corrected sentence, or "" when the sentence shown is right]`.
+- The wrong sentences carry errors he has actually made (his answers in the map's evidence: chat sessions and drills), in new sentences of the same structure, one error per sentence. About half the cards are correct sentences on the same structures, so the answer can't be guessed.
+- Only mark a sentence wrong when it is wrong for the meaning given, never when it is merely a less common way to say it.
+- The correct sentences and the fixes follow every rule under "What may go on a card", and are never a drill answer, a rule example or a yardstick sentence.
+- Key: `j-YYYY-MM-DD`. The sentence shown must be unique across all sets. Only the correct sentence of a card is voiced (`make_audio.py`); a wrong sentence is never spoken.
+- The builder for the first one: `C:\dev\spanish-fluency-map\changes\2026-12-13-judge-sets\make_set.py`.
+
 ## What may go on a card
 
 The map's rules apply to cards as to every other practice material (`C:\dev\spanish-fluency-map\CLAUDE.md`):

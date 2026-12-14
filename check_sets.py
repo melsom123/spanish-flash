@@ -1,7 +1,7 @@
 """Check sets.js before pushing a new set:  python check_sets.py
 
 Fails (exit 1) on: a file that doesn't load, a set without key/title/type/date or with a key used twice, a type other
-than topic, drill or judge (right-or-wrong cards, shaped [sentence shown, why, what it is meant to say, fix or ""]), a card not shaped [Spanish, note, English, optional [[Spanish, English], ...], optional [other ways
+than topic, drill or judge (right-or-wrong cards, shaped [sentence shown, why, what it is meant to say, fix or "", error]), a card not shaped [Spanish, note, English, optional [[Spanish, English], ...], optional [other ways
 to say it: 1 or 2 Spanish strings]] (with other ways and no alternative examples, the fourth field is []), a card's Spanish
 used twice anywhere (it is the card's identity: history, schedule and voice clip), or a name kept out of practice
 material (the map's rule). Prints each set with its card count.
@@ -40,9 +40,9 @@ def main():
             bad.append(f"{where}: date must be YYYY-MM-DD")
         for c in s.get("c", []):
             if s.get("type") == "judge":
-                # a right-or-wrong card: [sentence shown, why, what it is meant to say, the fix or "" when the sentence is right]
-                if not (isinstance(c, list) and len(c) == 4 and all(isinstance(x, str) for x in c) and all(x.strip() for x in c[:3]) and c[3] != c[0]):
-                    bad.append(f"{where}: card not shaped [shown, why, meant, fix or '']: {json.dumps(c, ensure_ascii=False)[:80]}")
+                # a right-or-wrong card: [sentence shown, why, what it is meant to say, the fix or "" when the sentence is right, the error it is about]
+                if not (isinstance(c, list) and len(c) == 5 and c[4].strip() and all(isinstance(x, str) for x in c) and all(x.strip() for x in c[:3]) and c[3] != c[0]):
+                    bad.append(f"{where}: card not shaped [shown, why, meant, fix or '', error]: {json.dumps(c, ensure_ascii=False)[:80]}")
                     continue
                 if c[0] in first:
                     bad.append(f"{where}: {c[0]!r} is already a card in set {first[c[0]]!r}")

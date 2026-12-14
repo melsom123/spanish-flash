@@ -19,9 +19,11 @@ Matt works a set Spanish-first for recognition, then English-first for productio
 
 ## Right-or-wrong sets
 
-A third kind (`type: "judge"`, Matt's request, 13 Dec 2026): each card shows one Spanish sentence and what it is meant to say, and he taps **Correct** (left) or **Incorrect** (right). The answer side gives the verdict, the corrected sentence with the changed words marked, and one line of why. His choices that day: the fix and the why always show, and these sets are opened from the picker only (never in Today or All sets, never spaced, never in Copy for Claude). A misjudged card comes back three cards later. The cards always come mixed.
+A third kind (`type: "judge"`, Matt's request, 13 Dec 2026): each card shows one Spanish sentence and what it is meant to say, and he taps **Correct** (left) or **Incorrect** (right). The answer side gives the verdict, the corrected sentence with the changed words marked, and one line of why. His choices that day: the fix and the why always show, and these sets are opened from the picker only (never in Today or All sets, never spaced, never in Copy for Claude). The cards always come mixed, and a session is one pass.
 
-- A card: `[sentence shown, why, what it is meant to say (English), the corrected sentence, or "" when the sentence shown is right]`.
+**A misjudged card never comes back in the same session** (his rule, 13 Dec 2026: "obviously I'm going to remember whether something was right or wrong a few sentences later"). Instead a different sentence on the same error, one he has not seen in that session, comes three cards later. So every error needs several sentences: at least two wrong and two right where it matters, so the follow-up can't be guessed from the first.
+
+- A card: `[sentence shown, why, what it is meant to say (English), the corrected sentence, or "" when the sentence shown is right, the error it is about]`. The last field is a short tag shared by every sentence on that error (`para`, `lelo`, `cito`); the follow-up after a miss is drawn from it.
 - The wrong sentences carry errors he has actually made (his answers in the map's evidence: chat sessions and drills), in new sentences of the same structure, one error per sentence. About half the cards are correct sentences on the same structures, so the answer can't be guessed.
 - Only mark a sentence wrong when it is wrong for the meaning given, never when it is merely a less common way to say it.
 - The correct sentences and the fixes follow every rule under "What may go on a card", and are never a drill answer, a rule example or a yardstick sentence.

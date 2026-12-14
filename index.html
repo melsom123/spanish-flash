@@ -433,6 +433,8 @@ function begin(){
 function openSet(){$("start").classList.add("on");deal()}
 // end of a pass: go round again (re-picked by weakness if scrambled) until Finish is tapped
 function nextRound(){
+  // right-or-wrong cards get one pass: no second round of sentences he has just judged
+  if(MODE!=="today"&&JUDGE.has(SET)){summary();return}
   // Today: after a pass, only what is due again (missed cards on their next learning step); otherwise it's done
   if(MODE==="today"){const q=todayIds();round++;order=q.filter(id=>!SK.has(id));roll();i=0;show();return}
   round++;order=build(base);roll();i=0;show()}
@@ -547,6 +549,17 @@ function jDiff(a,b){
   while(p<n)ox.push(HL(x[p++]));while(q<m)oy.push(HL(y[q++]));
   return[ox.join(" "),oy.join(" ")];
 }
+// A misjudged card never comes back in the session: he would remember it (his rule, 13 Dec 2026). Instead a different
+// sentence on the same error (card field 5) that he has not seen this session goes three cards later, if there is one.
+function jRetry(id){
+  const g=D[id][4];if(!g)return;
+  const seenNow=new Set(order.slice(0,i+1));
+  const sib=D.map((_,k)=>k).filter(k=>k!==id&&D[k][4]===g&&live(k)&&!SK.has(k)&&!seenNow.has(k));
+  if(!sib.length)return;
+  const k=sib[Math.floor(Math.random()*sib.length)],at=order.indexOf(k,i+1);
+  if(at>=0){if(at<=i+4)return;order.splice(at,1);side.splice(at,1)}
+  const p=Math.min(order.length,i+4);order.splice(p,0,k);side.splice(p,0,"front");
+}
 function judge(said){
   const c=D[order[i]],right=!c[3],ok=said===right;JOK=ok;
   t0d=performance.now()-t0;clearInterval(tick);
@@ -573,7 +586,8 @@ function mark(res){
   else if(FL)gradeCard(D[id][0],!ok?FL.Rating.Again:shaky?FL.Rating.Hard:easy?(slow?FL.Rating.Good:FL.Rating.Easy):slow?FL.Rating.Hard:FL.Rating.Good,ms);
   else gradeCard(D[id][0],!ok?1:shaky?2:easy?4:3,ms);
   // a miss comes back 3 cards later; a shaky yes comes back once more, a bit later (6 cards)
-  if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
+  if(isJ(id)){if(!ok)jRetry(id)}
+  else if(!ok||shaky){const p=Math.min(order.length,i+(shaky?7:4));order.splice(p,0,id);side.splice(p,0,side[i])}
   const sl=document.querySelector(`#b .seal.${!ok?"no":shaky?"sh":easy?"ez":"ok"}`);if(sl)sl.classList.add("hit");
   const fl=$("fl");fl.style.background=!ok?"#d9102366":shaky?"#f5b70066":easy?"#2f7fd966":"#2ecc7155";fl.style.opacity=1;
   setTimeout(()=>{fromTap=true;i++;if(i>=order.length)nextRound();else show();fromTap=false;busy=false},220);
@@ -677,6 +691,7 @@ function summary(){recReset();
   $("list").innerHTML=rows.map(g=>`<div class="li"><b class="${g.w?"x":""}">${D[g.id][0]}</b><span>✓${g.r-(g.s||0)}${g.s?` ~${g.s}`:""} ✗${g.w}${g.tn?` · ${fmt(g.t/g.tn)}`:""}</span></div>`).join("");
   const missed=rows.filter(g=>g.w).map(g=>g.id);
   $("redo").disabled=!missed.length;
+  $("redo").style.display=$("same").style.display=JUDGE.has(SET)?"none":"";
   $("redo").onclick=()=>deal(missed);
   // recognition first (Spanish in front), then production: the same cards again with the other side in front
   const other={front:"back",back:"front"}[O.mode];

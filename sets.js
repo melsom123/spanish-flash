@@ -850,5 +850,30 @@ window.SETS_DATA=[
 ["Descanso un ratito.", "For a little while: un ratito with no en. Right for this meaning.", "I'm resting for a little while.", "", "ratito"],
 ["Sean pacientes, por favor.", "ser + the adjective, plural: right.", "Be patient, please. (ustedes)", "", "pacientes"],
 ["Una jovencita trabaja acá.", "joven ends in -n: -cita, with -a because it is una.", "A young girl works here.", "", "cito"]
+]},
+{"k": "d-2026-12-16", "s": "Algún and ningún", "t": "Algún, alguna, ningún, ninguna; es temprano against está frío; boquita; eight new words", "type": "drill", "date": "2026-12-16","c":[
+["algún taxi · alguna tienda", "un taxi → algún · una tienda → alguna", "some taxi · some shop"],
+["ningún taxi · ninguna tienda", "un → ningún · una → ninguna · always singular", "no taxi · no shop (not any)"],
+["¿Alguna pregunta?", "una pregunta → alguna", "Any questions?"],
+["Algún día vamos a viajar juntos.", "un día → algún día", "Some day we're going to travel together."],
+["No hay ningún bus a esta hora.", "no + ningún: not even one", "There aren't any buses at this time."],
+["No conozco ninguna playa cerca de Lima.", "una playa → ninguna playa, singular", "I don't know any beaches near Lima."],
+["¿Huevos? No queda ninguno.", "no noun after it: the full form, ninguno", "Eggs? There isn't a single one left."],
+["Algunas amigas viven lejos.", "unas amigas → algunas", "Some (female) friends live far away."],
+["Es temprano para almorzar.", "the hour: ser", "It's early to have lunch."],
+["El té está medio frío.", "this tea, now: está · medio: kind of", "The tea is kind of cold."],
+["Tengo los pies fríos.", "body: tengo + los", "My feet are cold."],
+["una boca · una boquita", "c → qu keeps the K sound", "a mouth · a little mouth"],
+["una vaca · una vaquita", "c → qu keeps the K sound", "a cow · a little cow"],
+["Hay un barquito en el agua.", "barco → barquito (qu)", "There's a little boat on the water."],
+["Le aviso a mi jefe.", "avisar + le, like decir", "I'll let my boss know."],
+["Perdí mi tarjeta.", "perder: to lose (olvidar: to forget)", "I lost my card."],
+["Se me olvidó la tarjeta en casa.", "olvidar: to forget · it happened to me", "I forgot my card at home."],
+["¿Me alcanzas el agua?", "alcanzar: to pass, hand", "Can you pass me the water? (tú)", [], ["¿Me pasas el agua?"]],
+["¿Ya probaste la sopa?", "probar: to taste, try", "Have you tried the soup yet?"],
+["Este celular no sirve.", "servir: to work (a device)", "This phone doesn't work."],
+["La cuenta, por favor.", "la cuenta: the bill", "The bill, please."],
+["Mi hija ya camina.", "caminar: to walk", "My daughter is walking now."],
+["Te devuelvo el libro mañana.", "devolver: to give back · te: to you", "I'll give you back the book tomorrow."]
 ]}
 ];

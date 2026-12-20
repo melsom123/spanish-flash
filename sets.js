@@ -875,5 +875,34 @@ window.SETS_DATA=[
 ["La cuenta, por favor.", "la cuenta: the bill", "The bill, please."],
 ["Mi hija ya camina.", "caminar: to walk", "My daughter is walking now."],
 ["Te devuelvo el libro mañana.", "devolver: to give back · te: to you", "I'll give you back the book tomorrow."]
+]},
+{"k": "lluvia", "s": "Rain", "t": "llover, llueve, lluvia: the verb, it rains, the rain; garúa", "type": "topic", "date": "2026-12-20","c":[
+["llover · llueve · la lluvia", "the verb · it rains (o → ue) · the rain (a thing: 'the' in English)", "to rain · it rains · the rain"],
+["Parece que va a llover.", "va a + the full verb: llover", "It looks like it's going to rain."],
+["¿Todavía está lloviendo?", "todavía: still · estar + -iendo: right now", "Is it still raining?"],
+["Si llueve, no salgo.", "si + present: llueve", "If it rains, I'm not going out."],
+["Ayer llovió toda la noche.", "past: llovió (no stem change)", "It rained all night yesterday."],
+["Cuando llovía, jugábamos en casa.", "background: llovía · jugábamos", "When it rained, we used to play at home."],
+["Ya no llueve.", "ya no: not anymore · llueve", "It's not raining anymore."],
+["No me gusta la lluvia.", "the rain: la lluvia, a thing", "I don't like the rain."],
+["Llegamos tarde por la lluvia.", "por: because of · la lluvia", "We arrived late because of the rain."],
+["En Lima no llueve, garúa.", "garúa: Lima's drizzle · llueve: o → ue", "In Lima it doesn't rain, it drizzles."],
+["Está garuando.", "garuar: to drizzle (Lima's normal word)", "It's drizzling."]
+]},
+{"k": "d-2026-12-20", "s": "Rain, juegan, ningún", "t": "juegan; espérame against espérate; ponte, quítate; ir a; si + present; ningún; algo de cenar; guardar, contestar, volver", "type": "drill", "date": "2026-12-20","c":[
+["jugar · juego · juegan", "u → ue: the only verb that does it", "to play · I play · they play"],
+["Mis hijos juegan fútbol los sábados.", "juegan (u → ue) · Lima: jugar fútbol", "My kids play soccer on Saturdays."],
+["espérame · espérate", "me: wait for me · te: hang on (on yourself)", "wait for me · hang on (tú)"],
+["Espérame abajo.", "espera + me: wait for me", "Wait for me downstairs. (tú)"],
+["Ponte los zapatos, ya nos vamos.", "pon + te · ya nos vamos: we're off now", "Put your shoes on, we're leaving now."],
+["Quítate la casaca.", "on yourself: quita + te", "Take off your jacket. (tú)"],
+["Llámame más tarde.", "llama + me", "Call me later. (tú)"],
+["Voy a guardar los platos.", "ir + a + the full verb · guardar: put away", "I'm going to put the dishes away."],
+["¿Vas a contestar o no?", "vas a + verb · contestar: to answer", "Are you going to answer or not? (tú)"],
+["Mi papá vuelve a las ocho.", "volver: to come back · vuelve (o → ue)", "My dad gets back at eight.", [], ["Mi papá regresa a las ocho."]],
+["Si pierdes el celular, me avisas.", "si + present · pierdes (e → ie)", "If you lose your phone, let me know. (tú)", [], ["Si pierdes el celular, avísame."]],
+["No hay ningún vaso limpio.", "un vaso → ningún vaso", "There isn't a single clean glass."],
+["No tengo ninguna duda.", "una duda → ninguna, singular", "I don't have any doubts."],
+["Puedo preparar algo de cenar.", "algo de cenar: something for dinner (no word for 'some')", "I can make us something for dinner."]
 ]}
 ];

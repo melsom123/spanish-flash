@@ -904,5 +904,20 @@ window.SETS_DATA=[
 ["No hay ningún vaso limpio.", "un vaso → ningún vaso", "There isn't a single clean glass."],
 ["No tengo ninguna duda.", "una duda → ninguna, singular", "I don't have any doubts."],
 ["Puedo preparar algo de cenar.", "algo de cenar: something for dinner (no word for 'some')", "I can make us something for dinner."]
+]},
+{"k": "d-2026-12-21", "s": "me parece, antes de", "t": "me parece / me parecen, ¿qué te parece?, me parece que; antes de, después de, sin, al + infinitive; llegar a casa; no te vayas", "type": "drill", "date": "2026-12-21","c":[
+["me parece · me parecen", "like gustar: the thing is the subject · plural thing: parecen", "it seems to me · they seem to me"],
+["¿Qué te parece mi casaca nueva?", "¿qué te parece?: what do you think of it?", "What do you think of my new jacket? (tú)"],
+["Me parece muy caro.", "me parece + adjective", "It seems really expensive to me."],
+["Me parecen ricos estos panes.", "plural thing: parecen · ricos agrees", "These rolls seem tasty to me."],
+["Me parece que tiene sueño.", "me parece que + a full sentence (que never drops)", "I think he's sleepy.", [], ["Creo que tiene sueño."]],
+["¿Te parece si salimos a las cinco?", "¿te parece si…?: how about…?", "How about we leave at five? (tú)"],
+["antes de · después de · sin · al", "+ the infinitive, where English uses -ing", "before · after · without · when / on"],
+["Me baño antes de dormir.", "antes de + infinitive", "I shower before going to sleep."],
+["Después de cenar vemos una película.", "después de + infinitive", "After dinner we watch a movie."],
+["Entró sin decir hola.", "sin + infinitive, never -ando", "He came in without saying hello."],
+["Al despertarse, pide leche.", "al + infinitive · the se on the end", "When she wakes up, she asks for milk."],
+["Llegamos a casa muy tarde.", "llegar a: arriving takes a, not en", "We got home very late."],
+["No te vayas, quédate un ratito.", "no te vayas: ir is irregular (vay-) · quédate", "Don't go, stay a little while. (tú)"]
 ]}
 ];

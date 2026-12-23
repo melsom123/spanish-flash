@@ -954,5 +954,28 @@ window.SETS_DATA=[
 ["No vengas a mi casa, ve al restaurante.", "no vengas (come) · ve (go)", "Don't come to my house, go to the restaurant. (tú)"],
 ["Primero vaya al banco y después venga acá.", "vaya (go) · venga (come)", "First go to the bank and then come here. (usted)"],
 ["Vayan al parque, pero vengan a almorzar a la una.", "vayan (go) · vengan (come)", "Go to the park, but come have lunch at one. (ustedes)"]
+]},
+{"k": "d-2026-12-23", "s": "No lo abras, todavía", "t": "No commands with a pronoun (no lo abras); todavía no / ya no; no … nadie, nunca; por acá; me parece; juegan, trajeron; gastar, manejar, devolver", "type": "drill", "date": "2026-12-23","c":[
+["no me hables · no lo abras", "a don't: the pronoun goes in front · (do: háblame, ábrelo)", "don't talk to me · don't open it (tú)"],
+["No lo abras todavía, es un regalo.", "lo in front · todavía: yet", "Don't open it yet, it's a present. (tú)", [], ["Todavía no lo abras, es un regalo."]],
+["No la despiertes, está durmiendo.", "la in front · despertar (e → ie)", "Don't wake her up, she's sleeping. (tú)"],
+["No me grites, por favor.", "me in front · -ar: grites", "Don't shout at me, please. (tú)"],
+["No les digas nada.", "les: to them · no … nada", "Don't tell them anything. (tú)"],
+["No se preocupen, estamos bien.", "ustedes: se · -ar: preocupen", "Don't worry, we're fine. (ustedes)"],
+["Todavía no nos vamos.", "todavía no: not yet", "We're not leaving yet.", [], ["No nos vamos todavía."]],
+["Ya no vivo en ese edificio.", "ya no: not any more", "I don't live in that building any more."],
+["No hay nadie en la casa.", "no + verb + nadie", "There's nobody in the house."],
+["Mi jefe no llega nunca a tiempo.", "no + verb + nunca · or nunca first, with no other no", "My boss never gets here on time.", [], ["Mi jefe nunca llega a tiempo."]],
+["¿Hay un parque por acá?", "por acá: around here", "Is there a park around here?", [], ["¿Hay un parque cerca?"]],
+["Tu casa me parece muy bonita.", "one thing: parece · no la", "Your house seems really pretty to me.", [], ["Me parece muy bonita tu casa."]],
+["Estos pantalones me parecen grandes.", "plural: parecen · este → estos", "These pants seem big to me."],
+["Comió tanto que le duele la barriga.", "verb + tanto que", "He ate so much that his belly hurts."],
+["Los niños juegan afuera.", "jugar: u → ue, but jugamos", "The kids are playing outside. (plain present)", [], ["Los niños están jugando afuera."]],
+["Trajeron pan y queso.", "traer, past: traj- · ellos -eron, no i", "They brought bread and cheese."],
+["¿Nos trae más agua, por favor?", "traer: usted trae · nos: to us", "Could you bring us more water, please? (usted)"],
+["Me dijeron que sí.", "decir, past: dij- · say yes: decir que sí", "They told me yes."],
+["Gasto mucho en taxis.", "gastar: to spend (money)", "I spend a lot on taxis."],
+["No manejo cuando llueve.", "manejar: to drive", "I don't drive when it rains."],
+["Te devuelvo las llaves mañana.", "devolver: to give back (o → ue)", "I'll give you back the keys tomorrow.", [], ["Mañana te devuelvo las llaves."]]
 ]}
 ];

@@ -977,5 +977,24 @@ window.SETS_DATA=[
 ["Gasto mucho en taxis.", "gastar: to spend (money)", "I spend a lot on taxis."],
 ["No manejo cuando llueve.", "manejar: to drive", "I don't drive when it rains."],
 ["Te devuelvo las llaves mañana.", "devolver: to give back (o → ue)", "I'll give you back the keys tomorrow.", [], ["Mañana te devuelvo las llaves."]]
+]},
+{"k": "d-2026-12-25", "s": "Trajo, ¿a quién?, diga", "t": "j-stems (dije, trajeron); ¿a quién? vs ¿quién?, ¿cuánto?; usted commands; hay que + infinitive; perder, manejar, devolver, gastar, guardar", "type": "drill", "date": "2026-12-25","c":[
+["¿Qué te trajeron del mercado?", "traer, past: traj- · ellos -eron, no i", "What did they bring you from the market?"],
+["Traje frutas para el desayuno.", "traer, yo past: traje (not traigo)", "I brought fruit for breakfast."],
+["¿A quién llamaste anoche?", "person receives the action → a quién", "Who did you call last night? (tú)"],
+["¿Quién abrió la ventana?", "person does the action → quién (no a)", "Who opened the window?"],
+["¿Cuánto tiempo tienes hoy?", "tiempo is singular → cuánto", "How much time do you have today? (tú)"],
+["¿Cuántas sillas necesitamos?", "sillas is feminine plural → cuántas", "How many chairs do we need?"],
+["No me diga eso ahora.", "usted: digo → diga · me in front of a don't", "Don't tell me that right now. (usted)", [], ["No me diga eso ahorita."]],
+["No traiga nada, acá hay comida.", "usted: traigo → traiga · no … nada", "Don't bring anything, there's food here. (usted)"],
+["Espere un ratito acá, por favor.", "usted -ar → -e: espere · un ratito", "Wait a little bit here, please. (usted)"],
+["Llámame en la tarde.", "positive tú command → pronoun attached to end", "Call me in the afternoon. (tú)", [], ["Llámame por la tarde."]],
+["Hay que pagar antes de salir.", "hay que + infinitive · antes de + infinitive", "You have to pay before leaving. (general rule)"],
+["Los martes no hay clase.", "los martes (no en) · no hay", "On Tuesdays there's no class."],
+["Perdieron sus lentes en el parque.", "perder in past: no stem change (perdieron, not piedieron)", "They lost their glasses in the park."],
+["Mi hermano manejó hasta la playa.", "manejar, he/she past: -ó (manejó)", "My brother drove to the beach."],
+["¿Cuánto gastaste en el mercado?", "gastar (-ar): tú past -aste (gastaste)", "How much did you spend at the market? (tú)"],
+["Guardé tu casaca en el cuarto.", "guardar: to put away, keep · yo past -é", "I put your jacket away in the room."],
+["¿Me devuelves mi libro mañana?", "devolver (o → ue): to give back", "Will you give me my book back tomorrow? (tú)"]
 ]}
 ];

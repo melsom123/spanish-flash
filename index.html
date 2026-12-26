@@ -134,6 +134,9 @@ body.hide-notes .note{display:none}
 .row button.lnk{border:0;background:none;color:var(--ink);font:600 16px system-ui;min-height:44px;padding:0;text-align:left;flex:1;display:flex;justify-content:space-between;align-items:center}
 .row button.lnk span{color:var(--mute);font-weight:500}
 .row button.danger{color:var(--red)}
+.row input{flex:1;min-width:0;font:600 16px system-ui;letter-spacing:.04em;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.keyrow{display:flex;gap:8px}
+.row .keyrow button{border:0;border-radius:9px;padding:0 16px;font:600 16px system-ui;background:var(--ink);color:var(--card)}
 .row .hint{color:var(--mute);font-size:13px;margin-top:-4px}
 .tg{position:relative;width:52px;height:32px;border:0;border-radius:999px;background:var(--line);flex:0 0 auto;transition:background .2s}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
@@ -216,6 +219,9 @@ body:has(.start.on) .gear{position:absolute}
   <div class="grp"><h3>Cards and history</h3><div class="rows">
     <div class="row"><button class="lnk" id="arcBtn">Archived cards <span id="arcN">0</span></button></div>
     <div class="alist" id="alist" hidden></div>
+    <div class="row stack" id="repRow"><div>Reports to Claude</div><div class="hint" id="repMsg"></div>
+      <div class="keyrow" id="repKeyRow"><input id="repKey" type="text" placeholder="Key from the PC" aria-label="Key from the PC" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button id="repGo">Connect</button></div></div>
+    <div class="row" id="repNowRow"><button class="lnk" id="repNow">Send now</button></div>
     <div class="row"><button class="lnk" id="copyBtn">Copy last 7 days for Claude <span id="copyN"></span></button></div>
     <div class="row"><button class="lnk danger" id="reset">Reset answer history</button></div>
   </div></div>
@@ -639,8 +645,8 @@ function starCard(){
   saveSTR();$("card").classList.toggle("starred",STR.has(key));
   toast(STR.has(key)?"Starred ★":"Star removed");
 }
-// ---- flags: a card to look at (pronunciation, translation, note), kept on this device until Claude fixes it.
-// Copy for Claude lists the open ones with their id; a session fixes them and lists the ids in fixed.js, which clears them here.
+// ---- flags: a card to look at (pronunciation, translation, note), open until Claude fixes it.
+// Reports to Claude and Copy for Claude give the open ones with their id; a session fixes them and lists the ids in fixed.js, which clears them here.
 let FLG=[];try{FLG=JSON.parse(localStorage.getItem("flags-v1")||"[]")}catch(e){}
 const saveFLG=()=>{try{localStorage.setItem("flags-v1",JSON.stringify(FLG))}catch(e){}};
 // A flag's id is a number (Date.now()); fixed.js lists ids as text, so compare as text.
@@ -662,7 +668,7 @@ $("fdlg").addEventListener("click",e=>{
   else if(b.dataset.why){const f={id:Date.now(),t,why:b.dataset.why,side:side[i]};
     if(curEs!==t)f.shown=curEs;const n=$("fNote").value.trim();if(n)f.note=n;FLG.push(f);toast("Flagged for Claude")}
   else return;
-  saveFLG();closeFlag();$("card").classList.toggle("flagged",flagsOn(t).length>0);
+  saveFLG();report();closeFlag();$("card").classList.toggle("flagged",flagsOn(t).length>0);
 });
 function skipCard(){
   const id=order[i];SK.add(id);
@@ -694,7 +700,7 @@ function renderArc(){
   allLabel();
 }
 
-function summary(){recReset();
+function summary(){recReset();report();
   clearInterval(tick);
   $("stage").style.display="none";$("fin").style.display="none";$("sum").classList.add("on");
   const right=results.filter(r=>r.ok).length,tot=results.length,shk=results.filter(r=>r.shaky).length;
@@ -723,7 +729,7 @@ $("again").onclick=()=>MODE==="today"?startToday():deal();
 $("same").onclick=sameCards;
 
 // ---- input
-const setPanel=o=>{$("sheet").classList.toggle("open",o);if(o){renderArc();$("copyN").textContent=""}else if($("start").classList.contains("on"))gate()};
+const setPanel=o=>{$("sheet").classList.toggle("open",o);if(o){renderArc();repShow();$("copyN").textContent=""}else if($("start").classList.contains("on"))gate()};
 $("gear").addEventListener("click",()=>setPanel(true));
 $("sheetDone").addEventListener("click",()=>setPanel(false));
 $("home").addEventListener("click",goHome);
@@ -817,6 +823,61 @@ $("copyBtn").addEventListener("click",async()=>{
     `Flagged, not fixed yet: ${openFlags().map(f=>`[flag ${f.id}] ${f.t}${f.shown?` (shown: ${f.shown})`:""}: ${f.why}${f.note?`: "${f.note}"`:""}${f.side==="back"?" (English first)":""}`).join("; ")||"none"}\n`;
   try{await navigator.clipboard.writeText(txt);$("copyN").textContent="Copied"}catch(e){prompt("Copy this:",txt)}
 });
+// ---- reports to Claude: the open flags, for the next chat session to fix, and a backup of everything the app keeps.
+// They go to the Spanish map's server (cloudflare/ in the map's repo) with a key typed in once in Settings; the key can only
+// send reports. Sent when a set ends, a card is flagged, the app opens, closes or comes back online, and every two minutes
+// while something has changed. Without a connection nothing is lost: the next report holds everything.
+const MAP_URL="https://spanish-map.goldenmountain.workers.dev/api/flash";
+let REP={};try{REP=JSON.parse(localStorage.getItem("report-v1")||"{}")}catch(e){}
+const saveREP=()=>{try{localStorage.setItem("report-v1",JSON.stringify(REP))}catch(e){}};
+let repBusy=false,repNext=false;
+// Only this app's own keys: other pages on this address share the browser's storage. The key itself is never in a report.
+function reportBody(){
+  const store={};
+  for(const k of ["opts-v1","fsrs-v1","log-v1","flags-v1","stats-bytext",...SETKEYS.flatMap(s=>[SKEY(s),s+"-archived",s+"-starred"])]){
+    const v=localStorage.getItem(k);if(v==null||v==="[]"||v==="{}")continue;
+    try{store[k]=JSON.parse(v)}catch(e){store[k]=v}}
+  return JSON.stringify({v:1,flags:openFlags(),store});
+}
+// Short fingerprint of a report, so an unchanged one is not sent again.
+const repMark=s=>{let h=5381;for(let k=0;k<s.length;k++)h=(h*33^s.charCodeAt(k))>>>0;return s.length+"-"+h};
+async function report(force){
+  if(!REP.key)return;
+  if(repBusy){repNext=true;return}
+  repBusy=true;
+  try{
+    const body=reportBody(),m=repMark(body);
+    if(!force&&m===REP.mark&&!REP.err)return;
+    const label=/iPhone/.test(navigator.userAgent)?"iPhone":/iPad/.test(navigator.userAgent)?"iPad":"computer";
+    let r=null;try{r=await fetch(MAP_URL+"?device="+REP.device+"&label="+label,{method:"POST",headers:{authorization:"Bearer "+REP.key},body})}catch(e){}
+    if(r&&r.ok){REP.at=Date.now();REP.mark=m;delete REP.err}
+    else REP.err=!r?"net":r.status===401?"key":"server";
+    saveREP();
+  }finally{repBusy=false;repShow();if(repNext){repNext=false;report()}}
+}
+function repShow(){
+  const at=REP.at?new Date(REP.at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const bad=REP.err==="key",ask=!REP.key||bad;
+  $("repMsg").textContent=!REP.key?"Off. Connect it once and Claude gets your flags and a backup by itself.":
+    bad?"That key was not accepted. Check it, or make a new one on the PC.":
+    REP.err==="net"?`No connection. It will try again by itself.${at?` Last sent ${at}.`:""}`:
+    REP.err?`The map's server had a problem. It will try again by itself.${at?` Last sent ${at}.`:""}`:
+    at?`On. Last sent ${at}.`:"Sending…";
+  $("repKeyRow").style.display=ask?"":"none";$("repNowRow").style.display=ask?"none":"";
+}
+$("repGo").addEventListener("click",()=>{
+  // The key has no I, L or O, so those are misread 1s and 0s.
+  const k=$("repKey").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/[IL]/g,"1").replace(/O/g,"0");
+  if(k.length!==16){$("repMsg").textContent="The key has 16 letters and numbers.";return}
+  // A new id only for a phone that has none: after losing its data it must not write over its old backup.
+  if(!REP.device)REP.device=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  REP.key=k;delete REP.err;delete REP.mark;saveREP();$("repKey").value="";$("repKey").blur();repShow();report(true);
+});
+$("repNow").addEventListener("click",()=>{$("repMsg").textContent="Sending…";report(true)});
+addEventListener("online",()=>report());
+document.addEventListener("visibilitychange",()=>report());
+setInterval(()=>{if(!document.hidden)report()},120000);
+repShow();report();
 $("lim").addEventListener("change",()=>deal());
 const allLabel=()=>{};
 $("set").addEventListener("change",e=>{useSet(e.target.value);renderArc();openSet()});

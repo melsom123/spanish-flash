@@ -59,7 +59,7 @@ The map's rules apply to cards as to every other practice material (`C:\dev\span
 
 ## Flagged cards
 
-Matt flags a card from its top-right corner; Copy for Claude lists the open flags as `[flag <id>] <card Spanish> (shown: <example>): <reason>: "<note>"`. Fix them at the start of the session he pastes them in, before anything else:
+Matt flags a card from its top-right corner; the app reports the open flags, and the map's session brief lists them (as Copy for Claude does) as `[flag <id>] <card Spanish> (shown: <example>): <reason>: "<note>"`. Fix them at the start of the next session, before anything else:
 
 - **pronunciation**: `python make_audio.py retake "<text>"` (the text shown, which may be an alternative example), then record (step 4 above, with `-Takes 8`) and `python make_audio.py build`. Listen to the new clip before pushing; if the model can't say it right, reword the card or leave it on the phone's voice, and tell him.
 - **translation, breakdown note**: correct the English or the note in `sets.js`. The Spanish is the card's identity: if the Spanish itself is wrong, add a corrected card and leave the old one (tell him to archive it).
